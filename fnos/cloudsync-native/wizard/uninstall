@@ -1,0 +1,11 @@
+[
+  {
+    "stepTitle": "卸载 Cloud Sync",
+    "items": [
+      {
+        "type": "tips",
+        "helpText": "应用停止后卸载。CloudSyncNative 共享中的同步文件、连接凭据和任务数据库保留。"
+      }
+    ]
+  }
+]

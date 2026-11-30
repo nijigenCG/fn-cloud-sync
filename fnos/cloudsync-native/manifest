@@ -1,0 +1,12 @@
+appname               = cloudsync-native
+version               = 0.1.9
+display_name          = Cloud Sync 原版移植
+desc                  = Synology Cloud Sync 2.7.3-2721 ARM 原版核心与管理界面移植测试版
+platform              = arm
+source                = thirdparty
+maintainer            = fn-cloud-sync
+distributor           = fn-cloud-sync
+os_min_version        = 1.2.0
+desktop_uidir         = ui
+desktop_applaunchname  = cloudsync-native.main
+ctl_stop              = true

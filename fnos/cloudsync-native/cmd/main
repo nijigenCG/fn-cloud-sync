@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+unit=cloudsync-native-runtime.service
+share=${TRIM_DATA_SHARE_PATHS%%:*}
+volume=${share%/@appshare/CloudSyncNative}
+test -n "$volume" && test "$volume" != "$share"
+state=/var/lib/cloudsync-native
+
+case "${1:-}" in
+    start)
+        if systemctl is-active --quiet "$unit"; then
+            test -f "$state/ready"
+            exit
+        fi
+        install -d -m 0700 "$state"
+        if ! test -f "$state/owner"; then
+            printf 'Set the fnOS administrator in %s/owner (root, mode 0600).\n' "$state" >&2
+            exit 1
+        fi
+        rm -f "$state/ready"
+        systemd-run --unit="$unit" --collect --property=Type=notify --property=NotifyAccess=all \
+            --property=TimeoutStartSec=120 \
+            --property=KillMode=control-group --property=TimeoutStopSec=30 \
+            --property=SuccessExitStatus=143 \
+            /usr/bin/unshare --mount --pid --fork --kill-child \
+            /bin/bash "$TRIM_APPDEST/runtime-start.sh" "$TRIM_APPDEST" "$share" "$state" "$TRIM_PKGVAR"
+        test -f "$state/ready"
+        ;;
+    stop)
+        if test "$(systemctl show -p LoadState --value "$unit")" != not-found; then
+            systemctl stop "$unit"
+        fi
+        rm -f "$state/ready"
+        rm -f "$TRIM_APPDEST/fnos-sso.sock"
+        ;;
+    status)
+        if systemctl is-active --quiet "$unit" && test -f "$state/ready"; then
+            exit 0
+        fi
+        exit 3
+        ;;
+    *) exit 2 ;;
+esac

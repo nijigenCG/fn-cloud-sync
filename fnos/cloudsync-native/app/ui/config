@@ -1,0 +1,15 @@
+{
+  ".url": {
+    "cloudsync-native.main": {
+      "title": "Cloud Sync",
+      "icon": "images/icon_{0}.png",
+      "type": "url",
+      "protocol": "",
+      "gatewayPrefix": "/app/cloudsync-native",
+      "gatewaySocket": "fnos-sso.sock",
+      "url": "/app/cloudsync-native/",
+      "allUsers": false,
+      "control": {"accessPerm": "readonly"}
+    }
+  }
+}
