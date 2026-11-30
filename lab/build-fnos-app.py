@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tarfile
 
 
@@ -27,17 +28,45 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--inputs", type=Path, default=workspace / ".tmp")
 parser.add_argument("--output", type=Path, default=workspace / ".tmp/fnos-build")
 parser.add_argument("--fnpack", default="fnpack", help="fnpack executable name or path")
+parser.add_argument("--native-binary", type=Path, help="prebuilt native host executable (AArch64 Linux)")
+parser.add_argument("--experimental-prune", action="store_true",
+                    help="build a separate rootfs copy with static-only top-level library candidates removed; requires target regression")
 args = parser.parse_args()
 inputs = args.inputs.resolve()
 build = args.output.resolve()
 package = build / "cloudsync-native"
 root = build / "rootfs"
+sys.path.insert(0, str(workspace / "tools"))
+from elf_audit import audit, read_elf
+from ui_manifest import patch_cloudsync_standalone, build_ui_manifest
+from prune_runtime import prune_copy
 if os.geteuid() != 0 or os.uname().machine != "aarch64":
     raise SystemExit("Run as root on the ARM64 fnOS guest.")
 if build.exists():
     raise SystemExit(f"Build output already exists: {build}")
+required_inputs = [
+    inputs / "dsm73/pat/hda1.tgz", inputs / "spk-2721/meta/INFO",
+    inputs / "spk-2721/meta/package.tgz", inputs / "spk-2721/meta/scripts/start-stop-status",
+    inputs / "fnos-vendor-relay/spk/package.tgz",
+]
+missing_inputs = [str(path) for path in required_inputs if not path.is_file()]
+if missing_inputs:
+    raise SystemExit("Prepare verified vendor inputs according to BUILD.md:\n" + "\n".join(missing_inputs))
+fnpack = shutil.which(args.fnpack)
+if not fnpack:
+    raise SystemExit("Install fnpack or pass --fnpack /path/to/fnpack")
+if args.native_binary:
+    native_binary = args.native_binary.resolve(strict=True)
+else:
+    subprocess.run(["make", "-C", str(workspace), "all"], check=True)
+    native_binary = workspace / "build/cloudsync-native"
+native_info = read_elf(native_binary)
+if native_info["machine"] != 183 or native_info["elf_class"] != 64:
+    raise SystemExit("Native host executable must be AArch64 Linux; build it on the target fnOS host")
 build.mkdir(mode=0o755, parents=True)
 shutil.copytree(workspace / "fnos/cloudsync-native", package)
+shutil.copyfile(native_binary, package / "app/cloudsync-native")
+os.chmod(package / "app/cloudsync-native", 0o755)
 root.mkdir()
 prefixes = (
     "usr/syno/synoman/scripts/", "usr/syno/synoman/synoSDSjslib/",
@@ -47,11 +76,14 @@ prefixes = (
     "usr/syno/synoman/webman/login/", "usr/syno/synoman/webman/unsupported-browsers/",
     "usr/syno/synoman/webman/modules/", "usr/lib/security/", "usr/lib/nss_syno/",
     "etc.defaults/pam.d/", "usr/share/icu/64.2/",
+    "usr/syno/etc.defaults/user.data.conf/",
 )
 members = {
     "bin", "sbin", "lib", "lib64", "usr/lib64", "etc.defaults/VERSION",
     "etc.defaults/nginx/scgi_params", "etc.defaults/nginx/mime.types", "etc.defaults/synopackageslimit.conf",
     "etc.defaults/ssl/certs/ca-certificates.crt", "usr/share/uap-cpp/regexes.yaml",
+    # The vendor libldb and libtevent resolve this dependency via their RPATH.
+    "usr/lib/samba/libreplace-samba4.so",
     "etc.defaults/passwd", "etc.defaults/group", "etc.defaults/group_desc",
     "etc.defaults/shadow", "etc.defaults/nsswitch.conf", "etc.defaults/synouser.conf",
     "etc.defaults/synoinfo.conf", "usr/syno/etc.defaults/user.data.conf",
@@ -75,7 +107,8 @@ for name in (
     members.add("usr/bin/" + name)
 for name in ("synosetkeyvalue", "synofileutil", "synobootseq", "cgi-keygen", "synotokenmgr", "synotaskmgr", "synoacltool", "synopkg", "synopingpong"):
     members.add("usr/syno/bin/" + name)
-for name in ("synocgid", "synocgitool", "synoscgi", "synouser", "synogroup", "synoshare", "synoappconfigcache", "synoplugind"):
+for name in ("synocgid", "synocgitool", "synoscgi", "synouser", "synogroup", "synoshare",
+             "synoappconfigcache", "synoplugind", "synopersonalupdater"):
     members.add("usr/syno/sbin/" + name)
 for name in (
     "SYNO.API.Info", "SYNO.API.Auth", "SYNO.API.Encryption", "SYNO.Core.AppPriv",
@@ -112,6 +145,8 @@ shutil.copyfile(inputs / "spk-2721/meta/scripts/start-stop-status", vendor / "sc
 os.chmod(vendor / "scripts/start-stop-status", 0o755)
 with tarfile.open(inputs / "spk-2721/meta/package.tgz") as archive:
     archive.extractall(vendor / "target")
+entry_patch = patch_cloudsync_standalone(vendor / "target/app")
+(build / "standalone-entry.json").write_text(json.dumps(entry_patch, indent=2) + "\n")
 
 # The fnOS kernel cannot supply DSM extended stat metadata. Cloud Sync's
 # directory-only picker needs the path. The original task API checks it again.
@@ -185,6 +220,35 @@ for path in package.rglob("*"):
         os.chmod(path, 0o755)
     elif path.parent.name == "cmd" or path.suffix == ".sh":
         os.chmod(path, 0o755)
+# Explicit roots make a missing required program a build error. The runtime
+# does not set LD_LIBRARY_PATH, so no artificial library search path is added.
+profile = json.loads((workspace / "docs/evidence/dependency-profile.json").read_text())
+entries = profile["entries"] + [
+    "/usr/syno/synoman/cloudsync-entry.cgi",
+    "/usr/syno/bin/cloudsync-share-init", "/usr/bin/systemctl", "/usr/syno/sbin/synopersonalupdater",
+]
+dependency_report = audit(root, entries, profile["dynamic_roots"], [], symbols=True)
+dependency_report["build_profile"] = "compatibility"
+(build / "dependency-report.json").write_text(json.dumps(dependency_report, indent=2) + "\n")
+if dependency_report["unresolved"] or dependency_report["missing_roots"] or dependency_report["parse_errors"]:
+    raise SystemExit("Runtime ELF closure is incomplete; inspect dependency-report.json before packaging")
+ui_report = build_ui_manifest(root, vendor / "target/app")
+(build / "ui-dependencies.json").write_text(json.dumps(ui_report, indent=2) + "\n")
+prune_report = prune_copy(root, build / "rootfs-experimental", dependency_report,
+                          apply=args.experimental_prune)
+(build / "pruning-report.json").write_text(json.dumps(prune_report, indent=2) + "\n")
+if args.experimental_prune:
+    root = build / "rootfs-experimental"
+input_hashes = {}
+for path in required_inputs:
+    with path.open("rb") as source:
+        input_hashes[str(path.relative_to(inputs))] = hashlib.file_digest(source, "sha256").hexdigest()
+(build / "build-inputs.json").write_text(json.dumps({
+    "base_commit": "b672493563c871761dffe23b3e2842bada78dd25",
+    "extracted_inputs_sha256": input_hashes,
+    "native_binary": native_info,
+    "profile": "experimental-static-prune" if args.experimental_prune else "compatibility",
+}, indent=2) + "\n")
 icons = vendor / "target/app/images"
 (package / "app/ui/images").mkdir(parents=True, exist_ok=True)
 for size in (64, 256):
@@ -197,9 +261,6 @@ with (package / "app/rootfs.tar.gz").open("rb") as source:
     checksum = hashlib.file_digest(source, "sha256").hexdigest()
 (package / "app/rootfs.sha256").write_text(checksum + "  rootfs.tar.gz\n")
 (build / "vendor-members.json").write_text(json.dumps(sorted(found), indent=2) + "\n")
-fnpack = shutil.which(args.fnpack)
-if not fnpack:
-    raise SystemExit("Install fnpack or pass --fnpack /path/to/fnpack")
 subprocess.run([str(Path(fnpack).resolve()), "build", "-d", str(package)], cwd=build, check=True)
 if not (build / "cloudsync-native.fpk").is_file():
     raise SystemExit("fnpack did not produce the requested package.")

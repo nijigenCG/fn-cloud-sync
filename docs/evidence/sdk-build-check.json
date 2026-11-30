@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scope": "x86_64 host SDK compile/link only; does not claim ARM64 build or installed-runtime equivalence",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "sdk": "ds.broadwellnk-7.3.dev.txz",
+  "sdk_sha256": "358db0a91c7e057d313d2928bd4c606fde93f84458c968ec647c83012b37e39d",
+  "compile_flags": [
+    "-std=c++17",
+    "-DNO_PROTO",
+    "-I <sdk>/usr/local/include",
+    "-idirafter <sdk>/usr/local/x86_64-pc-linux-gnu/x86_64-pc-linux-gnu/sys-root/usr/include"
+  ],
+  "link_flags": [
+    "-L <sdk-lib>",
+    "-Wl,-rpath-link,<sdk-lib>"
+  ],
+  "checks": [
+    {
+      "source": "lab/native-ui-entry.cpp",
+      "source_sha256": "ec5805fd898069c2a6942d6b9dae979638c318c95c0509a258135524ce8661a2",
+      "syntax_check": "passed",
+      "link_check": "passed",
+      "libraries": [
+        "synohtmlhandler",
+        "dsm",
+        "json"
+      ],
+      "output_elf_machine": 62,
+      "output_elf_class": 64,
+      "needed": [
+        "libsynohtmlhandler.so.7",
+        "libdsm.so.7",
+        "libjson.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "executed": false
+    },
+    {
+      "source": "lab/native-share-init.cpp",
+      "source_sha256": "cccc3a0c0f27052d2f261fc8d0a43a1b29574b0ab1eb314c6127670d7de48f68",
+      "syntax_check": "passed",
+      "link_check": "passed",
+      "libraries": [
+        "synocore"
+      ],
+      "output_elf_machine": 62,
+      "output_elf_class": 64,
+      "needed": [
+        "libsynocore.so.7",
+        "libc.so.6"
+      ],
+      "executed": false
+    }
+  ],
+  "issue_found": "The modified native-ui-entry.cpp directly uses Json::Value and needs explicit -ljson; omitting it fails with DSO missing from command line."
+}

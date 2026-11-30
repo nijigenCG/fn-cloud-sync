@@ -1,0 +1,348 @@
+{
+  "base_repository": "https://github.com/nijigenCG/fn-cloud-sync",
+  "base_commit": "b672493563c871761dffe23b3e2842bada78dd25",
+  "version": "0.2.1-development",
+  "target": "fnOS ARM64",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 213,
+      "sha256": "fb35d04ca7c54c864c1adc6b1b02aa16f774f195e8728737843bdf958b6f9aae"
+    },
+    {
+      "path": "BUILD.md",
+      "size": 5223,
+      "sha256": "0e8a7d241f0d23dae1baa69115f18b84d3bbaba904922577d6cf6e4957832933"
+    },
+    {
+      "path": "Makefile",
+      "size": 1594,
+      "sha256": "000835f983aec24060f8847f5599225a1098909b0a6baaad3fcac85fa371345d"
+    },
+    {
+      "path": "NOTICE.md",
+      "size": 843,
+      "sha256": "d07cc31e6e35737eedcc532fa18386d05d3bb676ccf747e11ec4c7d049054264"
+    },
+    {
+      "path": "README.md",
+      "size": 5338,
+      "sha256": "f68e2fc3cb4bf1a32a1eba8b2e4f07d6e2ed24b17fd708b8535d33773f392515"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "size": 4471,
+      "sha256": "d08767fc9a04b8ff531785bf4b13ca2cd79e36f913c910b721ca62addaee9db8"
+    },
+    {
+      "path": "docs/CONFIGURE.md",
+      "size": 3462,
+      "sha256": "ab1e51fb1d308478470660972f8dfe3ad374802c2d3c8a7f46ecacf75c03107c"
+    },
+    {
+      "path": "docs/ELF_ANALYSIS.md",
+      "size": 16564,
+      "sha256": "9cbfa36948a63269a5836cd5cf8ac2d9a230238ab368831c13d738cdde21767c"
+    },
+    {
+      "path": "docs/ENTRY_ANALYSIS.md",
+      "size": 7338,
+      "sha256": "44bf6efcaf96e9bda8feec2d8a76ce10a6f4be2cb1d12010f359bd4bc3724b2d"
+    },
+    {
+      "path": "docs/FEATURE_MATRIX.md",
+      "size": 3364,
+      "sha256": "fb1a73730409841aefd8614806b94a91867aa210b27dd665da12b00685c30aa9"
+    },
+    {
+      "path": "docs/GATEWAY.md",
+      "size": 5933,
+      "sha256": "509209a231e90b14fbc099a24a189face2bbcd2af7f437fc3bfa57a7b5519190"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "size": 4219,
+      "sha256": "fa2d66d41ed90dfa15b80f92db0d0fee7549a1cfd8a5690c00bdf37a116117c9"
+    },
+    {
+      "path": "docs/PRUNING.md",
+      "size": 3997,
+      "sha256": "1d1ed2bc68c27d628cae8bfdfa5f34b8aefad28ffaf529f28398c24afc9e525f"
+    },
+    {
+      "path": "docs/REQUEST_PROMPT.md",
+      "size": 2823,
+      "sha256": "a8078bb26406d4c4a25e477df6c43f00a78f596021c5f88664c4cf240ec3d548"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "size": 4969,
+      "sha256": "ef9fbe4040f1e9a9e9ce6975e8ec8924067a6e8b7d16fd3248d2144213cfc2e0"
+    },
+    {
+      "path": "docs/evidence/cloudsync-api.json",
+      "size": 6248,
+      "sha256": "0af3dfa521d0171cd9286f73456432da74819fdaef790f6755df7f1cd216a221"
+    },
+    {
+      "path": "docs/evidence/cloudsync-imports.json",
+      "size": 1469221,
+      "sha256": "47b1516e1afc189998bc42a7f91104c9d3b3eb683277422fe4fada08a3ce10a0"
+    },
+    {
+      "path": "docs/evidence/dependency-profile.json",
+      "size": 2316,
+      "sha256": "58e7ae115a9ef84c96fd6c5a17c7746cd0d7bea061b048c941504dc05dee1b87"
+    },
+    {
+      "path": "docs/evidence/elf-dependency-report.json",
+      "size": 2589462,
+      "sha256": "b22dbf038159a34da00a5d154863f9003f9993f1186bf97f5b449eba0010ba11"
+    },
+    {
+      "path": "docs/evidence/pruning-dry-run.json",
+      "size": 315118,
+      "sha256": "16b7b859b547831c160c6a8fe180dea8c821120577e35f9dc99d6a41b21554d5"
+    },
+    {
+      "path": "docs/evidence/sdk-build-check.json",
+      "size": 1729,
+      "sha256": "ab595ad800466e0798bf8ed9333299f6165bd29355e0c59d7d358c40c00c6145"
+    },
+    {
+      "path": "fnos/cloudsync-native/app/nginx.conf",
+      "size": 3438,
+      "sha256": "ee09b2b33384c3906f598eb330afad044eec442c23a07f9a1c4ecd365fa3aba5"
+    },
+    {
+      "path": "fnos/cloudsync-native/app/sso.html",
+      "size": 368,
+      "sha256": "7db58112459532cbb65ad0a7d2607221c135824399f60e5f7db55684a5d2666b"
+    },
+    {
+      "path": "fnos/cloudsync-native/app/sso.js",
+      "size": 1114,
+      "sha256": "a5e19649dda2594ee577e367cf5ac032bb9d0a1716da8ff23aa086b58d023043"
+    },
+    {
+      "path": "fnos/cloudsync-native/app/ui/config",
+      "size": 362,
+      "sha256": "0b4b58cab333fb8ad730deb2770a98e308b1dba950c203edf820b344e31de7b4"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/config_callback",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/config_init",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/install_callback",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/install_init",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/main",
+      "size": 1725,
+      "sha256": "878de809bbb9c7b47e9f30c29a2a9f2e1f2f253d28a00237a6331fde737cbe6c"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/uninstall_callback",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/uninstall_init",
+      "size": 63,
+      "sha256": "2f527b1e0cd688478875db40f79e13b8c87100d413469c47e7055cfc7addb883"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/upgrade_callback",
+      "size": 19,
+      "sha256": "c87c7a722d59a266b300850637a1cb77b46cc67c5add8a66aa9e79e198955808"
+    },
+    {
+      "path": "fnos/cloudsync-native/cmd/upgrade_init",
+      "size": 45,
+      "sha256": "01b377cd2f69f11b7bc38342a32d3d2bb00e8504058b8360a61aa12b13d1db0e"
+    },
+    {
+      "path": "fnos/cloudsync-native/config/privilege",
+      "size": 45,
+      "sha256": "778fc3d064a9e56790902274a88558a9fb8ff62d23722c5d57c4ee4d48af17f5"
+    },
+    {
+      "path": "fnos/cloudsync-native/config/resource",
+      "size": 70,
+      "sha256": "9548616493877dc04d9ee591435ba988ec50a52e0a9a0d98debc690caebc1a8c"
+    },
+    {
+      "path": "fnos/cloudsync-native/manifest",
+      "size": 527,
+      "sha256": "dda8d17b68df76e4e172faf54484b0e2fb6565793cd9d5ac89d5ca6bf71742a5"
+    },
+    {
+      "path": "fnos/cloudsync-native/wizard/uninstall",
+      "size": 240,
+      "sha256": "18b9deb55715bd98f0caae5dac8562b275f64a9aff8993d96f885a95e062af61"
+    },
+    {
+      "path": "lab/build-fnos-app.py",
+      "size": 14319,
+      "sha256": "28bb20d3e4eca883b2528adeb72433836961c3fe11f322b46c7b0e4b9e13ca1e"
+    },
+    {
+      "path": "lab/native-package-status.c",
+      "size": 1822,
+      "sha256": "b4f5818d0f366cde798d1175d3c62e42665a9e7d58e0091e5be47547ea7d3d74"
+    },
+    {
+      "path": "lab/native-share-init.cpp",
+      "size": 301,
+      "sha256": "cccc3a0c0f27052d2f261fc8d0a43a1b29574b0ab1eb314c6127670d7de48f68"
+    },
+    {
+      "path": "lab/native-ui-entry.cpp",
+      "size": 695,
+      "sha256": "db3c9fadca266b07e51e5131526160e041f7500bca3988c5b511ca264dfb0245"
+    },
+    {
+      "path": "lab/synoarchive.py",
+      "size": 4221,
+      "sha256": "2886afa98d2433cfd38d9bed4f384ba8857d78ef87218d113c77235406def577"
+    },
+    {
+      "path": "sources/SHA256SUMS",
+      "size": 363,
+      "sha256": "887c386014745f731857e0e57ea93ab915c9057be263218a571290cb271a847f"
+    },
+    {
+      "path": "src/common.cpp",
+      "size": 18037,
+      "sha256": "7c4b3eb0d2cf4cc725a17974d1e8d2f8fef0f15d647bd9f9bf360a5a722bf193"
+    },
+    {
+      "path": "src/common.hpp",
+      "size": 1753,
+      "sha256": "9601f28bd528f1e0e3c7142d63a194e1ec63ea37b67a5a66460883c8a06b9c72"
+    },
+    {
+      "path": "src/configure.cpp",
+      "size": 19086,
+      "sha256": "4a6694cfda4119f8d2a322dc5a8b121057d6b06c0db0cbcfea2266f7e63e92bb"
+    },
+    {
+      "path": "src/configure.hpp",
+      "size": 725,
+      "sha256": "f95349ff19758675afea942b871646535dcdc9636387cd90833bb7fca87653c7"
+    },
+    {
+      "path": "src/gateway.cpp",
+      "size": 29333,
+      "sha256": "c3006eb46eae8eb406f553ce8e462f959313047ff595259d566eb5f9c3d0fecd"
+    },
+    {
+      "path": "src/main.cpp",
+      "size": 985,
+      "sha256": "38e79a448057003721000e69a00380de3cf1db373b47109e5746f5d8585a58d8"
+    },
+    {
+      "path": "src/runtime.cpp",
+      "size": 22476,
+      "sha256": "c757b2ce2f6ed0a5ea8d47291c89dae8272f7a9cd03327999a435bea09089e0f"
+    },
+    {
+      "path": "tests/test_common.cpp",
+      "size": 13134,
+      "sha256": "1541eb04ca42e9c4e472fcca7243aa137d5def0c588d4ed92519ed431b6c21d0"
+    },
+    {
+      "path": "tests/test_configure.cpp",
+      "size": 7755,
+      "sha256": "20fb4340bb021260b8f829497c3be50bb973c5b09f8e5356ff47d37414ade1a3"
+    },
+    {
+      "path": "tests/test_elf_audit.py",
+      "size": 8215,
+      "sha256": "37ee2fc8ec73abec09de714b0bbfbf5537abd85957899bb8a9cf67a04e8e5f2b"
+    },
+    {
+      "path": "tests/test_entry.mjs",
+      "size": 6070,
+      "sha256": "8382c2997ab344acd52750753d4018f73a2e86af4b81f3ad56c508dcfa003f5b"
+    },
+    {
+      "path": "tests/test_gateway.cpp",
+      "size": 13133,
+      "sha256": "63ff40a3ea45cd7dc373565531aea481560a0059cdcbb588592011edf0934bbb"
+    },
+    {
+      "path": "tests/test_gateway_integration.py",
+      "size": 15482,
+      "sha256": "dfe8ddd430991cf322eea9418a6ded98d4f3d3b309d723a23bd9dc9c43589a3c"
+    },
+    {
+      "path": "tests/test_prune_runtime.py",
+      "size": 8666,
+      "sha256": "a8221f603efb8a48e28241fa1599e8b7169b8ecb71627422f421e66105081ec7"
+    },
+    {
+      "path": "tests/test_ui_manifest.py",
+      "size": 9093,
+      "sha256": "452480f6a144a7a0a26c0e8f5532845cd8fe4b6c29b7d5cef83919c01eca1bee"
+    },
+    {
+      "path": "third_party/README.md",
+      "size": 327,
+      "sha256": "458f06573af8d2cf97b72eb500346baa043915d124848db1d3f6ece704d16d2b"
+    },
+    {
+      "path": "third_party/json11/LICENSE.txt",
+      "size": 1057,
+      "sha256": "950e288a2548cb33f6a90d23958806b0803f510ab17c600d661619a73ae3a6c8"
+    },
+    {
+      "path": "third_party/json11/json11.cpp",
+      "size": 25050,
+      "sha256": "f41e1b242768308a3fc62395d68e6b3c673c91e1d8ade31d8603964e8e17b443"
+    },
+    {
+      "path": "third_party/json11/json11.hpp",
+      "size": 9268,
+      "sha256": "d3483048e71d6889b6e5b849bc1dd8dff18955ba667bb1254ee32d857603b4e8"
+    },
+    {
+      "path": "tools/disassemble_elf.py",
+      "size": 5844,
+      "sha256": "ee56656b4d844d6dfbff03a86f7c4e68e9bc87a6c45c6de83e0adc8124c83f57"
+    },
+    {
+      "path": "tools/elf_audit.py",
+      "size": 19048,
+      "sha256": "f1b0524e5da96c4237033cf8053949f97ab0cfd2d8d611acad695472442e6963"
+    },
+    {
+      "path": "tools/prune_runtime.py",
+      "size": 14801,
+      "sha256": "802faf48bb14646a49700b75284b8cdfa0f4a21c0056e3551b5324fba86e7d62"
+    },
+    {
+      "path": "tools/source_bundle.py",
+      "size": 4326,
+      "sha256": "023bd25c19c6c652576038bd6c8e69962a099252e4dbedf9ba2aeb3c0f1a2f4c"
+    },
+    {
+      "path": "tools/ui_manifest.py",
+      "size": 15420,
+      "sha256": "db099969d0369c6807f83aea5314ffdd9116d46bbd98e09d5eb22376a4bd0d40"
+    }
+  ]
+}

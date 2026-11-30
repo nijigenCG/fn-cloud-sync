@@ -10,17 +10,22 @@ if (ticket) {
 }
 if (/^[A-Za-z0-9_-]{43}$/.test(ticket)) {
   statusText.textContent = "正在使用飞牛会话登录…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
   fetch("/fnos-sso/consume", {
     method: "POST",
     body: ticket,
     credentials: "same-origin",
     cache: "no-store",
+    signal: controller.signal,
   }).then((response) => {
     if (response.status !== 204) {
       throw new Error("Invalid session");
     }
-    location.replace("/");
+    location.replace("/?launchApp=SYNO.SDS.DSCloudSync.Instance");
   }).catch(() => {
     statusText.textContent = "会话登录未完成，请从飞牛应用图标重新打开。";
-  });
+  }).finally(() => clearTimeout(timeout));
+} else {
+  statusText.textContent = "请从飞牛应用图标打开 Cloud Sync。";
 }

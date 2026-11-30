@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "source_spk_sha256": "97da239d3ed6c2439bf49815668a4df2e5a9a0e45702bd175fbb6b1bf9182f59",
+  "source_member": "lib/SYNO.CloudSync.lib",
+  "source_member_sha256": "7e8252972a35622c448befea4e82869110c69d7ba43e34fe9830347dffeea752",
+  "api": "SYNO.CloudSync",
+  "version": 1,
+  "authLevel": 1,
+  "appPriv": "SYNO.SDS.DSCloudSync.Instance",
+  "allowUser": [
+    "admin.local",
+    "admin.domain",
+    "admin.ldap",
+    "normal.local",
+    "normal.domain",
+    "normal.ldap"
+  ],
+  "library": "/var/packages/CloudSync/target/lib/SYNO.CloudSync.so",
+  "method_count": 61,
+  "methods": [
+    {
+      "name": "check_server_ever_encrypted",
+      "grantable": true
+    },
+    {
+      "name": "create_acs_container",
+      "grantable": true
+    },
+    {
+      "name": "create_b2_bucket",
+      "grantable": true
+    },
+    {
+      "name": "create_gcs_bucket",
+      "grantable": true
+    },
+    {
+      "name": "create_link",
+      "grantable": true
+    },
+    {
+      "name": "create_openstack_container",
+      "grantable": true
+    },
+    {
+      "name": "create_s3_bucket",
+      "grantable": true
+    },
+    {
+      "name": "create_server_folder",
+      "grantable": true
+    },
+    {
+      "name": "create_session",
+      "grantable": true
+    },
+    {
+      "name": "dump_event_tree",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "export_key",
+      "allowDownload": true,
+      "grantable": true
+    },
+    {
+      "name": "export_key_by_name",
+      "allowDownload": true,
+      "grantable": true
+    },
+    {
+      "name": "get_available_clouds",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_config",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_conn_auth_info",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_connection_setting",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_default_selective_sync_config",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_log",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_oauth_info",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_property",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_recently_change",
+      "allowDemo": true,
+      "allowTimeout": true,
+      "grantable": true
+    },
+    {
+      "name": "get_selective_folder_list",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_selective_folder_list_wizard",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_selective_sync_config",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_server_folder_list",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_session_setting",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "get_user_info",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_acs_container",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_b2_bucket",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_conn",
+      "allowDemo": true,
+      "allowTimeout": true,
+      "grantable": true
+    },
+    {
+      "name": "list_gcs_bucket",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_gsd_drive",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_openstack_container",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_openstack_region",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_s3_bucket",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_sess",
+      "allowDemo": true,
+      "allowTimeout": true,
+      "grantable": true
+    },
+    {
+      "name": "list_share_point_drives",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "list_share_point_sites",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "megadisk_confirm_code",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "megadisk_request_code",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "pause",
+      "grantable": true
+    },
+    {
+      "name": "re_auth",
+      "grantable": true
+    },
+    {
+      "name": "re_oauth",
+      "grantable": true
+    },
+    {
+      "name": "request_onedrive_access_token",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "resume",
+      "grantable": true
+    },
+    {
+      "name": "set_connection_setting",
+      "grantable": true
+    },
+    {
+      "name": "set_global_config",
+      "allowUser": [
+        "admin.local",
+        "admin.domain",
+        "admin.ldap"
+      ],
+      "grantable": true
+    },
+    {
+      "name": "set_personal_config",
+      "grantable": true
+    },
+    {
+      "name": "set_schedule_setting",
+      "grantable": true
+    },
+    {
+      "name": "set_selective_sync_config",
+      "grantable": true
+    },
+    {
+      "name": "set_session_setting",
+      "grantable": true
+    },
+    {
+      "name": "test_connection_acs",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_connection_b2",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_connection_gcs",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_connection_openstack",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_connection_s3",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_connection_webdav",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "test_task_setting",
+      "allowDemo": true,
+      "grantable": true
+    },
+    {
+      "name": "unlink_connection",
+      "grantable": true
+    },
+    {
+      "name": "unlink_session",
+      "grantable": true
+    },
+    {
+      "name": "update_gsd_conn_info",
+      "allowDemo": true,
+      "grantable": true
+    }
+  ]
+}
