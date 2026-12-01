@@ -1,0 +1,9 @@
+#include <cstdint>
+class alignas(8) AbiProbe {
+    std::uint64_t marker;
+public:
+    AbiProbe();
+    ~AbiProbe();
+    void Run(bool fail);
+};
+static_assert(sizeof(AbiProbe) == 8 && alignof(AbiProbe) == 8);

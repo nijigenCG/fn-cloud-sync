@@ -1,0 +1,20 @@
+#include "fixture.hpp"
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <unistd.h>
+
+static void trace(const char* text) { (void)!write(2, text, std::strlen(text)); }
+class ProbeError final : public std::exception {
+public:
+    const char* what() const noexcept override { return "external C++ exception probe"; }
+    ~ProbeError() override { trace("cpp-exception-destroyed\n"); }
+};
+AbiProbe::AbiProbe() : marker(0x1234567812345678ULL) { trace("cpp-object-constructed\n"); }
+AbiProbe::~AbiProbe() { marker=0; trace("cpp-object-destroyed\n"); }
+void AbiProbe::Run(bool fail) {
+    if (marker != 0x1234567812345678ULL) std::abort();
+    trace(fail ? "cpp-throw-start\n" : "cpp-normal-return\n");
+    if (fail) throw ProbeError{};
+}
+__attribute__((destructor)) static void unloading() { trace("cpp-library-unloaded\n"); }

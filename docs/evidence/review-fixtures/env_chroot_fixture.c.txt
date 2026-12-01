@@ -1,0 +1,20 @@
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <string.h>
+#include <unistd.h>
+
+/* Probe-only interception inside /usr/bin/env: no chroot or vendor command is
+ * performed. No interception occurs for any other root or executable. */
+int execvp(const char *file, char *const argv[]) {
+    if (strcmp(file, "chroot") == 0 && argv[1] &&
+        strcmp(argv[1], "/cloudsync-parity-root") == 0 && argv[2] &&
+        strcmp(argv[2], "/probe-command") == 0 && argv[3]) {
+        const char *body = strcmp(argv[3], "failure") == 0 ?
+            "printf '\\377[cloudsync-admin]\\376\\n'; exit 42" :
+            "printf '\\377[cloudsync-admin]\\376\\n'; exit 0";
+        char *const args[] = { "/bin/sh", "-c", (char *)body, NULL };
+        return execv(args[0], args);
+    }
+    int (*original)(const char *, char *const[]) = dlsym(RTLD_NEXT, "execvp");
+    return original(file, argv);
+}

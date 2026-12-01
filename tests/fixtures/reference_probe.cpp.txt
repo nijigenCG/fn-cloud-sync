@@ -1,0 +1,57 @@
+#include "common.hpp"
+#include "configure.hpp"
+#include <iostream>
+#include <map>
+#include <string>
+
+using cloudsync::Json;
+namespace fs = std::filesystem;
+
+Json evaluate(const Json& input) {
+    const auto operation = input["operation"].string_value();
+    if (operation == "url_encode") return cloudsync::url_encode(input["value"].string_value());
+    if (operation == "lower_ascii") return cloudsync::lower_ascii(input["value"].string_value());
+    if (operation == "form_encode") {
+        cloudsync::Headers fields;
+        for (const auto& field : input["fields"].array_items())
+            fields.emplace_back(field[0].string_value(), field[1].string_value());
+        return cloudsync::form_encode(fields);
+    }
+    if (operation == "discover_shares") {
+        std::map<std::string, std::string> accounts;
+        for (const auto& item : input["accounts"].object_items())
+            accounts[item.first] = item.second.string_value();
+        return cloudsync::configuration::discover_shares(input["table"], accounts,
+                                                         input["root"].string_value());
+    }
+    if (operation == "validate_previous_shares") {
+        cloudsync::configuration::validate_previous_shares(input["current"], input["previous"]);
+        return true;
+    }
+    if (operation == "require_safe_directory") {
+        cloudsync::configuration::require_safe_directory(input["path"].string_value());
+        return true;
+    }
+    if (operation == "remount_options")
+        return cloudsync::configuration::remount_options(input["value"].string_value());
+    if (operation == "validate_submounts") {
+        cloudsync::configuration::validate_submounts(input["table"], input["target"].string_value());
+        return true;
+    }
+    if (operation == "json_dump") return input["value"].dump();
+    if (operation == "parse_json") return cloudsync::parse_json(input["value"].string_value());
+    throw std::runtime_error("Unknown parity operation: " + operation);
+}
+
+int main() {
+    std::string line;
+    while (std::getline(std::cin, line)) {
+        Json result;
+        try {
+            result = Json::object{{"ok",true},{"value",evaluate(cloudsync::parse_json(line))}};
+        } catch (const std::exception& error) {
+            result = Json::object{{"ok",false},{"error",error.what()}};
+        }
+        std::cout << result.dump() << '\n';
+    }
+}

@@ -1,0 +1,83 @@
+{
+  "baseline": "96d529af900b3635c31fc247c800071205477a34",
+  "method": "Compile unmodified original configure.cpp/common.cpp and current Rust configure.rs/common.rs with tiny probe adapters. A probe-only execvp fixture inside /usr/bin/env redirects the exact fake chroot /cloudsync-parity-root and /probe-command to a controlled shell producing non-UTF-8 stdout. No real chroot, vendor program, account or data mutation occurs. This tests native() capture and required/error handling, not DSM execution.",
+  "stdout_fixture_hex": "ff5b636c6f756473796e632d61646d696e5dfe0a",
+  "source_sha256": {
+    "src/configure.rs": "cd544fffbfc3ad7b824051eb32e3a146b1618c088e4d5806c8f00574dd6923c4",
+    "src/common.rs": "30f7763281dc612d14bc7356a77248977d47bead5662ed7161b29c8be8046593"
+  },
+  "original_source_sha256": {
+    "src/configure.cpp": "4a6694cfda4119f8d2a322dc5a8b121057d6b06c0db0cbcfea2266f7e63e92bb",
+    "src/common.cpp": "7c4b3eb0d2cf4cc725a17974d1e8d2f8fef0f15d647bd9f9bf360a5a722bf193"
+  },
+  "cases": [
+    {
+      "case": "success",
+      "required": "true",
+      "outputs": {
+        "original_cpp": {
+          "returncode": 0,
+          "stdout": "0:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": 0,
+          "stdout": "0:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        }
+      },
+      "equal": true
+    },
+    {
+      "case": "success",
+      "required": "false",
+      "outputs": {
+        "original_cpp": {
+          "returncode": 0,
+          "stdout": "0:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": 0,
+          "stdout": "0:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        }
+      },
+      "equal": true
+    },
+    {
+      "case": "failure",
+      "required": "true",
+      "outputs": {
+        "original_cpp": {
+          "returncode": 0,
+          "stdout": "error:Native configuration failed: probe-command exit=42\n",
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": 0,
+          "stdout": "error:Native configuration failed: probe-command exit=42\n",
+          "stderr": ""
+        }
+      },
+      "equal": true
+    },
+    {
+      "case": "failure",
+      "required": "false",
+      "outputs": {
+        "original_cpp": {
+          "returncode": 0,
+          "stdout": "42:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": 0,
+          "stdout": "42:ff5b636c6f756473796e632d61646d696e5dfe0a\n",
+          "stderr": ""
+        }
+      },
+      "equal": true
+    }
+  ]
+}

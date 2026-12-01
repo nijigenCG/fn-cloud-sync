@@ -1,0 +1,1896 @@
+{
+  "cases": 249,
+  "comparison_semantics": "Compare parsed JSON using json11 numeric equality (1 equals 1.0); serialized json_dump strings are compared byte-for-byte",
+  "differences": [
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "safe-path-missing",
+      "matched": true,
+      "operation": "require_safe_directory",
+      "original": {
+        "error": "filesystem error: cannot make canonical path: No such file or directory [/tmp/cloudsync-parity-AiurHI/paths/missing]",
+        "ok": false
+      },
+      "rust": {
+        "error": "No such file or directory (os error 2)",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "safe-path-not-directory",
+      "matched": true,
+      "operation": "require_safe_directory",
+      "original": {
+        "error": "filesystem error: cannot make canonical path: Not a directory [/tmp/cloudsync-parity-AiurHI/paths/file/child]",
+        "ok": false
+      },
+      "rust": {
+        "error": "Not a directory (os error 20)",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "json-parse-invalid-13",
+      "matched": false,
+      "operation": "parse_json",
+      "original": {
+        "decode_error": "invalid unicode code point at line 1 column 24",
+        "probe_non_json_output_hex": "7b226f6b223a20747275652c202276616c7565223a2022eda080227d"
+      },
+      "rust": {
+        "error": "invalid JSON response or state file",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "json-parse-invalid-14",
+      "matched": false,
+      "operation": "parse_json",
+      "original": {
+        "decode_error": "invalid unicode code point at line 1 column 24",
+        "probe_non_json_output_hex": "7b226f6b223a20747275652c202276616c7565223a2022edb080227d"
+      },
+      "rust": {
+        "error": "invalid JSON response or state file",
+        "ok": false
+      }
+    }
+  ],
+  "exact_comparison": {
+    "cases": 231,
+    "matched": 231
+  },
+  "failed": 2,
+  "limitations": [
+    "Only the listed deterministic public host operations are compared.",
+    "Outcome-only cases retain and report different platform/parser exception messages.",
+    "The vendor Cloud Sync engine, all provider APIs, root mounts and fnOS UI are outside this verification."
+  ],
+  "operation_counts": {
+    "discover_shares": 38,
+    "form_encode": 14,
+    "json_dump": 33,
+    "lower_ascii": 18,
+    "parse_json": 30,
+    "remount_options": 24,
+    "require_safe_directory": 17,
+    "url_encode": 24,
+    "validate_previous_shares": 25,
+    "validate_submounts": 26
+  },
+  "original_commit": "96d529af900b3635c31fc247c800071205477a34",
+  "outcome_comparison": {
+    "cases": 18,
+    "matched": 16
+  },
+  "passed": 247,
+  "probe_binary_sha256": {
+    "original": "2a243168b90c50953e08424423aafa2d3586b1bbc514b269aecd6e78003ccde5",
+    "rust": "593800194d89f6be9bd4dbb4c2b87f222fc62dd42bab44cb44e6d6d2afc08755"
+  },
+  "results": [
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-0",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-1",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-2",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-3",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-4",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-5",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-6",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-7",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-8",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-9",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-10",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-11",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-12",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-13",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-14",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-15",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-16",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-17",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-18",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-19",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-20",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-21",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-22",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "url-23",
+      "matched": true,
+      "operation": "url_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-0",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-1",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-2",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-3",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-4",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-5",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-6",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-7",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-8",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-9",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-10",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-11",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-12",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-13",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-14",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-15",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-16",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "lower-17",
+      "matched": true,
+      "operation": "lower_ascii"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-0",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-1",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-2",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-3",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-4",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-5",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-6",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-7",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-8",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-9",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-10",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-11",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-12",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "form-13",
+      "matched": true,
+      "operation": "form_encode"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-base",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-btrfs",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-ext4",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-xfs",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-tmpfs",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-fuse",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-overlay",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-ntfs",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-filesystem-empty",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol0",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol01",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol1_",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol1x",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_volume1",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-target-_vol10",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uuid-0",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uuid-1",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uuid-2",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uuid-3",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uuid-4",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-0",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-1",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-2",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-3",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-4",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-5",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-6",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-malformed-7",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-duplicate-volume",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-empty",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-unmapped-account",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-alias-limit",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-duplicate-user-alias",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-uid-fallbacks",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-nested-null-identity",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-nested-numeric-identity",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "discover-duplicate-nested-last-wins",
+      "matched": true,
+      "operation": "discover_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-unchanged",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-empty-history",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-both-empty",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-removed",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-additive",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-missing-path",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-missing-uuid",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-missing-nested",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-changed-path-102",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-changed-uuid-103",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-changed-nested-104",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-changed-nested-105",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-changed-nested-106",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-current-invalid-0",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-previous-invalid-0",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-current-invalid-1",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-previous-invalid-1",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-current-invalid-2",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-previous-invalid-2",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-current-invalid-3",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-previous-invalid-3",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-current-invalid-4",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-previous-invalid-4",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-number-equal",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "mapping-extra-record-field",
+      "matched": true,
+      "operation": "validate_previous_shares"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-0",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-1",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-2",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-3",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-4",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-5",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-6",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-7",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-8",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-9",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-10",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-11",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-12",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-13",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-14",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-15",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-16",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-17",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-18",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-19",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-20",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-21",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-22",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "remount-23",
+      "matched": true,
+      "operation": "remount_options"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-root",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-readonly-child",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-duplicate-root",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-empty",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-root-omitted",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-0",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-1",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-2",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-3",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-4",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-5",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-6",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-7",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-8",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-path-9",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-0",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-1",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-2",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-3",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-4",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-5",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-options-6",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-malformed-0",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-malformed-1",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-malformed-2",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "submount-malformed-3",
+      "matched": true,
+      "operation": "validate_submounts"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-root",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-root-multiple",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-valid",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-double",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-trailing",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-dot",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-dot-end",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-dotdot",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-symlink",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-symlink-parent",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-relative",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-empty",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-file",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "safe-path-missing",
+      "matched": true,
+      "operation": "require_safe_directory",
+      "original": {
+        "error": "filesystem error: cannot make canonical path: No such file or directory [/tmp/cloudsync-parity-AiurHI/paths/missing]",
+        "ok": false
+      },
+      "rust": {
+        "error": "No such file or directory (os error 2)",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "safe-path-not-directory",
+      "matched": true,
+      "operation": "require_safe_directory",
+      "original": {
+        "error": "filesystem error: cannot make canonical path: Not a directory [/tmp/cloudsync-parity-AiurHI/paths/file/child]",
+        "ok": false
+      },
+      "rust": {
+        "error": "Not a directory (os error 20)",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-dot-relative",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "safe-path-double-slash-leading",
+      "matched": true,
+      "operation": "require_safe_directory"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-0",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-1",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-2",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-3",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-4",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-5",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-6",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-7",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-8",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-9",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-10",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-11",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-12",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-13",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-14",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-15",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-16",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-17",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-18",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-19",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-20",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-21",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-22",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-23",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-24",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-25",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-26",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-27",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-28",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-29",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-30",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-0",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-1",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-2",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-3",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-4",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-5",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-6",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-7",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-8",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-9",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-10",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-11",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-12",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-parse-valid-13",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-0",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-1",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-2",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-3",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-4",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-5",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-6",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-7",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-8",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-9",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-10",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-11",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-12",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "json-parse-invalid-13",
+      "matched": false,
+      "operation": "parse_json",
+      "original": {
+        "decode_error": "invalid unicode code point at line 1 column 24",
+        "probe_non_json_output_hex": "7b226f6b223a20747275652c202276616c7565223a2022eda080227d"
+      },
+      "rust": {
+        "error": "invalid JSON response or state file",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": false,
+      "id": "json-parse-invalid-14",
+      "matched": false,
+      "operation": "parse_json",
+      "original": {
+        "decode_error": "invalid unicode code point at line 1 column 24",
+        "probe_non_json_output_hex": "7b226f6b223a20747275652c202276616c7565223a2022edb080227d"
+      },
+      "rust": {
+        "error": "invalid JSON response or state file",
+        "ok": false
+      }
+    },
+    {
+      "comparison": "outcome",
+      "full_json_value_equal": true,
+      "id": "json-parse-invalid-15",
+      "matched": true,
+      "operation": "parse_json"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-negative-zero",
+      "matched": true,
+      "operation": "json_dump"
+    },
+    {
+      "comparison": "exact",
+      "full_json_value_equal": true,
+      "id": "json-dump-over-f64-integer",
+      "matched": true,
+      "operation": "json_dump"
+    }
+  ],
+  "schema": 1,
+  "scope": "Original public host common/configure functions against the Rust translation; no vendor cloud-engine execution",
+  "source_sha256": {
+    "original/src/common.cpp": "7c4b3eb0d2cf4cc725a17974d1e8d2f8fef0f15d647bd9f9bf360a5a722bf193",
+    "original/src/common.hpp": "9601f28bd528f1e0e3c7142d63a194e1ec63ea37b67a5a66460883c8a06b9c72",
+    "original/src/configure.cpp": "4a6694cfda4119f8d2a322dc5a8b121057d6b06c0db0cbcfea2266f7e63e92bb",
+    "original/src/configure.hpp": "f95349ff19758675afea942b871646535dcdc9636387cd90833bb7fca87653c7",
+    "original/third_party/json11/json11.cpp": "f41e1b242768308a3fc62395d68e6b3c673c91e1d8ade31d8603964e8e17b443",
+    "original/third_party/json11/json11.hpp": "d3483048e71d6889b6e5b849bc1dd8dff18955ba667bb1254ee32d857603b4e8",
+    "rust/examples/parity_compare.rs": "7a9adaa64004b249af45c43c17338a37089b85ef9ee9552c5d1503d8cef41907",
+    "rust/examples/parity_probe.rs": "62d4e03009a8cdd19d50bec12e90cc3739b4b06cfeeaa768fa3979a2f843e1d6",
+    "rust/examples/parity_reference.rs": "7126c81c1b574f1199d791155e32ef4e81c3b22ac974ed04681d3d110ceeec8f",
+    "rust/src/common.rs": "30f7763281dc612d14bc7356a77248977d47bead5662ed7161b29c8be8046593",
+    "rust/src/configure.rs": "cd544fffbfc3ad7b824051eb32e3a146b1618c088e4d5806c8f00574dd6923c4",
+    "rust/tests/fixtures/parity_cases.jsonl": "ab22b9375042d7f49a94c6095f75909031770c894616a4194b9087ea50c4a74a",
+    "rust/tests/fixtures/reference_probe.cpp.txt": "3d3c37a49c55bac5a5a7cc6f63e5737e1d42e5961e640c937fe3f78bcf7f6943"
+  },
+  "stdout_sha256": {
+    "original": "df06b37e46d8a548e9e9486ffd2639d5c8599578de1d059897a204016e737ed5",
+    "rust": "8c26e5dae26b7d1c21327c0629c262d1ce534eb5be76fce8b4a3e6c51b43d370"
+  }
+}

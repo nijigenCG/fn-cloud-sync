@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "archive": "CloudSync-armv8-2.7.3-2721.spk",
+  "archive_sha256": "97da239d3ed6c2439bf49815668a4df2e5a9a0e45702bd175fbb6b1bf9182f59",
+  "signature_open": "ok",
+  "members": [
+    {
+      "member": "INFO",
+      "sha256": "18e2ebdee94d1f630474e2d5e99cab3b9b7538cc5a2266a1b27f21e30e0eaa46",
+      "bytes": 5093,
+      "identical_to_original_sdk_extraction": true
+    },
+    {
+      "member": "package.tgz",
+      "sha256": "6a992b2c2b0e36256841dbcf8e4152d291b566cbbec3e02151f83cd8c47565b4",
+      "bytes": 5455804,
+      "identical_to_original_sdk_extraction": true
+    },
+    {
+      "member": "scripts/start-stop-status",
+      "sha256": "65a62b211c701385b1953642b87346b52f8b05c0d0ebceedfb9b436d0f2e6b14",
+      "bytes": 706,
+      "identical_to_original_sdk_extraction": true
+    }
+  ],
+  "rust_caller": true,
+  "original_sdk_verification_retained": true,
+  "runtime_feature_parity_proven": false
+}

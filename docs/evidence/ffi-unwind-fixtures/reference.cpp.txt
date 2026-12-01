@@ -1,0 +1,6 @@
+#include "fixture.hpp"
+int main(int argc, char**) {
+    AbiProbe object;
+    object.Run(argc > 1);
+    return 0;
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "code_version": "0.2.2-rust.1",
+  "recorded_utc": "2026-11-30T17:29:14.801568+00:00",
+  "baseline_commit": "96d529af900b3635c31fc247c800071205477a34",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "commands": [
+    {
+      "name": "format",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.26,
+      "output_file": "validation-output/format.txt"
+    },
+    {
+      "name": "rust-tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "seconds": 3.144,
+      "output_file": "validation-output/rust-tests.txt",
+      "suites": [
+        {
+          "passed": 49,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 17,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "total_passed": 70,
+      "total_failed": 0,
+      "total_ignored": 0
+    },
+    {
+      "name": "clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "seconds": 0.129,
+      "output_file": "validation-output/clippy.txt"
+    },
+    {
+      "name": "release-x86_64",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--workspace"
+      ],
+      "exit_code": 0,
+      "seconds": 0.095,
+      "output_file": "validation-output/release-x86_64.txt"
+    },
+    {
+      "name": "release-aarch64",
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target",
+        "aarch64-unknown-linux-gnu",
+        "-p",
+        "cloudsync-native"
+      ],
+      "exit_code": 0,
+      "seconds": 0.074,
+      "output_file": "validation-output/release-aarch64.txt"
+    },
+    {
+      "name": "parity-probes",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--examples"
+      ],
+      "exit_code": 0,
+      "seconds": 0.063,
+      "output_file": "validation-output/parity-probes.txt"
+    },
+    {
+      "name": "shared-input-differential",
+      "argv": [
+        "target/debug/examples/parity_compare",
+        "<workspace>/port-validation/repro/configure-cpp-probe",
+        "target/debug/examples/parity_probe",
+        "docs/evidence/differential-report.json"
+      ],
+      "exit_code": 1,
+      "seconds": 0.238,
+      "output_file": "validation-output/shared-input-differential.txt",
+      "result": "known_behavior_differences_retained",
+      "all_inputs_equivalent": false
+    },
+    {
+      "name": "cargo-dependencies",
+      "argv": [
+        "target/release/cloudsync-port-xtask",
+        "audit-deps",
+        ".",
+        "aarch64-unknown-linux-gnu"
+      ],
+      "exit_code": 0,
+      "seconds": 0.131,
+      "output_file": "validation-output/cargo-dependencies.txt"
+    },
+    {
+      "name": "elf-arm-host",
+      "argv": [
+        "target/release/cloudsync-port-xtask",
+        "audit-elf",
+        "target/aarch64-unknown-linux-gnu/release/cloudsync-native",
+        "aarch64"
+      ],
+      "exit_code": 0,
+      "seconds": 0.005,
+      "output_file": "validation-output/elf-arm-host.txt"
+    },
+    {
+      "name": "elf-arm-helper",
+      "argv": [
+        "target/release/cloudsync-port-xtask",
+        "audit-elf",
+        "target/aarch64-unknown-linux-gnu/release/cloudsync-compat-helper",
+        "aarch64"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002,
+      "output_file": "validation-output/elf-arm-helper.txt"
+    },
+    {
+      "name": "version",
+      "argv": [
+        "target/release/cloudsync-native",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002,
+      "output_file": "validation-output/version.txt"
+    },
+    {
+      "name": "production-marker",
+      "argv": [
+        "target/release/cloudsync-native",
+        "--build-profile"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002,
+      "output_file": "validation-output/production-marker.txt"
+    },
+    {
+      "name": "helper-abi",
+      "argv": [
+        "target/release/cloudsync-compat-helper",
+        "--abi-profile"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002,
+      "output_file": "validation-output/helper-abi.txt"
+    }
+  ],
+  "source_hashes": {
+    ".cargo/config.toml": "34733246cad8d17db1b0c4e2d5c1b0ff5212da5574060f19e0e8941a9464ecf8",
+    "Cargo.lock": "a7f18f677a5a9975ff0f2895c7e70d6e4ec276a8b793ca6903ca9d062d67b1cd",
+    "Cargo.toml": "742023bfca00c4b21afe35174056cd162e05d6a618673e70fb69520e484989a6",
+    "examples/parity_compare.rs": "7a9adaa64004b249af45c43c17338a37089b85ef9ee9552c5d1503d8cef41907",
+    "examples/parity_probe.rs": "62d4e03009a8cdd19d50bec12e90cc3739b4b06cfeeaa768fa3979a2f843e1d6",
+    "examples/parity_reference.rs": "7126c81c1b574f1199d791155e32ef4e81c3b22ac974ed04681d3d110ceeec8f",
+    "rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
+    "src/bin/compat-helper.rs": "691bc16d664d2b2da2099a8e00fa273d0470c03e4e767856ee139c5fe1deb656",
+    "src/common.rs": "30f7763281dc612d14bc7356a77248977d47bead5662ed7161b29c8be8046593",
+    "src/configure/tests.rs": "88d4e0ba449bb172e144bf18996378da546db3d19eade7b45a06d26e41d8b4bb",
+    "src/configure.rs": "cd544fffbfc3ad7b824051eb32e3a146b1618c088e4d5806c8f00574dd6923c4",
+    "src/gateway.rs": "dd8cead46a6ea4b221d17472dc7eb9095aa2fc5b404c1d0ed03e389debad328e",
+    "src/gateway_tests.rs": "f93f774333d32de98476e4bb4f78b6b2a440f9549f62566b1799c5db7cab5165",
+    "src/lib.rs": "862fd2234aeac91fda5b1d850c0a0fabd0c6061561a3aae7b0a3906928928ad3",
+    "src/lifecycle.rs": "5c68d64d6e41b85a73959c0b7fdae5d829755fe3cd91c080ace2f8c31068cb41",
+    "src/main.rs": "f857bcc6c9872178af4ac0061d6a7b44aa1fe708248ca93c82d36a9b9140ebed",
+    "src/process_signals.rs": "6fe86032bb4d8d5eb464088a3e98834b0946af67fa9612d4b25bcfb01ea47eee",
+    "src/runtime.rs": "d1cf37083db1e0ae3cc56d4b794c7c15605746399655d10478fe8114fe41002f",
+    "tests/fixtures/parity_cases.jsonl": "ab22b9375042d7f49a94c6095f75909031770c894616a4194b9087ea50c4a74a",
+    "tests/process_entry.rs": "b55d00235f61c9d08f21e056d3b30baa3e4a245ee89c00f168b69498cfa78509",
+    "xtask/Cargo.toml": "b81ce94d5b9a0e05d3fbdb449ef6fbc712a37c9868590f87da841f96d76e58e2",
+    "xtask/src/main.rs": "b2ffcb83ed76e35fd8ea8a227865e7a97d22a6c5a2e56a0e046af6687d7c6a0f",
+    "xtask/src/sdk.rs": "ead3907a3822597eb969719a4793f2913a75cb4f0fd8337b3087512f8b41b211",
+    "xtask/src/stage.rs": "86bf1fd9478ccdedecde0ff47839b78a334ea88a560a0a0f6ceb5c62e36e49ff",
+    "xtask/src/ui.rs": "e269e41c4a1859b2f183086806388e6bcbb6b6ed24b367bfc9c7d3f27d402e2e",
+    "xtask/src/vendor_audit.rs": "5ff2d316510c6ea2e39478d69f8b3242143e871e0f225b1f21847e910c1055df"
+  },
+  "binaries": {
+    "x86_64/cloudsync-native": {
+      "path": "target/release/cloudsync-native",
+      "size": 846112,
+      "sha256": "3fb8cd38531be7e1d367a62c80c30382d1c2a744cddc01c88c079d2b16a26dbc"
+    },
+    "x86_64/cloudsync-compat-helper": {
+      "path": "target/release/cloudsync-compat-helper",
+      "size": 426840,
+      "sha256": "7b3abf7a7ab00cd40f8b20874b675f52ede478ea20e2efa4daa3a3bdefca003f"
+    },
+    "aarch64/cloudsync-native": {
+      "path": "target/aarch64-unknown-linux-gnu/release/cloudsync-native",
+      "size": 754480,
+      "sha256": "1ebdb7c12210a8d0808b4102fed817f3e1daed91c23c416db58bc39d2187fc47"
+    },
+    "aarch64/cloudsync-compat-helper": {
+      "path": "target/aarch64-unknown-linux-gnu/release/cloudsync-compat-helper",
+      "size": 394016,
+      "sha256": "50e32dae91f89f1c4acef88982903a3586797b8b2d70b0a1e755e57757529ec5"
+    }
+  },
+  "original_cloud_business_translated": false,
+  "real_fnos_tested": false,
+  "real_cloud_accounts_tested": false,
+  "full_pure_rust_acceptance_passed": false,
+  "known_behavior_differences": 2,
+  "final_source_snapshot_utc": "2026-11-30T17:32:27.390811+00:00",
+  "final_followup_validation": {
+    "reason": "Source auditor now explicitly lists non-executable original-code text evidence; active script/ELF backend restrictions remain in force. Rebuilt xtask and reran complete test/clippy/fmt gates.",
+    "cargo_test_exit_code": 0,
+    "cargo_clippy_exit_code": 0,
+    "cargo_fmt_check_exit_code": 0,
+    "rust_tests_passed": 70,
+    "rust_tests_failed": 0,
+    "evidence_text_is_product_backend": false
+  }
+}

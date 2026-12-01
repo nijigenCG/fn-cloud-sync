@@ -1,0 +1,430 @@
+/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */
+/* input=SYNO.CloudSync.so address=002189a4 selected=GetAvailableClouds */
+
+/* CloudSyncHandle::GetAvailableClouds() */
+
+void __thiscall CloudSyncHandle::GetAvailableClouds(CloudSyncHandle *this)
+
+{
+  filebuf *pfVar1;
+  undefined8 uVar2;
+  ulong uVar3;
+  undefined *puVar4;
+  undefined *puVar5;
+  ulong uVar6;
+  undefined1 *puVar7;
+  size_t sVar8;
+  char cVar9;
+  int iVar10;
+  Value *pVVar11;
+  long lVar12;
+  ulong uVar13;
+  long *plVar14;
+  ulong uVar15;
+  istream *piVar16;
+  istream *piVar17;
+  long *plVar18;
+  long *plVar19;
+  ValueIteratorBase aVStack_770 [32];
+  Value aVStack_750 [24];
+  Value aVStack_738 [24];
+  Value aVStack_720 [24];
+  long local_708;
+  ulong uStack_700;
+  long *local_6f8;
+  ulong local_6f0;
+  undefined1 *local_6d0 [2];
+  undefined1 auStack_6c0 [16];
+  undefined1 *local_6b0;
+  size_t local_6a8;
+  undefined1 auStack_6a0 [16];
+  filebuf *local_690;
+  undefined8 local_688;
+  undefined *local_680 [2];
+  undefined1 *local_670 [2];
+  undefined1 auStack_660 [16];
+  undefined1 *local_650;
+  undefined1 auStack_648 [8];
+  undefined1 auStack_640 [16];
+  undefined1 *local_630 [2];
+  undefined1 auStack_620 [16];
+  undefined1 *local_610 [2];
+  undefined1 auStack_600 [16];
+  undefined1 *local_5f0 [2];
+  undefined1 auStack_5e0 [16];
+  undefined1 *local_5d0 [2];
+  undefined1 auStack_5c0 [16];
+  undefined1 *local_5b0 [2];
+  undefined1 auStack_5a0 [16];
+  undefined1 *local_590;
+  undefined *local_588;
+  undefined1 auStack_580 [16];
+  undefined1 *local_570 [2];
+  undefined1 auStack_560 [16];
+  undefined1 *local_550 [2];
+  undefined1 auStack_540 [16];
+  undefined1 *local_530 [2];
+  undefined1 auStack_520 [16];
+  undefined1 *local_510 [2];
+  undefined1 auStack_500 [16];
+  undefined1 *local_4f0 [2];
+  undefined1 auStack_4e0 [16];
+  undefined1 *local_4d0 [2];
+  undefined1 auStack_4c0 [16];
+  undefined8 *local_4b0;
+  undefined2 local_4a8;
+  undefined8 local_4a0;
+  undefined8 uStack_498;
+  undefined1 *local_490;
+  undefined8 uStack_488;
+  undefined1 auStack_480 [16];
+  undefined1 *local_470 [2];
+  undefined1 auStack_460 [16];
+  undefined1 *local_450 [2];
+  undefined1 auStack_440 [16];
+  undefined1 *local_430 [2];
+  undefined1 auStack_420 [16];
+  undefined1 *local_410 [2];
+  undefined1 auStack_400 [16];
+  undefined1 *local_3f0 [2];
+  undefined1 auStack_3e0 [16];
+  undefined1 *local_3d0 [2];
+  undefined1 auStack_3c0 [16];
+  undefined1 *local_3b0 [2];
+  undefined1 auStack_3a0 [16];
+  undefined1 *local_390 [2];
+  undefined1 auStack_380 [16];
+  undefined1 *local_370 [2];
+  undefined1 auStack_360 [16];
+  undefined1 *local_350 [2];
+  undefined1 auStack_340 [16];
+  undefined1 *local_330 [2];
+  undefined1 auStack_320 [16];
+  undefined1 *local_310 [2];
+  undefined1 auStack_300 [16];
+  undefined1 *local_2f0 [2];
+  undefined1 auStack_2e0 [16];
+  undefined1 *local_2d0 [2];
+  undefined1 auStack_2c0 [16];
+  undefined1 *local_2b0 [2];
+  undefined1 auStack_2a0 [16];
+  undefined1 *local_290 [2];
+  undefined1 auStack_280 [16];
+  undefined1 *local_270 [2];
+  undefined1 auStack_260 [16];
+  undefined1 *local_250 [2];
+  undefined1 auStack_240 [16];
+  undefined1 *local_230 [2];
+  undefined1 auStack_220 [16];
+  undefined1 *local_210 [2];
+  undefined1 auStack_200 [16];
+  undefined1 *local_1f0 [2];
+  undefined1 auStack_1e0 [16];
+  undefined1 *local_1d0 [2];
+  undefined1 auStack_1c0 [16];
+  undefined1 *local_1b0 [2];
+  undefined1 auStack_1a0 [16];
+  undefined1 *local_190 [2];
+  undefined1 auStack_180 [16];
+  undefined1 *local_170 [2];
+  undefined1 auStack_160 [16];
+  undefined1 *local_150 [2];
+  undefined1 auStack_140 [16];
+  undefined1 *local_130 [2];
+  undefined1 auStack_120 [16];
+  undefined1 *local_110 [2];
+  undefined1 auStack_100 [16];
+  undefined1 *local_f0 [2];
+  undefined1 auStack_e0 [16];
+  undefined1 *local_d0 [2];
+  undefined1 auStack_c0 [16];
+  undefined1 *local_b0 [2];
+  undefined1 auStack_a0 [16];
+  undefined1 *local_90 [2];
+  undefined1 auStack_80 [16];
+  undefined1 *local_70 [2];
+  undefined1 auStack_60 [16];
+  undefined1 *local_50 [2];
+  undefined1 auStack_40 [16];
+  undefined1 *local_30 [2];
+  undefined1 auStack_20 [16];
+  istream aiStack_10 [8];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_005f7db8;
+  local_6d0[0] = auStack_6c0;
+  FUN_001d4230((string *)local_6d0,&DAT_004e8680,&DAT_004e86b1);
+  local_690 = (filebuf *)local_680;
+  FUN_001d4230((istream *)&local_690,&DAT_004e86b8,&DAT_004e86c9);
+  local_670[0] = auStack_660;
+  FUN_001d4230(local_670,&DAT_004e86d0,&DAT_004e86d6);
+  local_650 = auStack_640;
+  FUN_001d4230(&local_650,&DAT_004e86d8,&DAT_004e86e4);
+  local_630[0] = auStack_620;
+  FUN_001d4230(local_630,&DAT_004e86e8,&DAT_004e86ea);
+  local_610[0] = auStack_600;
+  FUN_001d4230((__basic_file<char> *)local_610,&DAT_004e86f0,&DAT_004e86fd);
+  local_5f0[0] = auStack_5e0;
+  FUN_001d4230(local_5f0,&DAT_004e8700,&DAT_004e8713);
+  local_5d0[0] = auStack_5c0;
+  FUN_001d4230(local_5d0,&DAT_004e8718,&DAT_004e8724);
+  local_5b0[0] = auStack_5a0;
+  FUN_001d4230(local_5b0,&DAT_004e1370,&DAT_004e1372);
+  local_590 = auStack_580;
+  FUN_001d4230(&local_590,&DAT_004e8728,&DAT_004e8733);
+  local_570[0] = auStack_560;
+  FUN_001d4230(local_570,&DAT_004e8738,&DAT_004e873a);
+  local_550[0] = auStack_540;
+  FUN_001d4230(local_550,&DAT_00555128,&DAT_0055512b);
+  local_530[0] = auStack_520;
+  FUN_001d4230(local_530,&DAT_004e8740,&DAT_004e8742);
+  local_510[0] = auStack_500;
+  FUN_001d4230(local_510,&DAT_004e8748,&DAT_004e874f);
+  local_4f0[0] = auStack_4e0;
+  FUN_001d4230(local_4f0,&DAT_004e84d0,&DAT_004e84d2);
+  local_4d0[0] = auStack_4c0;
+  FUN_001d4230(local_4d0,&DAT_004e8750,&DAT_004e875c);
+  local_4b0 = &local_4a0;
+  FUN_001d4230(&local_4b0,&DAT_004e8760,&DAT_004e8763);
+  local_490 = auStack_480;
+  FUN_001d4230(&local_490,&DAT_004e8768,&DAT_004e877c);
+  local_470[0] = auStack_460;
+  FUN_001d4230(local_470,&DAT_004e13c0,&DAT_004e13c3);
+  local_450[0] = auStack_440;
+  FUN_001d4230(local_450,&DAT_004e8780,&DAT_004e878c);
+  local_430[0] = auStack_420;
+  FUN_001d4230(local_430,&DAT_004e8790,&DAT_004e8792);
+  local_410[0] = auStack_400;
+  FUN_001d4230(local_410,&DAT_004e8798,&DAT_004e87ab);
+  local_3f0[0] = auStack_3e0;
+  FUN_001d4230(local_3f0,&DAT_004e87b0,&DAT_004e87b3);
+  local_3d0[0] = auStack_3c0;
+  FUN_001d4230(local_3d0,&DAT_004e87b8,&DAT_004e87c2);
+  local_3b0[0] = auStack_3a0;
+  FUN_001d4230(local_3b0,&DAT_004e87c8,&DAT_004e87ca);
+  local_390[0] = auStack_380;
+  FUN_001d4230(local_390,&DAT_004e87d0,&DAT_004e87d7);
+  local_370[0] = auStack_360;
+  FUN_001d4230(local_370,&DAT_004e87d8,&DAT_004e87e1);
+  local_350[0] = auStack_340;
+  FUN_001d4230(local_350,&DAT_004e87e8,&DAT_004e87f4);
+  local_330[0] = auStack_320;
+  FUN_001d4230(local_330,&DAT_004e87f8,&DAT_004e87ff);
+  local_310[0] = auStack_300;
+  FUN_001d4230(local_310,&DAT_004e8800,&DAT_004e8808);
+  local_2f0[0] = auStack_2e0;
+  FUN_001d4230(local_2f0,&DAT_004e8810,&DAT_004e8812);
+  local_2d0[0] = auStack_2c0;
+  FUN_001d4230(local_2d0,&DAT_004e8818,&DAT_004e882a);
+  local_2b0[0] = auStack_2a0;
+  FUN_001d4230(local_2b0,&DAT_004e8830,&DAT_004e8835);
+  local_290[0] = auStack_280;
+  FUN_001d4230(local_290,&DAT_004e8838,&DAT_004e8853);
+  local_270[0] = auStack_260;
+  FUN_001d4230(local_270,&DAT_004e8858,&DAT_004e8866);
+  local_250[0] = auStack_240;
+  FUN_001d4230(local_250,&DAT_004e8868,&DAT_004e887c);
+  local_230[0] = auStack_220;
+  FUN_001d4230(local_230,&DAT_004e8880,&DAT_004e8883);
+  local_210[0] = auStack_200;
+  FUN_001d4230(local_210,&DAT_004e8888,&DAT_004e8897);
+  local_1f0[0] = auStack_1e0;
+  FUN_001d4230(local_1f0,&DAT_004e8898,&DAT_004e889d);
+  local_1d0[0] = auStack_1c0;
+  FUN_001d4230(local_1d0,&DAT_004e88a0,&DAT_004e88a9);
+  local_1b0[0] = auStack_1a0;
+  FUN_001d4230(local_1b0,&DAT_004e88b0,&DAT_004e88b8);
+  local_190[0] = auStack_180;
+  FUN_001d4230(local_190,&DAT_004e88c0,&DAT_004e88ca);
+  local_170[0] = auStack_160;
+  FUN_001d4230(local_170,&DAT_004e87c0,&DAT_004e87c2);
+  local_150[0] = auStack_140;
+  FUN_001d4230(local_150,&DAT_004e88d0,&DAT_004e88de);
+  local_130[0] = auStack_120;
+  FUN_001d4230(local_130,&DAT_004e88e0,&DAT_004e88e3);
+  local_110[0] = auStack_100;
+  FUN_001d4230(local_110,&DAT_004e88e8,&DAT_004e88f9);
+  local_f0[0] = auStack_e0;
+  FUN_001d4230(local_f0,&DAT_004e8900,&DAT_004e8907);
+  local_d0[0] = auStack_c0;
+  FUN_001d4230(local_d0,&DAT_004e13a8,&DAT_004e13ae);
+  local_b0[0] = auStack_a0;
+  FUN_001d4230(local_b0,&DAT_004e3c50,&DAT_004e3c52);
+  local_90[0] = auStack_80;
+  FUN_001d4230(local_90,&DAT_004e8908,&DAT_004e8913);
+  local_70[0] = auStack_60;
+  FUN_001d4230(local_70,&DAT_004e8918,&DAT_004e8921);
+  local_50[0] = auStack_40;
+  FUN_001d4230(local_50,&DAT_004e8928,&DAT_004e8939);
+  local_30[0] = auStack_20;
+  FUN_001d4230(local_30,&DAT_004e8928,&DAT_004e8939);
+  std::
+  _Hashtable<std::__cxx11::string,std::pair<std::__cxx11::string_const,std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,std::__cxx11::string>>,std::__detail::_Select1st,std::equal_to<std::__cxx11::string>,std::hash<std::__cxx11::string>,std::__detail::_Mod_range_hashing,std::__detail::_Default_ranged_hash,std::__detail::_Prime_rehash_policy,std::__detail::_Hashtable_traits<true,false,true>>
+  ::_Hashtable<std::pair<std::__cxx11::string_const,std::__cxx11::string>const*>
+            ((_Hashtable<std::__cxx11::string,std::pair<std::__cxx11::string_const,std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,std::__cxx11::string>>,std::__detail::_Select1st,std::equal_to<std::__cxx11::string>,std::hash<std::__cxx11::string>,std::__detail::_Mod_range_hashing,std::__detail::_Default_ranged_hash,std::__detail::_Prime_rehash_policy,std::__detail::_Hashtable_traits<true,false,true>>
+              *)&local_708,(istream *)&local_690,aiStack_10,0,aVStack_750,aVStack_738,aVStack_720,0)
+  ;
+  piVar16 = aiStack_10;
+  do {
+    piVar17 = piVar16 + -0x40;
+    if (*(istream **)(piVar16 + -0x20) != piVar16 + -0x10) {
+      operator_delete(*(istream **)(piVar16 + -0x20));
+    }
+    if (*(istream **)piVar17 != piVar16 + -0x30) {
+      operator_delete(*(istream **)piVar17);
+    }
+    piVar16 = piVar17;
+  } while (piVar17 != (istream *)&local_690);
+  Json::Value::Value(aVStack_750,0);
+  pVVar11 = (Value *)Json::Value::operator[]((char *)aVStack_750);
+  Json::Value::Value(aVStack_720,6);
+  Json::Value::operator=(pVVar11,aVStack_720);
+  Json::Value::~Value(aVStack_720);
+  cVar9 = IsFileExist((string *)local_6d0);
+  if (cVar9 == '\0') {
+    SYNO::APIResponse::SetSuccess(*(Value **)(this + 8));
+  }
+  else {
+    Json::Value::Value(aVStack_738,0);
+    std::ios_base::ios_base((ios_base *)&local_588);
+    puVar5 = PTR_vtable_005f7d00;
+    local_4a8 = 0;
+    local_4b0 = (undefined8 *)0x0;
+    pfVar1 = *(filebuf **)(PTR_VTT_005f7cc0 + 8);
+    uVar2 = *(undefined8 *)(PTR_VTT_005f7cc0 + 0x10);
+    local_588 = PTR_vtable_005f7d00 + 0x10;
+    uStack_498 = 0;
+    local_4a0 = 0;
+    uStack_488 = 0;
+    local_490 = (undefined1 *)0x0;
+    local_690 = pfVar1;
+    *(undefined8 *)((istream *)&local_690 + *(long *)(pfVar1 + -0x18)) = uVar2;
+    local_688 = 0;
+    std::ios::init((streambuf *)((istream *)&local_690 + *(long *)(pfVar1 + -0x18)));
+    puVar4 = PTR_vtable_005f77e8;
+    local_690 = (filebuf *)(PTR_vtable_005f77e8 + 0x18);
+    local_588 = PTR_vtable_005f77e8 + 0x40;
+    std::filebuf::filebuf((filebuf *)local_680);
+    std::ios::init((streambuf *)&local_588);
+    lVar12 = std::filebuf::open((filebuf *)local_680,local_6d0[0],0xc);
+    piVar16 = (istream *)&local_690 + *(long *)(local_690 + -0x18);
+    if (lVar12 == 0) {
+      std::ios::clear(piVar16,*(uint *)((long)local_670 + *(long *)(local_690 + -0x18)) | 4);
+    }
+    else {
+      std::ios::clear(piVar16,0);
+    }
+    Json::operator>>((istream *)&local_690,aVStack_738);
+    Json::Value::operator[]((char *)aVStack_738);
+    Json::Value::begin();
+    Json::Value::end();
+    while (cVar9 = Json::ValueIteratorBase::isEqual(aVStack_770), cVar9 == '\0') {
+      Json::ValueIteratorBase::deref();
+      Json::Value::asString_abi_cxx11_();
+      sVar8 = local_6a8;
+      puVar7 = local_6b0;
+      if (local_6f0 < 0x15) {
+        plVar18 = local_6f8;
+        if (local_6f8 != (long *)0x0) {
+LAB_002192b4:
+          if ((sVar8 != plVar18[2]) ||
+             ((sVar8 != 0 && (iVar10 = memcmp(puVar7,(void *)plVar18[1],sVar8), iVar10 != 0))))
+          goto LAB_002192ac;
+          if (puVar7 != auStack_6a0) {
+            operator_delete(puVar7);
+          }
+LAB_002192e8:
+          pVVar11 = (Value *)Json::Value::operator[]((char *)aVStack_750);
+          Json::Value::Value(aVStack_720,(string *)(plVar18 + 5));
+          Json::Value::append(pVVar11);
+          Json::Value::~Value(aVStack_720);
+          goto LAB_00219318;
+        }
+LAB_00219324:
+        if (puVar7 != auStack_6a0) {
+          operator_delete(puVar7);
+        }
+      }
+      else {
+        uVar13 = std::_Hash_bytes(local_6b0,local_6a8,0xc70f6907);
+        sVar8 = local_6a8;
+        puVar7 = local_6b0;
+        uVar6 = uStack_700;
+        uVar15 = 0;
+        if (uStack_700 != 0) {
+          uVar15 = uVar13 / uStack_700;
+        }
+        lVar12 = uVar13 - uVar15 * uStack_700;
+        plVar18 = *(long **)(local_708 + lVar12 * 8);
+        if (plVar18 == (long *)0x0) {
+          if (local_6b0 != auStack_6a0) {
+            operator_delete(local_6b0);
+          }
+        }
+        else {
+          uVar15 = ((long *)*plVar18)[9];
+          plVar14 = (long *)*plVar18;
+          while( true ) {
+            plVar19 = plVar14;
+            if (((uVar15 == uVar13) && (sVar8 == plVar19[2])) &&
+               ((sVar8 == 0 || (iVar10 = memcmp(puVar7,(void *)plVar19[1],sVar8), iVar10 == 0)))) {
+              plVar18 = (long *)*plVar18;
+              if (puVar7 != auStack_6a0) {
+                operator_delete(puVar7);
+              }
+              if (plVar18 == (long *)0x0) goto LAB_00219318;
+              goto LAB_002192e8;
+            }
+            plVar14 = (long *)*plVar19;
+            if (plVar14 == (long *)0x0) break;
+            uVar15 = plVar14[9];
+            uVar3 = 0;
+            if (uVar6 != 0) {
+              uVar3 = uVar15 / uVar6;
+            }
+            if (lVar12 != uVar15 - uVar3 * uVar6) break;
+            plVar18 = plVar19;
+          }
+          if (puVar7 != auStack_6a0) {
+            operator_delete(puVar7);
+          }
+        }
+      }
+LAB_00219318:
+      Json::ValueIteratorBase::increment();
+    }
+    SYNO::APIResponse::SetSuccess(*(Value **)(this + 8));
+    local_690 = (filebuf *)(puVar4 + 0x18);
+    local_680[0] = PTR_vtable_005f7de0 + 0x10;
+    local_588 = puVar4 + 0x40;
+    std::filebuf::close();
+    std::__basic_file<char>::~__basic_file((__basic_file<char> *)local_610);
+    local_680[0] = PTR_vtable_005f7c00 + 0x10;
+    std::locale::~locale(auStack_648);
+    local_690 = pfVar1;
+    *(undefined8 *)((istream *)&local_690 + *(long *)(pfVar1 + -0x18)) = uVar2;
+    local_588 = puVar5 + 0x10;
+    local_688 = 0;
+    std::ios_base::~ios_base((ios_base *)&local_588);
+    Json::Value::~Value(aVStack_738);
+  }
+  Json::Value::~Value(aVStack_750);
+  std::
+  _Hashtable<std::__cxx11::string,std::pair<std::__cxx11::string_const,std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,std::__cxx11::string>>,std::__detail::_Select1st,std::equal_to<std::__cxx11::string>,std::hash<std::__cxx11::string>,std::__detail::_Mod_range_hashing,std::__detail::_Default_ranged_hash,std::__detail::_Prime_rehash_policy,std::__detail::_Hashtable_traits<true,false,true>>
+  ::~_Hashtable((_Hashtable<std::__cxx11::string,std::pair<std::__cxx11::string_const,std::__cxx11::string>,std::allocator<std::pair<std::__cxx11::string_const,std::__cxx11::string>>,std::__detail::_Select1st,std::equal_to<std::__cxx11::string>,std::hash<std::__cxx11::string>,std::__detail::_Mod_range_hashing,std::__detail::_Default_ranged_hash,std::__detail::_Prime_rehash_policy,std::__detail::_Hashtable_traits<true,false,true>>
+                 *)&local_708);
+  if (local_6d0[0] != auStack_6c0) {
+    operator_delete(local_6d0[0]);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_005f7db8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_005f7db8,0,
+                     local_8 - *(long *)PTR___stack_chk_guard_005f7db8);
+  }
+  return;
+LAB_002192ac:
+  plVar18 = (long *)*plVar18;
+  if (plVar18 == (long *)0x0) goto LAB_00219324;
+  goto LAB_002192b4;
+}
+

@@ -1,17 +1,9 @@
-# Source provenance
+# 来源说明
 
-This source tree is based on https://github.com/nijigenCG/fn-cloud-sync at commit
-`b672493563c871761dffe23b3e2842bada78dd25`.
+本项目接续 nijigenCG/fn-cloud-sync 的固定提交 96d529af900b3635c31fc247c800071205477a34。当前包包含项目适配代码的 Rust 移植、构建工具、测试、行为对照、静态分析和交接文档。
 
-The upstream repository did not include a top-level license file at this
-revision. Existing notices and source provenance are preserved. This document
-does not grant rights over Synology, fnOS or cloud-provider components.
+原厂 Cloud Sync、DSM 和 SDK 的代码与资产归原权利人。源码交付没有捆绑 SPK/PAT/SDK、原厂 ELF、整套原厂界面、用户数据库或账号凭据。兼容构建按固定官方输入保留它们；Rust FFI 调用原库不代表原厂库已经改写或获得新的分发许可。本说明不授予第三方资产额外权利。
 
-The bundled JSON parser retains its original MIT license in
-`third_party/json11/LICENSE.txt`. Its exact upstream revision is recorded in
-`third_party/README.md`.
+`docs/evidence/decompiled/` 的内容为特定公开发行二进制的局部反编译分析资料，类型、命名和控制流可能存在推断错误；不能把它们当成取得的原始 C++ 源码或完整函数语义。全库分析与原厂业务 Rust 翻译尚未完成。
 
-The source distribution excludes Synology packages, firmware, SDK binaries,
-original vendor JavaScript, icons, user credentials, databases and test data.
-Analysis reports contain interface metadata and original explanatory analysis.
-The build downloads or consumes the official inputs described in BUILD.md.
+原 json11 许可保留在 third_party/json11/LICENSE.txt，供行为对照和兼容算法的来源记录。正常构建不编译该 C++ 库。`tests/fixtures/*.cpp.txt` 是外部对照所需的文本夹具，不参与正常应用构建或运行。Cargo.lock 和活动依赖审计记录实际使用的 Rust crates 版本与许可。

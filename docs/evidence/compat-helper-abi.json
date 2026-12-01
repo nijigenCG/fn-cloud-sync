@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "baseline": "96d529af900b3635c31fc247c800071205477a34",
+  "types": {
+    "WebMan": {
+      "size": 672,
+      "align": 8
+    },
+    "HtmlHandlerV2": {
+      "size": 24,
+      "align": 8
+    }
+  },
+  "measured_architectures": [
+    "x86_64-linux-gnu",
+    "aarch64-unknown-linux-gnu"
+  ],
+  "method": "C++ compile-time sizeof/alignof from DSM 7.3 shared SDK headers; execute x86_64 probe, inspect AArch64 ELF .data constants",
+  "dsm_headers_source": "verified ds.broadwellnk-7.3.dev.txz shared headers; AArch64 standard/system headers from verified ds.rtd1619b-7.3.env.txz",
+  "aarch64_compiler": "official SDK GCC 12.2.0",
+  "reference_probe_sha256": "1e92150bf63c44c331c05a373212c451252dec8732d679ba85859f046903e473",
+  "normal_path": "WebMan C1 -> HtmlHandlerV2 C1 -> PrintHtml -> HtmlHandlerV2 D1 -> WebMan D1",
+  "cpp_ffi_abi": "C-unwind",
+  "required_target_env": "gnu",
+  "real_dsm_execution_verified": false,
+  "vendor_libraries_translated": false,
+  "review_date": "2026-12-01",
+  "reviewed_helper_source_sha256": "691bc16d664d2b2da2099a8e00fa273d0470c03e4e767856ee139c5fe1deb656",
+  "vendor_dso_lifetime": "dlopen references retained until one-shot helper process exits; no dlclose in VendorLibrary Drop",
+  "exception_fixture_report": "abi-unwind-after.json",
+  "exception_fixture_cases_passed": 6,
+  "exception_fixture_case_count": 6,
+  "exception_fixture_architecture": "x86_64-unknown-linux-gnu",
+  "exception_fixture_observation": "normal return exits 0 and uncaught foreign exception terminates SIGABRT for C++ reference and Rust panic=abort/panic=unwind. Logs and unwind cleanup are not identical; actual DSM functions were not executed.",
+  "arm64_exception_fixture_executed": false,
+  "exception_fixture_reviewed_helper_source_sha256": "f5919bc354f1b1a3889512926f0681385c4c5c9e0018e8983d650ff9d81754ce",
+  "exception_fixture_source_snapshot_note": "Historical source review snapshot preserved in abi-unwind-after.json. Synthetic fixture source and executions are unchanged; subsequent SIGPIPE entry changes are reviewed separately.",
+  "reviewed_helper_source_sha256_scope": "Current static source review only; not a new DSM execution or a replacement for the historical exception fixture snapshot. Refresh after final formatting.",
+  "entry_signal_preservation": {
+    "implementation": "ELF .init_array captures pre-Rust-runtime SIGPIPE sigaction; helper dispatch restores it; package-status Command pre_exec preserves the current action in its child.",
+    "source": "src/process_signals.rs",
+    "source_sha256": "6fe86032bb4d8d5eb464088a3e98834b0946af67fa9612d4b25bcfb01ea47eee",
+    "review_type": "static source inspection",
+    "initializer_sole_writer": true,
+    "no_references_to_uninitialized_sigaction": true,
+    "release_acquire_publication": true,
+    "initializer_uses_only_libc_and_atomics": true,
+    "observed_memory_safety_blocker": false,
+    "constructor_order_and_default_ignore_cases_verified_by_this_static_review": false,
+    "production_dsm_execution_verified": false,
+    "new_signal_test_evidence": "See final validation and signal-specific test report; not covered by abi-unwind-after.json."
+  }
+}

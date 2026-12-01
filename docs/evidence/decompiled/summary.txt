@@ -1,0 +1,10 @@
+program=SYNO.CloudSync.so
+image_base=00100000
+language=AARCH64:LE:64:v8A
+function_count=10010
+GetAvailableClouds	002189a4	OK	CloudSyncHandle::GetAvailableClouds
+BaiduSliceUpload	002b9ea0	OK	BaiduAPI::SliceUpload
+GoogleUploadFile	0030fca0	OK	GD_Transport::UploadFile
+GoogleDownloadFromURL	00309190	OK	GD_Transport::DownloadFromURL
+OneDriveGetDefaultDrive	0039bbe4	OK	OneDriveV1Protocol::GetDefaultDrive
+OneDriveDownloadRemoteFile	003356a0	OK	OneDriveV1Transport::DownloadRemoteFile

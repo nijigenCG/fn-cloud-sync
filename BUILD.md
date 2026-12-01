@@ -1,91 +1,120 @@
-# 构建 fn-cloud-sync 0.2 原生适配开发版
+# 构建与复现：0.2.2-rust.1
 
-## 原生程序与开发测试
+## 目标与源码范围
 
-在 Linux 上编译宿主适配程序，只需要 C++17 编译器与 GNU Make：
+部署目标为 ARM64 fnOS GNU/glibc。宿主沿用 NSS；兼容 helper 加载原 DSM GNU/C++ 库，故当前保真分支明确禁止 musl 目标。源码包附 Rust 1.100.1 配置与 Cargo.lock。首次构建需下载工具链和 Rust crates；未将整个 Cargo registry 放入源码 ZIP。
+
+正常应用构建全部来自 Rust 源码。外部差分验证需要 C++ 编译器来运行固定原版参考实现；该参考代码不进入运行包。原厂运行时是目前保留的必要输入，尚未完成 Rust 库体替换。
+
+## 本机编译与测试
 
 ```bash
-make -j2
-./build/cloudsync-native --version
-make test
+cargo build --locked --release -p cloudsync-native
+cargo build --locked --release -p cloudsync-port-xtask
+cargo test --locked --workspace
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo fmt --all -- --check
+./target/release/cloudsync-native --version
+./target/release/cloudsync-native --build-profile
 ```
 
-`make test` 还使用 Python 3、Node.js、系统 C 编译器和本地 loopback。测试不会接触真实 NAS 数据；测试专用网关仅在独立测试目标中编译。某些执行环境禁止 Unix listener，相关用例会明确 skip。缺少官方解包输入时，原厂 UI 样本测试会 skip，普通源码测试仍可运行。完整验证范围见 `docs/VALIDATION.md`。
+正式 host 必须显示 `production`。`gateway-test-sandbox` 只用于独立测试，打包器会拒绝带该标记的二进制。真实 gateway/configure/runtime 涉及原状态和系统权限，不能用生产目录进行开发测试。
 
-部署目标为 ARM64 fnOS。应在该目标机上编译宿主程序以匹配宿主系统库。`lab/native-ui-entry.cpp` 和 `native-share-init.cpp` 使用下文的 DSM SDK 头文件和库，渲染入口直接链接 `-lsynohtmlhandler -ldsm`。ARM64 FPK 应在 ARM64 目标上构建和验收。
+原 C++ 与 Rust 的249输入差分复现命令见 `docs/evidence/HOST_PARITY.md`。已记录的两处非法Unicode输入差异使比较器返回非零；不得通过删除失败样本制造全通过。
 
-## 从官方归档构建 FPK
+## ARM64 GNU 交叉编译
 
-在 ARM64 飞牛 fnOS 上执行。需要 Python 3.11 或更高版本、C/C++ 编译器、GNU tar、xz、curl 和 [飞牛官方打包工具 fnpack](https://developer.fnnas.com/docs/)。本项目验证过 fnpack 1.2.4。构建在临时目录展开 DSM SDK 和运行文件，请准备足够空间。下面的相对路径均从仓库根目录开始。
+本轮使用官方已校验的 `ds.rtd1619b-7.3.env.txz` 内 GCC 12.2.0 作为链接器；Rust 代码由 rustc 编译。SDK 只负责标准目标链接设施，应用没有 C/C++ 源构建步骤。
 
-## 下载并校验
+```bash
+rustup target add aarch64-unknown-linux-gnu --toolchain 1.100.1
+mkdir -p .tmp/toolchain-arm64
+tar -xJf .tmp/downloads/ds.rtd1619b-7.3.env.txz -C .tmp/toolchain-arm64
+CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER="$(pwd)/.tmp/toolchain-arm64/usr/local/aarch64-unknown-linux-gnu/bin/aarch64-unknown-linux-gnu-gcc" \
+  cargo build --release --locked --target aarch64-unknown-linux-gnu -p cloudsync-native
+```
 
-| 输入 | 官方文件 |
+生成 `target/aarch64-unknown-linux-gnu/release/cloudsync-native` 和 `cloudsync-compat-helper`。原生 ARM64 fnOS 可以在主机上直接使用 GNU Rust 工具链编译；必须核对目标库版本和发行环境。
+
+`compat-helper` 固定 WebMan=672/align8、HtmlHandlerV2=24/align8，且校验实际原库 SHA256。当前资料来自固定 DSM 7.3 共享头文件及实际 ARM64/x86_64 编译常量。真实类调用、异常和 loader 全路径仍需目标机验证。升级 DSM 输入不能只改哈希跳过 ABI 复核。
+
+## 官方输入
+
+| 文件 | 官方固定地址 |
 | --- | --- |
-| Cloud Sync ARMv8 2.7.3-2721 | [CloudSync-armv8-2.7.3-2721.spk](https://global.synologydownload.com/download/Package/spk/CloudSync/2.7.3-2721/CloudSync-armv8-2.7.3-2721.spk) |
-| DSM 7.3.2-86009 DS223 | [DSM_DS223_86009.pat](https://global.synologydownload.com/download/DSM/release/7.3.2/86009/DSM_DS223_86009.pat) |
-| DSM 7.3 RTD1619B SDK | [开发库 dev.txz](https://global.synologydownload.com/download/ToolChain/toolkit/7.3/rtd1619b/ds.rtd1619b-7.3.dev.txz)、[头文件环境 env.txz](https://global.synologydownload.com/download/ToolChain/toolkit/7.3/rtd1619b/ds.rtd1619b-7.3.env.txz) |
+| CloudSync ARMv8 2.7.3-2721 | https://global.synologydownload.com/download/Package/spk/CloudSync/2.7.3-2721/CloudSync-armv8-2.7.3-2721.spk |
+| DSM DS223 7.3.2-86009 | https://global.synologydownload.com/download/DSM/release/7.3.2/86009/DSM_DS223_86009.pat |
+| ARM64 工具链环境 | https://global.synologydownload.com/download/ToolChain/toolkit/7.3/rtd1619b/ds.rtd1619b-7.3.env.txz |
+| ARM64 SDK 开发库 | https://global.synologydownload.com/download/ToolChain/toolkit/7.3/rtd1619b/ds.rtd1619b-7.3.dev.txz |
+| x86_64 SDK 开发库 | https://global.synologydownload.com/download/ToolChain/toolkit/7.3/broadwellnk/ds.broadwellnk-7.3.dev.txz |
 
-保留原文件名并放在 `.tmp/downloads/`。对照仓库校验表检查全部文件。
+放在 `.tmp/downloads/`，按 `sources/SHA256SUMS` 核对。`sha256sum --check --ignore-missing ../../sources/SHA256SUMS` 可检查已下载项；调用者还须确认其平台所需文件确实在。x86_64 主机使用 broadwellnk SDK 验签，ARM64 主机使用 rtd1619b SDK，不能加载另一架构库。
 
-```bash
-(cd .tmp/downloads && sha256sum --check ../../sources/SHA256SUMS)
-```
+## Rust 调用原 SDK 验签并提取输入
 
-## 准备构建输入
-
-在干净的构建目录中执行以下命令。SDK 和签名归档内容均解到 `.tmp/`。解包工具使用原版 SDK 验证签名并复核输入哈希。
+以下为 x86_64 的示例。每次目标目录必须为空。原厂签名验证仍由 SDK 的 synoarchive API 完成，Rust 调用器先验证归档 SHA，并把同一打开的文件描述符交给 SDK。
 
 ```bash
-set -euo pipefail
-inputs="$(pwd -P)/.tmp"
-downloads="$inputs/downloads"
-mkdir -p "$inputs"/{toolkit73/dev,sdk-ui-headers,dsm73/pat,spk-2721/meta,fnos-vendor-relay/spk}
+mkdir -p .tmp/host-sdk .tmp/spk-2721/meta .tmp/dsm73/pat .tmp/fnos-vendor-relay/spk
+tar -xJf .tmp/downloads/ds.broadwellnk-7.3.dev.txz -C .tmp/host-sdk
+fncs_sdk_lib="$(pwd)/.tmp/host-sdk/usr/local/x86_64-pc-linux-gnu/x86_64-pc-linux-gnu/sys-root/usr/lib"
 
-tar -xJf "$downloads/ds.rtd1619b-7.3.dev.txz" -C "$inputs/toolkit73/dev"
-tar -xJf "$downloads/ds.rtd1619b-7.3.env.txz" -C "$inputs/sdk-ui-headers"
+LD_LIBRARY_PATH="$fncs_sdk_lib" ./target/release/cloudsync-port-xtask sdk-extract \
+  .tmp/downloads/CloudSync-armv8-2.7.3-2721.spk .tmp/spk-2721/meta spk \
+  97da239d3ed6c2439bf49815668a4df2e5a9a0e45702bd175fbb6b1bf9182f59 \
+  "$fncs_sdk_lib/libsynocodesign.so.7" INFO package.tgz scripts/start-stop-status
 
-sdk_lib="$inputs/toolkit73/dev/usr/local/aarch64-unknown-linux-gnu/aarch64-unknown-linux-gnu/sysroot/usr/lib"
-sha_from_table() { awk -v name="$1" '$2 == name { print $1 }' sources/SHA256SUMS; }
+LD_LIBRARY_PATH="$fncs_sdk_lib" ./target/release/cloudsync-port-xtask sdk-extract \
+  .tmp/downloads/DSM_DS223_86009.pat .tmp/dsm73/pat pat \
+  7f8bd35b2b37873c17fa0f7294b295599d6c368a4847b47652a2ee556cac7a3f \
+  "$fncs_sdk_lib/libsynocodesign.so.7" hda1.tgz packages/QuickConnect-armv8-1.0.9-0171.spk
 
-spk=CloudSync-armv8-2.7.3-2721.spk
-env LD_LIBRARY_PATH="$sdk_lib" python3 lab/synoarchive.py \
-  "$downloads/$spk" "$inputs/spk-2721/meta" --kind spk --sha256 "$(sha_from_table "$spk")" \
-  --member INFO --member package.tgz --member scripts/start-stop-status
-
-pat=DSM_DS223_86009.pat
-relay=packages/QuickConnect-armv8-1.0.9-0171.spk
-env LD_LIBRARY_PATH="$sdk_lib" python3 lab/synoarchive.py \
-  "$downloads/$pat" "$inputs/dsm73/pat" --kind pat --sha256 "$(sha_from_table "$pat")" \
-  --member hda1.tgz --member "$relay"
-
-env LD_LIBRARY_PATH="$sdk_lib" python3 lab/synoarchive.py \
-  "$inputs/dsm73/pat/$relay" "$inputs/fnos-vendor-relay/spk" --kind spk \
-  --sha256 c1a5055bbef210662a1488b7a72842149f6782915a7cca1ea362c9d8356ebce1 \
-  --member package.tgz
+LD_LIBRARY_PATH="$fncs_sdk_lib" ./target/release/cloudsync-port-xtask sdk-extract \
+  .tmp/dsm73/pat/packages/QuickConnect-armv8-1.0.9-0171.spk .tmp/fnos-vendor-relay/spk spk \
+  c1a5055bbef210662a1488b7a72842149f6782915a7cca1ea362c9d8356ebce1 \
+  "$fncs_sdk_lib/libsynocodesign.so.7" package.tgz
 ```
 
-## 打包
+ARM64 SDK 的 sysroot 目录名不同，按其实际目录调整 `fncs_sdk_lib`。三个解包成员包可能是 XZ 格式，不能根据 `.tgz` 后缀推断 gzip；Rust staging 按实际魔数选择解码器。
+
+## 生成原业务完整保留的安装目录
 
 ```bash
-sudo python3 lab/build-fnos-app.py --fnpack /usr/local/bin/fnpack
+cargo xtask package-stage . .tmp \
+  target/aarch64-unknown-linux-gnu/release/cloudsync-native \
+  target/aarch64-unknown-linux-gnu/release/cloudsync-compat-helper \
+  ../fncs-stage-arm64
 ```
 
-构建器先用 Make 编译新的 C++ 宿主适配程序，再从已验证的归档提取原厂运行文件，编译三个小型兼容入口。它对原厂配置应用单应用入口补丁，生成 ELF/UI 依赖报告并验证必需 ELF 闭包，最后调用 fnpack 生成 `.tmp/fnos-build/cloudsync-native.fpk`。如果 fnpack 已在构建进程的 PATH 中，可省略 `--fnpack`。构建输入和输出可分别用 `--inputs` 与 `--output` 指定，输出目录必须尚未创建。
+输出路径必须不存在。该命令：
 
-可用 `--native-binary /absolute/path/cloudsync-native` 指定预编译的 ARM64 宿主程序；构建器检查 ELF 架构，不接受 x86_64 文件。不要传入启用了测试宏的产物。
+1. 校验所有固定输入成员摘要及正式 ARM64 ELF；要求 host 具有 production 标记。
+2. 保留原 93 项明确成员、16 个目录前缀和原厂包完整内容，不执行静态裁剪。
+3. 只应用原版已有的 standalone/FileChooser 补丁，生成原厂逐文件前后清单、provider数组和61方法不变证明。
+4. 将 Rust host/helper 放入原路径；在 cmd 中放置同包 Rust hook，生成九个仅转交执行的 Bash 入口，适配平台脚本调用与预安装阶段。
+5. 运行 Rust ELF 依赖闭包审计；missing、unresolved、parse error 或未知搜索语义会阻止归档。
+6. 写入 `rootfs.tar.gz`、校验值及构建证据。归档保留原所有者和权限；非root构建对自己新建的不可读文件临时加读权限，随后恢复，输入目录不修改。
 
-默认构建保留兼容依赖。明确需要测试静态裁剪候选时，使用独立输出目录：
+生成 `cloudsync-native/` 后，在安装了官方 fnpack 的环境运行：
 
 ```bash
-sudo python3 lab/build-fnos-app.py \
-  --fnpack /usr/local/bin/fnpack \
-  --output .tmp/fnos-build-experimental \
-  --experimental-prune
+fnpack build --nosign -d ../fncs-stage-arm64/cloudsync-native
 ```
 
-该选项只在新建副本里删除报告允许的 `/usr/lib` 顶层候选库，并记录每个删除项。它不证明动态加载、服务商插件和全功能兼容；目标机回归前保留兼容构建。详见 `docs/PRUNING.md`。
+本轮已执行官方 fnpack 1.3.3 的未签名本地打包；生产签名与安装验收未执行。各项实际结果以 `docs/VALIDATION.md` 为准。staging 成功不表示已经生成可用 FPK。本版保留平台脚本调用形态，九个入口每个只有 shebang 和 exec 转接。生命周期逻辑均在 Rust；同包 hook 避免预安装和旧版升级时调用尚不存在的 Rust 子命令。薄壳生成、参数与退出码可在构建机验证，真实 App Center 的调用和升级流程仍须目标机验收。
 
-构建输出还包含 `build-inputs.json`、`dependency-report.json`、`ui-dependencies.json`、`standalone-entry.json`、`pruning-report.json`。完整输入摘要是复现记录，官方原始归档校验与验签仍按上面的步骤执行。
+## 审计与交付
 
-生成的 FPK 含原版运行组件，供本地安装使用。安装、账号设置和同步步骤见 [README](README.md)。
+```bash
+cargo xtask audit-tree .
+cargo xtask audit-deps . aarch64-unknown-linux-gnu
+cargo xtask audit-elf target/aarch64-unknown-linux-gnu/release/cloudsync-native aarch64
+cargo xtask vendor-audit ../fncs-stage-arm64/rootfs docs/evidence/dependency-profile.json
+cargo xtask source-zip . ../fn-cloud-sync-native-0.2.2-rust.1-source.zip
+cargo xtask delivery-zip \
+  ../fn-cloud-sync-native-0.2.2-rust.1-source.zip \
+  REQUIREMENTS.md HANDOVER.md docs/VALIDATION.md \
+  ../fn-cloud-sync-native-0.2.2-rust.1-delivery.zip
+```
+
+所有打包输出使用新路径，已有文件不会被覆盖。源码 ZIP 排除 `.git`、构建产物、SDK/原厂包、用户数据库、凭据和状态；必要原厂文件通过固定官方输入准备。内层 SOURCE_MANIFEST 与外层 DELIVERY_MANIFEST/SHA256SUMS 供接手方核验。

@@ -1,0 +1,277 @@
+{
+  "schema": 1,
+  "baseline": "96d529af900b3635c31fc247c800071205477a34",
+  "method": "Execute the original Bash cmd/main and the current Rust lifecycle stop with the same PATH-local systemctl fixture; stop fixture always fails before cleanup, so no real service or production state is changed.",
+  "original_script_sha256": "878de809bbb9c7b47e9f30c29a2a9f2e1f2f253d28a00237a6331fde737cbe6c",
+  "rust_lifecycle_sha256": "5c68d64d6e41b85a73959c0b7fdae5d829755fe3cd91c080ace2f8c31068cb41",
+  "source_sha256": {
+    "src/main.rs": "f857bcc6c9872178af4ac0061d6a7b44aa1fe708248ca93c82d36a9b9140ebed",
+    "src/process_signals.rs": "6fe86032bb4d8d5eb464088a3e98834b0946af67fa9612d4b25bcfb01ea47eee",
+    "src/lifecycle.rs": "5c68d64d6e41b85a73959c0b7fdae5d829755fe3cd91c080ace2f8c31068cb41"
+  },
+  "binary_architecture": "x86_64 GNU/Linux",
+  "rust_build_profile": "release",
+  "rust_binary_sha256": "3fb8cd38531be7e1d367a62c80c30382d1c2a744cddc01c88c079d2b16a26dbc",
+  "generated_hook_tested": true,
+  "generated_hook_sha256": "a23b5f3526d4d7d8fce60f966d28ab435e87498621fb76cc587400816326756a",
+  "comparison_count": 24,
+  "passed_comparisons": 24,
+  "cases": [
+    {
+      "case": "binary",
+      "inherited_sigpipe": "default",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "stdin",
+      "inherited_sigpipe": "default",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "large",
+      "inherited_sigpipe": "default",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "pipe",
+      "inherited_sigpipe": "default",
+      "outputs": {
+        "original_bash": {
+          "returncode": 141,
+          "stdout_hex": "",
+          "stderr_hex": ""
+        },
+        "rust_direct": {
+          "returncode": 141,
+          "stdout_hex": "",
+          "stderr_hex": ""
+        },
+        "generated_hook_direct": {
+          "returncode": 141,
+          "stdout_hex": "",
+          "stderr_hex": ""
+        },
+        "generated_hook_bash": {
+          "returncode": 141,
+          "stdout_hex": "",
+          "stderr_hex": ""
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "binary",
+      "inherited_sigpipe": "ignored",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "stdin",
+      "inherited_sigpipe": "ignored",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "large",
+      "inherited_sigpipe": "ignored",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73686f772d7374646572720a73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    },
+    {
+      "case": "pipe",
+      "inherited_sigpipe": "ignored",
+      "outputs": {
+        "original_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73746f702d7374646572720a"
+        },
+        "rust_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73746f702d7374646572720a"
+        },
+        "generated_hook_direct": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73746f702d7374646572720a"
+        },
+        "generated_hook_bash": {
+          "returncode": 42,
+          "stdout_hex": "73746f702d7374646f75740a",
+          "stderr_hex": "73746f702d7374646572720a"
+        }
+      },
+      "comparisons": {
+        "rust_direct": true,
+        "generated_hook_direct": true,
+        "generated_hook_bash": true
+      },
+      "equal": true
+    }
+  ]
+}

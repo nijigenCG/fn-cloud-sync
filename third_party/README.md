@@ -1,6 +1,1 @@
-# Build-time source dependencies
-
-`json11/` is the MIT-licensed JSON parser from https://github.com/dropbox/json11
-at commit `2df9473fb3605980db55ecddf34392a2e832ad35`.
-Its two source files compile directly into the native executable. It adds no
-runtime service or shared-library dependency. The original license is preserved.
+当前应用使用 Cargo.lock 所列 Rust crates。json11 的原许可保留用于源代码对照及兼容序列化算法的来源说明；原 C++ 库不参与 Rust 应用构建。

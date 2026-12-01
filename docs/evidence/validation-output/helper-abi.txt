@@ -1,0 +1,1 @@
+{"webman_size":672,"webman_align":8,"handler_size":24,"handler_align":8,"vendor_code_preserved":true,"vendor_code_translated_to_rust":false}

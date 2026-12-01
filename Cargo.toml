@@ -1,0 +1,32 @@
+[workspace]
+members = [".", "xtask"]
+resolver = "2"
+
+[package]
+name = "cloudsync-native"
+version = "0.2.2-rust.1"
+edition = "2021"
+rust-version = "1.100"
+
+[features]
+default = []
+gateway-test-sandbox = []
+
+[dependencies]
+anyhow = "1.0"
+libc = "0.2"
+serde_json = "1.0"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[[bin]]
+name = "cloudsync-compat-helper"
+path = "src/bin/compat-helper.rs"

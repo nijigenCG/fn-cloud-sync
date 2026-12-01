@@ -1,0 +1,10 @@
+#include <memory>
+#include <cstdio>
+#include <synohtmlhandler/HtmlHandler.h>
+extern "C" {
+unsigned long fncs_sizeof_webman = sizeof(WebMan);
+unsigned long fncs_alignof_webman = alignof(WebMan);
+unsigned long fncs_sizeof_handler = sizeof(SYNO::SDS::HtmlHandlerV2);
+unsigned long fncs_alignof_handler = alignof(SYNO::SDS::HtmlHandlerV2);
+}
+int main(){std::printf("{\"WebMan\":%lu,\"WebMan_align\":%lu,\"HtmlHandlerV2\":%lu,\"HtmlHandlerV2_align\":%lu}\n",sizeof(WebMan),alignof(WebMan),sizeof(SYNO::SDS::HtmlHandlerV2),alignof(SYNO::SDS::HtmlHandlerV2));}

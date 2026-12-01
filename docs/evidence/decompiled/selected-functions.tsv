@@ -1,0 +1,6 @@
+GetAvailableClouds	0x1189a4
+BaiduSliceUpload	0x1b9ea0
+GoogleUploadFile	0x20fca0
+GoogleDownloadFromURL	0x209190
+OneDriveGetDefaultDrive	0x29bbe4
+OneDriveDownloadRemoteFile	0x2356a0

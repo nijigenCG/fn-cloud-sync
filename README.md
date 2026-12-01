@@ -1,68 +1,61 @@
-# fn-cloud-sync · 原生适配层重构版
+# fn-cloud-sync：原业务保留的 Rust 宿主移植
 
-基于 [nijigenCG/fn-cloud-sync](https://github.com/nijigenCG/fn-cloud-sync) 的 `b672493563c871761dffe23b3e2842bada78dd25`，目标为 fnOS ARM64、Cloud Sync ARMv8 2.7.3-2721、DSM DS223 7.3.2-86009。
+代码版本 **0.2.2-rust.1**；fnOS manifest 版本 **0.2.2**。基线为 [nijigenCG/fn-cloud-sync](https://github.com/nijigenCG/fn-cloud-sync) 提交 `96d529af900b3635c31fc247c800071205477a34`，原厂组件固定为 Cloud Sync ARMv8 **2.7.3-2721** 与 DSM DS223 **7.3.2-86009**。
 
-**当前为 0.2.1 开发源码，接续已校验的 0.2.0 交接包。** C++17 宿主适配和原版单应用入口已在 ARM64 飞牛实装，飞牛桌面登录、原版界面及一个存量任务恢复通过验收。同步引擎、原版 WebAPI、共享界面框架及部分 DSM 服务仍保留。三家网盘新授权、真实文件同步和令牌续期仍待验收。 [本阶段记录](docs/PROGRESS.md)
+本版纠正上一轮 `0.3.0-dev.1` 独立引擎造成的服务商、旧任务、加密和界面兼容缺失。开发以原版行为为基线：公开的宿主 C++、生命周期与构建业务逐项迁移到 Rust；原厂云端业务文件、授权流程、同步引擎、任务数据库、加密格式、WebAPI 和前端继续完整保留。
 
-## 本次改动
+**这是功能保留的迁移中间版本。原厂闭源业务及 DSM 必要库尚未全部翻译为 Rust，完整纯 Rust 最终目标仍未达成。** 当前运行包仍包含原厂引擎、DSM WebAPI、synonode、Redis、nginx 与相应库。源码中的 Rust 宿主不会把这些能力替换成精简 provider 列表。
 
-- 原 `sso.py`、`configure.py`、`runtime-start.sh` 的业务逻辑移入一个 C++ 二进制，分别提供 gateway、configure、runtime 三个入口。认证使用固定 worker 池和有界资源。
-- 给经过指纹核实的原厂应用配置添加 `allowStandalone=true`，登录后直接指定 Cloud Sync。原厂初始化代码会创建单应用容器，用户不需要再进入 DSM 主菜单。
-- 沿用原任务数据库、凭据处理和目录映射。保留卷 UUID、嵌套挂载、只读继承、目录身份和管理员资格检查。
-- 使用真实 SPK、PAT 和 SDK 完成 ELF 依赖与符号分析，提取 61 个 WebAPI 方法以及原厂导入方法清单，附局部 ARM64 反汇编复现工具。
-- 构建记录输入摘要和依赖报告。缺失必需 ELF 或静态依赖无法解析时停止打包。
-- 提供只在新副本中操作的实验依赖裁剪流程，兼容构建保持原厂依赖。候选库尚未经过全功能动态验证。
+## OneDrive、Google Drive、百度与其他服务商
 
-## 文档导航
+它们继续走原厂实现。打包器会检查整个 Cloud Sync 包逐文件保留，并要求原 24 项默认服务商数组与 61 项 WebAPI 方法声明不变。实际可用服务仍由原 `get_available_clouds` 动态发现；历史 ID、OAuth 分支和已有任务映射一并保留。
 
-| 文档 | 内容 |
+| 原版服务商/变体 | 本版处理 |
 | --- | --- |
-| [REQUEST_PROMPT](docs/REQUEST_PROMPT.md) | 完整原生重写需求提示词与最终验收目标 |
-| [BUILD](BUILD.md) | 本机编译、原厂输入准备、ARM64 FPK 构建 |
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | 原生适配层、原厂组件和数据边界 |
-| [ENTRY_ANALYSIS](docs/ENTRY_ANALYSIS.md) | 单应用入口的真实代码证据和补丁范围 |
-| [ELF_ANALYSIS](docs/ELF_ANALYSIS.md) | 实际动态库、方法、依赖闭包与局部反汇编 |
-| [FEATURE_MATRIX](docs/FEATURE_MATRIX.md) | 每项功能的实现方式和验收状态 |
-| [GATEWAY](docs/GATEWAY.md) / [CONFIGURE](docs/CONFIGURE.md) | 认证与初始化实现及测试 |
-| [PRUNING](docs/PRUNING.md) | 实验裁剪的使用方法和限制 |
-| [VALIDATION](docs/VALIDATION.md) | 本次实际执行的检查、通过项和未验证项 |
+| Microsoft OneDrive / OneDrive for Business / SharePoint | 保留原 `od_v1` / `od_v1_business` / `spo` 入口、原协议与原授权代理 |
+| Google Drive / Google Shared Drive | 保留原 `gd` / `gsd` 入口、共享盘及原生文档相关原厂路径 |
+| 百度网盘 | 保留原 `bd`、BaiduAPI/BaiduWrapper、原分片与授权逻辑 |
+| Dropbox / Team Space、Box、WebDAV、S3、B2 等 | 保留原包全部业务，不采用上一版的四类型白名单 |
+| Azure、Google Cloud Storage、阿里云、腾讯云、京东云、OpenStack 等 | 保留原默认条目、过滤器及实现；当前可用性仍由原发现机制决定 |
 
-## 编译原生适配程序
+用户已确认旧版的 OneDrive、Google Drive、百度可用。本次没有连接用户云账号或 NAS；文件保留校验和宿主测试不能替代新版本的目标机回归。
 
-需要 Linux、C++17 编译器和 Make。宿主程序所需 JSON 解析器源码已包含在项目中，可离线编译。
+## 已迁移的项目源码
+
+| 原模块 | Rust 对应 |
+| --- | --- |
+| `src/common.cpp` | `src/common.rs`：文件、NSS 身份、子进程、HTTP 和字节处理 |
+| `src/gateway.cpp` | `src/gateway.rs`：原 SSO、单次票据、Cookie 与受控 worker |
+| `src/configure.cpp` | `src/configure.rs`：原目录发现、挂载、存量映射和 DSM 初始化 |
+| `src/runtime.cpp` | `src/runtime.rs`：原运行时安装、持久目录保留、进程启停与监督 |
+| `fnos/.../cmd/*` | `src/lifecycle.rs`：保持原生命周期，平台薄入口转交同包 Rust ELF 分派 |
+| 三个 C/C++ 兼容入口 | `src/bin/compat-helper.rs`：包状态查询及原 SDK ABI 调用 |
+| Python 构建/验签调用/依赖审计 | `xtask/src/*`：Rust staging、SDK 验签调用、ELF 闭包与源码打包 |
+
+`compat-helper` 调用的原厂库仍是原厂二进制。FFI 适配不计入库体 Rust 翻译完成度。项目正常编译不使用 C++、Python、Node 构建程序；外部差分验证会编译固定的原 C++ 参考代码。fnOS 的九个生命周期入口由打包器生成两行 Bash 转接，执行同包 `cmd/cloudsync-hook` Rust 程序；转接没有业务逻辑。预安装和升级时不依赖尚未安装的新宿主。这些平台脚本仍属于完整运行时的非 Rust 部分，当前不声明所有可执行入口已经纯 Rust。
+
+## 保持的安装与数据合同
+
+应用 ID `cloudsync-native`；共享名 `CloudSyncNative`；状态目录 `/var/lib/cloudsync-native`；管理端口 `15132`；网关 `fnos-sso.sock`；服务 `cloudsync-native-runtime.service`。沿用原 `fnos-storage.json`、`volume/@cloudsync`、原 rootfs 持久目录和原账户初始化。没有新增独立任务库或要求重建所有连接。
+
+仍使用原单应用入口 `/?launchApp=SYNO.SDS.DSCloudSync.Instance`。Rust 版本不引入新的管理 UI 或新的服务商授权界面。
+
+## 编译
+
+需要 Linux GNU/glibc 和 Rust 1.100.1。生产产物禁止 `gateway-test-sandbox` feature。ARM64 也使用 GNU 目标，保留原 NSS 行为和 DSM 动态加载边界。
 
 ```bash
-make -j2
-./build/cloudsync-native --version
-make test
+cargo build --locked --release -p cloudsync-native
+cargo test --locked --workspace
+cargo clippy --locked --workspace --all-targets -- -D warnings
+./target/release/cloudsync-native --version
+./target/release/cloudsync-native --build-profile
 ```
 
-测试还需要 Python 3、Node.js 和系统 C 编译器；其中 Node.js 仅用于验证网页初始化逻辑。测试使用临时目录、socketpair 和 loopback mock，不操作 NAS 真实同步目录或云账号。缺少原厂输入的源码包会明确跳过依赖这些输入的附加测试。
+源码 ZIP 不含原厂二进制和用户数据。官方输入获取、签名校验、Rust staging、fnpack 与差分复现见 [BUILD.md](BUILD.md)。
 
-完整 ARM64 FPK 的编译和打包见 [BUILD](BUILD.md)。在目标 ARM64 fnOS 本机编译宿主程序，以匹配本机 glibc/libstdc++；x86_64 开发机编译通过不代表 ARM64 FPK 已安装验收。
+## 阅读顺序
 
-## 飞牛安装
+[REQUIREMENTS.md](REQUIREMENTS.md) → [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md) → [docs/VALIDATION.md](docs/VALIDATION.md) → [HANDOVER.md](HANDOVER.md)。
 
-沿用唯一指定管理员配置、应用 ID `cloudsync-native`、应用共享 `CloudSyncNative` 和 TCP 15132。原版适配要求应用安装在 Btrfs 数据卷。旧版使用者需要先停服务并保存完整备份，在测试任务上验收这个开发版本。
-
-```bash
-read -r -p '飞牛管理员用户名: ' fnos_account
-sudo install -d -o root -g root -m 0700 /var/lib/cloudsync-native
-sudo install -o root -g root -m 0600 /dev/null /var/lib/cloudsync-native/owner
-printf '%s\n' "$fnos_account" | sudo tee /var/lib/cloudsync-native/owner >/dev/null
-unset fnos_account
-```
-
-用该管理员登录飞牛，从应用中心安装自行构建的 FPK，点击 Cloud Sync 图标。SSO 成功目标为 `http://NAS地址:15132/?launchApp=SYNO.SDS.DSCloudSync.Instance`。私有状态目录和日志仍位于 `/var/lib/cloudsync-native`。
-
-界面保留原版创建向导、任务设置和日志。云服务授权与同步继续使用原版实现。0.2.1 已实装于 fnOS 1.2.1102，原版任务列表和存量任务恢复已通过检查。新建云端授权、文件上传/下载和令牌续期仍待验证。具体边界见 [功能矩阵](docs/FEATURE_MATRIX.md)。
-
-## 依赖分析的数字
-
-已验证来源的 Cloud Sync 包中有 13 个 ARM64 ELF、51 种直接依赖名称；WebAPI 声明含 61 个方法。完整 DSM/Cloud Sync 分析树含 2,430 个 ELF，按记录的原厂入口和动态根得到 270 个静态闭包成员，未解析依赖为 0。
-
-原先整体复制的 `/usr/lib` 顶层 495 个 ELF 中，303 个未被该清单引用，共 114,506,828 字节，约 109.2 MiB。这是待验证裁剪候选，不是已测得的安装空间节省，也不能据此保证所有云服务运行路径完整。
-
-## 源码与原厂输入
-
-源码包包含本项目修改、构建与分析工具、测试、文档和纯数据证据。原厂二进制、DSM SDK、完整原厂脚本/界面、图标、用户数据库与凭据由分发范围排除。官方获取地址和摘要保留在 BUILD.md 与 sources/SHA256SUMS。来源及第三方许可见 [NOTICE](NOTICE.md)。
+逐函数宿主差分见 `docs/evidence/HOST_PARITY.md`；原厂服务商材料见 `provider-preservation.json`；局部反编译及 ABI 审查见 `DECOMPILATION_REVIEW.md`。`docs/history/0.2.1/` 保存原版说明，历史的成功记录不能直接用作新 Rust 版本验收结果。

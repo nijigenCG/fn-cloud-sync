@@ -1,0 +1,38 @@
+// @category CloudSync.OfflineReview
+import ghidra.app.script.GhidraScript;
+import ghidra.app.decompiler.*;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Function;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+public class ExportSelected extends GhidraScript {
+    public void run() throws Exception {
+        String[] args=getScriptArgs();
+        if(args.length!=2)throw new IllegalArgumentException("OUTPUT_DIR TSV_FILE");
+        Path out=Paths.get(args[0]);Files.createDirectories(out);
+        DecompInterface decomp=new DecompInterface();
+        decomp.openProgram(currentProgram);
+        List<String> summary=new ArrayList<>();
+        summary.add("program="+currentProgram.getName());
+        summary.add("image_base="+currentProgram.getImageBase());
+        summary.add("language="+currentProgram.getLanguageID());
+        summary.add("function_count="+currentProgram.getFunctionManager().getFunctionCount());
+        for(String line:Files.readAllLines(Paths.get(args[1]),StandardCharsets.UTF_8)){
+            if(line.isBlank() || line.startsWith("#"))continue;
+            String[] parts=line.split("\t");
+            String label=parts[0];long offset=Long.decode(parts[1]);
+            Address address=currentProgram.getImageBase().add(offset);
+            Function fn=getFunctionAt(address);
+            if(fn==null){disassemble(address);fn=createFunction(address,label);}
+            if(fn==null){summary.add(label+"\t"+address+"\tNO_FUNCTION");continue;}
+            DecompileResults result=decomp.decompileFunction(fn,60,monitor);
+            if(result.decompileCompleted() && result.getDecompiledFunction()!=null){
+                String text="/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */\n/* input="+currentProgram.getName()+" address="+address+" selected="+label+" */\n"+result.getDecompiledFunction().getC();
+                Files.writeString(out.resolve(label+".c.txt"),text,StandardCharsets.UTF_8);
+                summary.add(label+"\t"+address+"\tOK\t"+fn.getName(true));
+            }else{summary.add(label+"\t"+address+"\tFAILED\t"+result.getErrorMessage());}
+        }
+        decomp.dispose();Files.write(out.resolve("summary.txt"),summary,StandardCharsets.UTF_8);
+    }
+}

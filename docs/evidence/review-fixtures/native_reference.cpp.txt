@@ -1,0 +1,17 @@
+#include "configure.cpp"
+#include <iostream>
+#include <iomanip>
+
+int main(int argc, char **argv) {
+    try {
+        auto result = cloudsync::native("/cloudsync-parity-root",
+            {"/probe-command", argc > 1 ? argv[1] : "success"},
+            argc > 2 && std::string(argv[2]) == "true");
+        std::cout << result.exit_code << ':';
+        for (unsigned char c : result.output)
+            std::cout << std::hex << std::setw(2) << std::setfill('0') << int(c);
+        std::cout << '\n';
+    } catch (const std::exception& error) {
+        std::cout << "error:" << error.what() << '\n';
+    }
+}

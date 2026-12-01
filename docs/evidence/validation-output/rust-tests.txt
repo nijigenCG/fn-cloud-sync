@@ -1,0 +1,109 @@
+   Compiling cloudsync-port-xtask v0.2.2-rust.1 (<source>/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.61s
+     Running unittests src/lib.rs (target/debug/build/cloudsync-native/214e1bfc145dc705/out/cloudsync_native-214e1bfc145dc705)
+
+running 49 tests
+test configure::tests::command_argument_count_keeps_original_usage_error ... ok
+test common::tests::original_encoding_and_random_contract ... ok
+test configure::tests::credential_handoff_is_private_exact_and_never_overwrites_or_follows_symlinks ... ok
+test common::tests::files_preserve_binary_mode_and_reject_symlink_fifo ... ok
+test configure::tests::cpp_path_component_semantics_are_preserved ... ok
+test configure::tests::api_success_and_error_contract_and_transport_classification_are_preserved ... ok
+test configure::tests::json11_whitespace_unicode_and_numeric_serialization_are_preserved ... ok
+test configure::tests::login_retries_only_transport_failures_at_original_fifty_attempt_limit ... ok
+test configure::tests::internal_passwd_preserves_first_match_and_original_field_splitting ... ok
+test configure::tests::malformed_findmnt_targets_and_options_fail_closed ... ok
+test configure::tests::original_share_database_backup_is_byte_exact_private_and_exclusive ... ok
+test configure::tests::upstream_bind_directory_rejects_symlinks_parent_traversal_missing_and_relative_paths ... ok
+test configure::tests::obsolete_credential_cleanup_matches_filesystem_remove ... ok
+test configure::tests::original_alias_patterns_and_filesystem_allowlist_are_retained ... ok
+test configure::tests::upstream_remount_retains_readonly_and_matches_only_complete_ro_tokens ... ok
+test configure::tests::upstream_recursive_remount_validates_root_boundary_and_lexical_path ... ok
+test configure::tests::upstream_discovery_exposes_only_recognized_fnos_directories ... ok
+test configure::tests::upstream_discovery_rejects_unknown_identity_malformed_table_and_duplicate_mounts ... ok
+test configure::tests::upstream_saved_mapping_rejects_changed_nested_subvolume_root ... ok
+test gateway::tests::original_body_length_and_pipelining_boundaries ... ok
+test configure::tests::upstream_saved_mapping_rejects_missing_registered_directory ... ok
+test common::tests::process_binary_stdout_and_inherited_sigpipe_match_fork_exec ... ok
+test configure::tests::upstream_saved_mapping_rejects_replacement_volume_uuid ... ok
+test configure::tests::upstream_saved_mapping_allows_new_shares_and_rejects_malformed_state ... ok
+test configure::tests::upstream_saved_mapping_rejects_replacement_or_missing_nested_mount ... ok
+test gateway::tests::original_request_headers_and_peer_policy ... ok
+test common::tests::original_http_framing_and_cookie_contract ... ok
+test gateway::tests::original_origin_and_ip_cases ... ok
+test gateway::tests::original_ticket_lifetime_origin_and_capacity ... ok
+test gateway::tests::private_file_matches_source_inode_and_mode_policy ... ok
+test lifecycle::tests::original_noop_hooks_do_not_require_install_environment ... ok
+test lifecycle::tests::service_launch_retains_namespace_and_state_contract ... ok
+test lifecycle::tests::share_selection_retains_legacy_name_and_first_share ... ok
+test gateway::tests::original_concurrent_ticket_consumption_is_exactly_once ... ok
+test lifecycle::tests::lifecycle_commands_preserve_exit_status_and_exec_failures ... ok
+test lifecycle::tests::stop_load_state_preserves_bytes_and_ignores_command_status ... ok
+test gateway::tests::original_owner_revocation_rechecks_after_vendor_login ... ok
+test runtime::tests::checksum_manifest_rejects_ambiguous_names_and_non_ascii ... ok
+test runtime::tests::gateway_readiness_probe_requires_unauthenticated_denial ... ok
+test runtime::tests::install_preserves_bytes_and_markers_reject_symlinks ... ok
+test gateway::tests::original_failed_login_and_missing_cookie_burn_the_ticket ... ok
+test runtime::tests::runtime_paths_preserve_spaces_and_never_form_shell_commands ... ok
+test gateway::tests::original_workers_keep_peer_origin_and_upstream_cookie_contract ... ok
+test gateway::tests::original_ticket_worker_capacity_recovers_after_consumption ... ok
+test runtime::tests::spawned_process_inherits_ignored_sigpipe ... ok
+test runtime::tests::checksum_failure_preserves_existing_runtime_and_database ... ok
+test runtime::tests::launcher_wait_observes_failure_and_deadline ... ok
+test gateway::tests::original_worker_connection_capacity_and_deadlines ... ok
+test common::tests::direct_process_arguments_status_and_timeout ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+
+     Running unittests src/bin/compat-helper.rs (target/debug/build/cloudsync-native/800285ce75d566df/out/cloudsync_compat_helper-800285ce75d566df)
+
+running 2 tests
+test tests::original_class_storage_matches_measured_sdk_abi ... ok
+test tests::status_unknown_commands_keep_original_exit_code ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+Job=
+     Running unittests src/main.rs (target/debug/build/cloudsync-native/a0b2cd821bf531d2/out/cloudsync_native-a0b2cd821bf531d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/process_entry.rs (target/debug/build/cloudsync-native/6c959dd48d1336d9/out/process_entry-6c959dd48d1336d9)
+
+running 2 tests
+test status_helper_preserves_original_puts_and_broken_pipe_behavior ... ok
+test lifecycle_preserves_inherited_sigpipe_at_both_entry_points ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (target/debug/build/cloudsync-port-xtask/105efaf32059cbf1/out/cloudsync_port_xtask-105efaf32059cbf1)
+
+running 17 tests
+test stage::tests::selector_keeps_original_services_libraries_and_frontend ... ok
+test stage::tests::production_profile_and_architecture_are_both_required ... ok
+test sdk::tests::wrong_digest_rejects_before_loading_sdk_or_writing ... ok
+test stage::ui::tests::javascript_patch_preserves_provider_catalog_and_rejects_drift ... ok
+test sdk::tests::member_paths_retain_original_archive_boundary ... ok
+test stage::tests::temporary_audit_readability_restores_modes_on_error ... ok
+test vendor_audit::tests::dynamic_root_matching_preserves_fnmatchcase_behavior ... ok
+test stage::tests::archive_restores_original_ownership_and_preserves_links ... ok
+test stage::ui::tests::rejects_duplicate_keys_wrong_fingerprint_and_stale_gzip ... ok
+test vendor_audit::tests::absolute_links_stay_inside_root_and_vendor_needed_is_allowed ... ok
+test stage::ui::tests::standalone_changes_only_flag_and_is_idempotent ... ok
+test vendor_audit::tests::malformed_elf_is_reported_without_executing_it ... ok
+test vendor_audit::tests::escaping_and_looping_symlinks_are_rejected ... ok
+test vendor_audit::tests::missing_dependency_and_missing_dlopen_root_fail_the_report ... ok
+test vendor_audit::tests::runpath_overrides_rpath_and_unknown_variables_fail_closed ... ok
+test vendor_audit::tests::rpath_is_inherited_but_runpath_is_only_direct ... ok
+test stage::tests::generated_platform_hooks_preserve_arguments_and_exit_status ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests cloudsync_native
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

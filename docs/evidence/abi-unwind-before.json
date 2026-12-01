@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "External C++ exception and Rust C-unwind boundary fixture; no DSM code, UI, account or production hashes used",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cxx": "g++ (Debian 14.2.0-19) 14.2.0",
+  "target": "x86_64-unknown-linux-gnu",
+  "abi": "C-unwind",
+  "files_sha256": {
+    "rust-probe-abort": "ce4e29b2819f2872b848b12c7ff3062f7b42a093a705dab7a36e7c70fd1d9adf",
+    "probe.rs": "2f15bb28ecb269386a251e9145046e0dfba96db1e0591ec4ae7c435845152a23",
+    "fixture.cpp": "c6c8f4e589b81d6493c49883d5731a88bcea934aed93e5941d1d62d6cd3387a4",
+    "cpp-reference": "580da35f54166e7e5d84b86695b8c4c503c671e2a5b5ba4caab7930167cf2cda",
+    "rust-probe-unwind": "e10228a3c98f11d374bd5b4afb3d84dc84e8a18cea8d9eed60832952d1dcf6e0",
+    "reference.cpp": "fcfc1a86891d540b2073806f64d216a89e328125e2a1ecb1a0b825bfd62ccff8",
+    "fixture.hpp": "e9ffb288a051f0e81ba39b5f83f8f30d1401a2cc9cb172700504f89af5e5d03d",
+    "libforeign-fixture.so": "f39d2cca0e79decf4591359c0eca6e53e06bce5ab6ddd60b37f2390c490078d8"
+  },
+  "results": [
+    {
+      "binary": "cpp-reference",
+      "mode": "return",
+      "exit_code": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-normal-return\ncpp-object-destroyed\ncpp-library-unloaded\n",
+      "expected_termination": true
+    },
+    {
+      "binary": "cpp-reference",
+      "mode": "throw",
+      "exit_code": null,
+      "signal": 6,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-throw-start\nterminate called after throwing an instance of 'ProbeError'\n  what():  external C++ exception probe\n",
+      "expected_termination": true
+    },
+    {
+      "binary": "rust-probe-abort",
+      "mode": "return",
+      "exit_code": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-normal-return\ncpp-object-destroyed\nrust-normal-return\nrust-scope-drop\nrust-library-drop\ncpp-library-unloaded\n",
+      "expected_termination": true
+    },
+    {
+      "binary": "rust-probe-abort",
+      "mode": "throw",
+      "exit_code": null,
+      "signal": 6,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-throw-start\nrust-scope-drop\nrust-library-drop\ncpp-library-unloaded\n\nthread 'main' (9) panicked at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:225:5:\npanic in a function that cannot unwind\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nthread caused non-unwinding panic. aborting.\n",
+      "expected_termination": true
+    },
+    {
+      "binary": "rust-probe-unwind",
+      "mode": "return",
+      "exit_code": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-normal-return\ncpp-object-destroyed\nrust-normal-return\nrust-scope-drop\nrust-library-drop\ncpp-library-unloaded\n",
+      "expected_termination": true
+    },
+    {
+      "binary": "rust-probe-unwind",
+      "mode": "throw",
+      "exit_code": null,
+      "signal": 11,
+      "stdout": "",
+      "stderr": "cpp-object-constructed\ncpp-throw-start\nrust-scope-drop\nrust-library-drop\ncpp-library-unloaded\n",
+      "expected_termination": false
+    }
+  ],
+  "passed": 5,
+  "cases": 6
+}

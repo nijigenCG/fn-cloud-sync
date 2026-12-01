@@ -1,0 +1,2 @@
+Differential host cases: 247/249 passed; 2 failed; 4 complete-output differences; docs/evidence/differential-report.json
+Error: Host differential verification failed

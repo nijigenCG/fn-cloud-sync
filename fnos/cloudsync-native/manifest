@@ -1,7 +1,7 @@
 appname               = cloudsync-native
-version               = 0.2.1
+version               = 0.2.2
 display_name          = Cloud Sync 原生适配开发版
-desc                  = C++ 原生适配层；保留 Cloud Sync 2.7.3-2721 同步核心；云端授权与文件传输验证中
+desc                  = Rust 宿主适配移植；完整保留 Cloud Sync 2.7.3-2721 原厂业务；原厂组件 Rust 化仍在进行
 platform              = arm
 source                = thirdparty
 maintainer            = fn-cloud-sync

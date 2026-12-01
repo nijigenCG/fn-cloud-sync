@@ -1,0 +1,20 @@
+#!/bin/sh
+case "$1" in
+    show)
+        case "$FNCS_PROBE_CASE" in
+            binary) printf '\377\n\n'; printf 'show-stderr\n' >&2; exit 42 ;;
+            stdin) /usr/bin/head -c 7; printf '\n\n'; printf 'show-stderr\n' >&2; exit 42 ;;
+            large) /usr/bin/head -c 17000000 /dev/zero | /usr/bin/tr '\000' x; printf 'show-stderr\n' >&2; exit 42 ;;
+            *) printf 'loaded\n'; exit 0 ;;
+        esac
+        ;;
+    stop)
+        if [ "$FNCS_PROBE_CASE" = pipe ]; then
+            kill -PIPE $$
+        fi
+        printf 'stop-stdout\n'
+        printf 'stop-stderr\n' >&2
+        exit 42
+        ;;
+    *) exit 73 ;;
+esac

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "baseline": "96d529af900b3635c31fc247c800071205477a34",
+  "method": "Original lab/native-package-status.c recompiled without modifications; original and Rust package-status show -p Job syno-packages.target run with stdout connected to a pipe whose read end was closed, once with inherited SIG_DFL and once with SIG_IGN. No vendor process or real service is invoked.",
+  "binary_architecture": "x86_64 GNU/Linux",
+  "rust_build_profile": "release",
+  "source_sha256": {
+    "src/bin/compat-helper.rs": "691bc16d664d2b2da2099a8e00fa273d0470c03e4e767856ee139c5fe1deb656",
+    "src/process_signals.rs": "6fe86032bb4d8d5eb464088a3e98834b0946af67fa9612d4b25bcfb01ea47eee"
+  },
+  "original_source_sha256": "b4f5818d0f366cde798d1175d3c62e42665a9e7d58e0091e5be47547ea7d3d74",
+  "rust_binary_sha256": "7b3abf7a7ab00cd40f8b20874b675f52ede478ea20e2efa4daa3a3bdefca003f",
+  "cases": [
+    {
+      "inherited_sigpipe": "default",
+      "outputs": {
+        "original_c": {
+          "returncode": -13,
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": -13,
+          "stderr": ""
+        }
+      },
+      "equal": true
+    },
+    {
+      "inherited_sigpipe": "ignored",
+      "outputs": {
+        "original_c": {
+          "returncode": 0,
+          "stderr": ""
+        },
+        "rust": {
+          "returncode": 0,
+          "stderr": ""
+        }
+      },
+      "equal": true
+    }
+  ]
+}

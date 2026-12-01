@@ -1,0 +1,218 @@
+/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */
+/* input=SYNO.CloudSync.so address=003356a0 selected=OneDriveDownloadRemoteFile */
+
+/* OneDriveV1Transport::DownloadRemoteFile(ConnectionInfo const&, std::__cxx11::string const&,
+   std::__cxx11::string const&, ErrStatus&) */
+
+char __thiscall
+OneDriveV1Transport::DownloadRemoteFile
+          (OneDriveV1Transport *this,ConnectionInfo *param_1,string *param_2,string *param_3,
+          ErrStatus *param_4)
+
+{
+  void *pvVar1;
+  undefined *puVar2;
+  undefined8 *puVar3;
+  undefined8 uVar4;
+  char cVar5;
+  void *pvVar6;
+  undefined8 *local_6b0;
+  size_t local_6a8;
+  undefined8 auStack_6a0 [2];
+  undefined1 *local_690 [2];
+  undefined1 auStack_680 [16];
+  undefined1 *local_670 [2];
+  undefined1 auStack_660 [16];
+  undefined8 *local_650;
+  size_t local_648;
+  undefined8 auStack_640 [2];
+  undefined *local_630;
+  undefined4 local_628;
+  undefined8 local_620;
+  undefined8 local_618;
+  undefined8 uStack_610;
+  undefined8 local_608;
+  undefined8 uStack_600;
+  undefined4 local_5f8;
+  pthread_mutex_t pStack_5f0;
+  OneDriveV1Protocol aOStack_5b8 [160];
+  Error aEStack_518 [16];
+  undefined1 *local_508;
+  undefined1 auStack_4f8 [16];
+  undefined1 *local_4e8;
+  undefined1 auStack_4d8 [16];
+  undefined1 *local_4c8;
+  undefined1 auStack_4b8 [16];
+  undefined4 local_4a8;
+  undefined1 *local_4a0;
+  undefined1 auStack_490 [16];
+  Value aVStack_480 [40];
+  void *local_458;
+  undefined1 *local_438;
+  undefined1 auStack_428 [16];
+  ItemMeta aIStack_418 [520];
+  ItemMeta aIStack_210 [520];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_005f7db8;
+  OneDriveV1Protocol::OneDriveV1Protocol(aOStack_5b8);
+  OneDriveV1::Error::Error(aEStack_518);
+  puVar2 = PTR_vtable_005f7bd8;
+  local_630 = PTR_vtable_005f7bd8 + 0x10;
+  pthread_mutex_init(&pStack_5f0,(pthread_mutexattr_t *)0x0);
+  pthread_mutex_lock(&pStack_5f0);
+  local_628 = 0;
+  local_620 = 0;
+  uStack_600 = 0;
+  local_608 = 0;
+  uStack_610 = 0;
+  local_618 = 0;
+  local_5f8 = 0;
+  pthread_mutex_unlock(&pStack_5f0);
+  OneDriveV1::ItemMeta::ItemMeta(aIStack_418);
+  OneDriveV1::ItemMeta::ItemMeta(aIStack_210);
+  local_690[0] = auStack_680;
+  FUN_00333ef0((string *)local_690,&DAT_0054eda8);
+  local_670[0] = auStack_660;
+  FUN_00333ef0((string *)local_670,&DAT_0054eda8);
+  local_6b0 = auStack_6a0;
+  FUN_00333ef0(&local_6b0,&DAT_0054eda8);
+  (**(code **)(*(long *)this + 0xf0))(&local_650,this,param_1);
+  uVar4 = auStack_6a0[0];
+  puVar3 = local_6b0;
+  if (local_650 == auStack_640) {
+    local_6a8 = local_648;
+    if (local_648 != 0) {
+      if (local_648 == 1) {
+        *(undefined1 *)local_6b0 = (undefined1)auStack_640[0];
+        local_6a8 = local_648;
+      }
+      else {
+        memcpy(local_6b0,auStack_640,local_648);
+        local_6a8 = local_648;
+      }
+    }
+    *(undefined1 *)((long)local_6b0 + local_6a8) = 0;
+  }
+  else {
+    if (local_6b0 != auStack_6a0) {
+      local_6b0 = local_650;
+      auStack_6a0[0] = auStack_640[0];
+      local_6a8 = local_648;
+      if (puVar3 != (undefined8 *)0x0) {
+        local_650 = puVar3;
+        auStack_640[0] = uVar4;
+        goto LAB_00335820;
+      }
+    }
+    auStack_6a0[0] = auStack_640[0];
+    local_6a8 = local_648;
+    local_6b0 = local_650;
+    local_650 = auStack_640;
+  }
+LAB_00335820:
+  local_648 = 0;
+  *(undefined1 *)local_650 = 0;
+  if (local_650 != auStack_640) {
+    operator_delete(local_650);
+  }
+  OneDriveV1Protocol::SetAbortFlag(aOStack_5b8,*(int **)(this + 0xa8));
+  OneDriveV1Protocol::SetTimeout(aOStack_5b8,*(long *)(this + 0xa0));
+  OneDriveV1Protocol::SetAccessToken((string *)aOStack_5b8);
+  OneDriveV1Protocol::SetUrlRoot((string *)aOStack_5b8);
+  pthread_mutex_lock(&pStack_5f0);
+  uStack_610 = 0;
+  local_618 = 0;
+  uStack_600 = 0;
+  local_608 = 0;
+  pthread_mutex_unlock(&pStack_5f0);
+  pthread_mutex_lock(&pStack_5f0);
+  local_628 = 1;
+  pthread_mutex_unlock(&pStack_5f0);
+  cVar5 = OneDriveV1Protocol::GetItemMetaByPath(aOStack_5b8,param_2,aIStack_418,aEStack_518);
+  if (cVar5 == '\0') {
+    local_650 = auStack_640;
+    FUN_00333ef0(&local_650,&DAT_00501838,&DAT_0050184a);
+    Logger::LogMsg(3,&local_650,
+                   "[ERROR] onedrive-v1-transport.cpp(%d): Failed to get item meta (%s)\n",399,
+                   local_4a0);
+  }
+  else {
+    std::__cxx11::string::_M_assign((string *)local_670);
+    cVar5 = OneDriveV1Protocol::DownloadItem
+                      (aOStack_5b8,(string *)local_670,param_3,(string *)local_690,aIStack_210,
+                       (OneDriveV1Progress *)&local_630,aEStack_518);
+    if (cVar5 != '\0') {
+      local_650 = auStack_640;
+      FUN_00333ef0(&local_650,&DAT_00501838,&DAT_0050184a);
+      Logger::LogMsg(6,&local_650,
+                     "[INFO] onedrive-v1-transport.cpp(%d): DownloadRemoteFile: remote_path(%s), download_path(%s)\n"
+                     ,0x19e,*(undefined8 *)param_2,*(undefined8 *)param_3);
+      if (local_650 != auStack_640) {
+        operator_delete(local_650);
+      }
+      goto LAB_00335944;
+    }
+    local_650 = auStack_640;
+    FUN_00333ef0(&local_650,&DAT_00501838,&DAT_0050184a);
+    Logger::LogMsg(3,&local_650,
+                   "[ERROR] onedrive-v1-transport.cpp(%d): DownloadRemoteFile: failed to download remote file. remote_path(%s), download_path(%s), error(%s)\n"
+                   ,0x196,*(undefined8 *)param_2,*(undefined8 *)param_3,local_4a0);
+  }
+  if (local_650 != auStack_640) {
+    operator_delete(local_650);
+  }
+  cVar5 = '\0';
+LAB_00335944:
+  *(undefined4 *)param_4 = local_4a8;
+  std::__cxx11::string::_M_assign((string *)(param_4 + 8));
+  Json::Value::operator=((Value *)(param_4 + 0x28),aVStack_480);
+  if (local_6b0 != auStack_6a0) {
+    operator_delete(local_6b0);
+  }
+  if (local_670[0] != auStack_660) {
+    operator_delete(local_670[0]);
+  }
+  if (local_690[0] != auStack_680) {
+    operator_delete(local_690[0]);
+  }
+  OneDriveV1::ItemMeta::~ItemMeta(aIStack_210);
+  OneDriveV1::ItemMeta::~ItemMeta(aIStack_418);
+  local_630 = puVar2 + 0x10;
+  pthread_mutex_destroy(&pStack_5f0);
+  pvVar1 = local_458;
+  if (local_438 != auStack_428) {
+    operator_delete(local_438);
+    pvVar1 = local_458;
+  }
+  while (pvVar1 != (void *)0x0) {
+    FUN_00334270(*(undefined8 *)((long)pvVar1 + 0x18));
+    pvVar6 = *(void **)((long)pvVar1 + 0x10);
+    if (*(void **)((long)pvVar1 + 0x20) != (void *)((long)pvVar1 + 0x30)) {
+      operator_delete(*(void **)((long)pvVar1 + 0x20));
+    }
+    operator_delete(pvVar1);
+    pvVar1 = pvVar6;
+  }
+  Json::Value::~Value(aVStack_480);
+  if (local_4a0 != auStack_490) {
+    operator_delete(local_4a0);
+  }
+  if (local_4c8 != auStack_4b8) {
+    operator_delete(local_4c8);
+  }
+  if (local_4e8 != auStack_4d8) {
+    operator_delete(local_4e8);
+  }
+  if (local_508 != auStack_4f8) {
+    operator_delete(local_508);
+  }
+  OneDriveV1Protocol::~OneDriveV1Protocol(aOStack_5b8);
+  if (local_8 - *(long *)PTR___stack_chk_guard_005f7db8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_005f7db8,0,
+                     local_8 - *(long *)PTR___stack_chk_guard_005f7db8);
+  }
+  return cVar5;
+}
+

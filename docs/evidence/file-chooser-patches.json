@@ -1,0 +1,13 @@
+{
+  "cloudsync_application": {
+    "replacement_count": 1,
+    "sha256_after": "dba897ddeff19307410224825438d328710a448a062c99eabb746592eaa9d383",
+    "sha256_before": "7f5d26439958438d69c61abbf9b5af0e9b73742c0f306b9e596d25c81d02a44a"
+  },
+  "file_chooser": {
+    "replacement_count": 3,
+    "sha256_after": "283c0a9e7280f283cff642207a45a615e61c7ff0810dca4076b016d081a77141",
+    "sha256_before": "bb476cea033bf79fb70bf6a8029ac7f01398581967c54a3db66bc35c88a0dea0"
+  },
+  "source": "same literal replacements as baseline lab/build-fnos-app.py; provider and task APIs unchanged"
+}

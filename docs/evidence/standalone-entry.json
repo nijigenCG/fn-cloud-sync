@@ -1,0 +1,13 @@
+{
+  "application": "SYNO.SDS.DSCloudSync.Instance",
+  "browser_query_required": "?launchApp=SYNO.SDS.DSCloudSync.Instance",
+  "change": {
+    "allowStandalone": true
+  },
+  "changed": true,
+  "compressed_config_updated": false,
+  "config_sha256_after": "b70894faa20f667a07923bad90b1a266176f2ec9482466244c6ba125b57ff9b1",
+  "config_sha256_before": "848aa8168a1fb5d63ed4414aa25f2636f22e50c955c23df624c162a0b0e290f9",
+  "source": "faithful translation of tools/ui_manifest.py::patch_cloudsync_standalone",
+  "version": "2.7.3-2721"
+}

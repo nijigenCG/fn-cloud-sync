@@ -1,0 +1,22 @@
+{
+  "rust_common_sha256": "30f7763281dc612d14bc7356a77248977d47bead5662ed7161b29c8be8046593",
+  "reference_commit": "96d529af900b3635c31fc247c800071205477a34",
+  "scenario": "Each parent thread blocks SIGUSR1 with pthread_sigmask then invokes original/current common::run(/usr/bin/cat /proc/self/status); child SigBlk is compared.",
+  "results": [
+    {
+      "name": "cpp-original-run",
+      "return_code": 0,
+      "stdout": "child SigBlk:\t0000000000000200\n",
+      "stderr": "parent SigBlk:\t0000000000000200\n",
+      "executable_sha256": "5822aaba94c159e978cb2c317a5a3f2a00c74c52ba26595d9cd80572e20a3962"
+    },
+    {
+      "name": "rust-current-run",
+      "return_code": 0,
+      "stdout": "child SigBlk:\t0000000000000200\n",
+      "stderr": "parent SigBlk:\t0000000000000200\n",
+      "executable_sha256": "645fb9659abe43e637671333038c6488dec92017751fd2b3857bd74e78d545a2"
+    }
+  ],
+  "same_child_mask": true
+}

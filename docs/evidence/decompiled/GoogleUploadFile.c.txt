@@ -1,0 +1,278 @@
+/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */
+/* input=SYNO.CloudSync.so address=0030fca0 selected=GoogleUploadFile */
+
+/* GD_Transport::UploadFile(ConnectionInfo const&, ManagedStreamReader*, unsigned long,
+   std::__cxx11::string const&, RemoteFileIndicator&, RemoteFileMetadata&, ErrStatus&) */
+
+ulong __thiscall
+GD_Transport::UploadFile
+          (GD_Transport *this,ConnectionInfo *param_1,ManagedStreamReader *param_2,ulong param_3,
+          string *param_4,RemoteFileIndicator *param_5,RemoteFileMetadata *param_6,
+          ErrStatus *param_7)
+
+{
+  pthread_mutex_t *__mutex;
+  bool bVar1;
+  char cVar2;
+  byte bVar3;
+  int iVar4;
+  undefined8 uVar5;
+  time_t tVar6;
+  int *piVar7;
+  ulong uVar8;
+  long lVar9;
+  undefined8 uVar10;
+  int local_b4;
+  long local_b0;
+  long local_a8;
+  ulong local_a0;
+  Value aVStack_98 [24];
+  long local_80;
+  undefined8 local_78;
+  undefined1 local_70;
+  undefined1 *local_68;
+  undefined8 uStack_60;
+  undefined1 local_58 [16];
+  undefined1 *local_48;
+  undefined8 uStack_40;
+  undefined1 local_38 [16];
+  undefined1 *local_28 [2];
+  undefined1 auStack_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_005f7db8;
+  local_b4 = 0;
+  local_b0 = -1;
+  uStack_60 = 0;
+  local_58[0] = 0;
+  uStack_40 = 0;
+  local_38[0] = 0;
+  local_68 = local_58;
+  local_48 = local_38;
+  Json::Value::Value(aVStack_98,0);
+  local_a8 = 0;
+  if (*(long *)(this + 0xa0) == 0) {
+    *(undefined4 *)param_7 = 0xffffd954;
+    std::__cxx11::string::_M_replace((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fd590);
+    local_28[0] = auStack_18;
+    FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+    Logger::LogMsg(3,local_28,"[ERROR] gd-transport.cpp(%d): [%d] %s\n",0x57a,*(undefined4 *)param_7
+                   ,*(undefined8 *)(param_7 + 8));
+    goto LAB_0031015c;
+  }
+  iVar4 = (**(code **)(*(long *)param_2 + 0x18))(param_2,param_3);
+  if (iVar4 < 0) {
+    local_28[0] = auStack_18;
+    FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+    piVar7 = __errno_location();
+    Logger::LogMsg(3,local_28,"[ERROR] gd-transport.cpp(%d): Seek error: [%d] [%lu]\n",0x57f,*piVar7
+                   ,param_3);
+    if (local_28[0] != auStack_18) {
+      operator_delete(local_28[0]);
+    }
+    *(undefined4 *)param_7 = 0xfffffce0;
+    std::__cxx11::string::_M_replace((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4face8);
+  }
+  else {
+    iVar4 = (**(code **)(*(long *)param_2 + 0x20))(param_2,*(undefined8 *)(this + 0x10),&local_a0);
+    if (iVar4 < 0) {
+      local_28[0] = auStack_18;
+      if ((*(int **)(this + 0x10) == (int *)0x0) || (**(int **)(this + 0x10) == 0)) {
+        FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+        Logger::LogMsg(3,local_28,
+                       "[ERROR] gd-transport.cpp(%d): Failed to get file size from reader.\n",0x58d)
+        ;
+        if (local_28[0] != auStack_18) {
+          operator_delete(local_28[0]);
+        }
+        *(undefined4 *)param_7 = 0xfffffe70;
+        std::__cxx11::string::_M_replace((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fe2b0)
+        ;
+      }
+      else {
+        FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+        Logger::LogMsg(3,local_28,"[ERROR] gd-transport.cpp(%d): aborted.\n",0x588);
+        if (local_28[0] != auStack_18) {
+          operator_delete(local_28[0]);
+        }
+        *(undefined4 *)param_7 = 0xfffffff6;
+        std::__cxx11::string::_M_replace((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fe248)
+        ;
+      }
+    }
+    else {
+      SetCurlBasicOptions(this);
+      uVar10 = *(undefined8 *)(this + 0xa0);
+      uVar5 = (**(code **)(*(long *)this + 0xd0))(this);
+      curl_easy_setopt(uVar10,0x75c1,uVar5);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2712,*(undefined8 *)param_4);
+      local_28[0] = auStack_18;
+      FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+      Logger::LogMsg(7,local_28,"[DEBUG] gd-transport.cpp(%d): Upload URL: %s\n",0x5a4,
+                     *(undefined8 *)param_4);
+      if (local_28[0] != auStack_18) {
+        operator_delete(local_28[0]);
+      }
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x4e2b,PTR_WriteToString_005f7df8);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2711,(string *)&local_48);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x4e6f,PTR_WriteToString_005f7df8);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x272d,&local_68);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2e,1);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2719,param_2);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x4e2c,PTR_CurlReadFunction_005f76d0);
+      uVar8 = local_a0;
+      lVar9 = *(long *)(this + 8);
+      local_80 = lVar9;
+      if (lVar9 != 0) {
+        pthread_mutex_lock((pthread_mutex_t *)(lVar9 + 0x28));
+        *(undefined8 *)(lVar9 + 0x18) = 0;
+        *(ulong *)(lVar9 + 8) = param_3;
+        *(ulong *)(lVar9 + 0x10) = uVar8;
+        pthread_mutex_unlock((pthread_mutex_t *)(lVar9 + 0x28));
+        lVar9 = local_80;
+        __mutex = (pthread_mutex_t *)(local_80 + 0x28);
+        pthread_mutex_lock(__mutex);
+        tVar6 = time((time_t *)0x0);
+        *(int *)(lVar9 + 0x20) = (int)tVar6;
+        pthread_mutex_unlock(__mutex);
+      }
+      local_78 = *(undefined8 *)(this + 0x10);
+      local_70 = 0;
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x4e58,PTR_TransferProgressCallback_005f7e40);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2749,&local_80);
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2b,0);
+      HeaderConstructor::AddAuthorization((HeaderConstructor *)&local_a8,param_1);
+      if (param_3 == 0) {
+        HeaderConstructor::AddContentLength((ulong)&local_a8);
+      }
+      else {
+        HeaderConstructor::AddContentLength((ulong)&local_a8);
+        HeaderConstructor::AddContentRange((HeaderConstructor *)&local_a8,param_3,local_a0);
+      }
+      bVar1 = param_3 != 0;
+      curl_easy_setopt(*(undefined8 *)(this + 0xa0),0x2727,local_a8);
+      local_b4 = curl_easy_perform(*(undefined8 *)(this + 0xa0));
+      local_28[0] = auStack_18;
+      FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+      Logger::LogMsg(7,local_28,
+                     "[DEBUG] gd-transport.cpp(%d): Upload file with response:\nHEADER\n%s\nBODY\n%s\n"
+                     ,0x5d2,local_68,local_48);
+      if (local_28[0] != auStack_18) {
+        operator_delete(local_28[0]);
+      }
+      if ((*(int **)(this + 0x10) == (int *)0x0) || (**(int **)(this + 0x10) == 0)) {
+        if (local_b4 == 0x2a) {
+          *(undefined4 *)param_7 = 0xfffffce0;
+          std::__cxx11::string::_M_replace
+                    ((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4efc98);
+        }
+        else {
+          cVar2 = HandleError(this,(CURLcode *)&local_b4,(string *)&local_48,param_7,false,true);
+          if (cVar2 == '\0') {
+            if (local_b4 == 0) {
+              curl_easy_getinfo(*(undefined8 *)(this + 0xa0),0x200002,&local_b0);
+              if (local_b0 == 400) {
+                *(undefined4 *)param_7 = 0xfffff9c0;
+                std::__cxx11::string::_M_replace
+                          ((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fe368);
+                local_28[0] = auStack_18;
+                FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+                Logger::LogMsg(3,local_28,
+                               "[ERROR] gd-transport.cpp(%d): Upload file with error 4xx\nHEADER\n%s\nBODY\n%s\n"
+                               ,0x5ef,local_68,local_48);
+              }
+              else {
+                if (local_b0 != 0x194 || !bVar1) goto LAB_00310118;
+                *(undefined4 *)param_7 = 0xfffffce0;
+                std::__cxx11::string::_M_replace
+                          ((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fe3d8);
+                local_28[0] = auStack_18;
+                FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+                Logger::LogMsg(3,local_28,
+                               "[ERROR] gd-transport.cpp(%d): [%d] %s.\nHEADER:\n%s\nBODY:\n%s\n",
+                               0x5f5,*(undefined4 *)param_7,*(undefined8 *)(param_7 + 8),local_68,
+                               local_48);
+              }
+            }
+            else {
+LAB_00310118:
+              local_28[0] = auStack_18;
+              FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+              Logger::LogMsg(3,local_28,
+                             "[ERROR] gd-transport.cpp(%d): [%d] %s\nHEAD:\n%s\nBODY:\n%s\n",0x5fb,
+                             *(undefined4 *)param_7,*(undefined8 *)(param_7 + 8),local_68,local_48);
+            }
+          }
+          else {
+            cVar2 = ParseResponseAsJSON(this,(string *)&local_48,aVStack_98,param_7);
+            if (cVar2 == '\0') {
+              if (bVar1) {
+                *(undefined4 *)param_7 = 0xfffffce0;
+                if (0x3fffffffffffffffU - *(long *)(param_7 + 0x10) < 0xb) {
+                  uVar8 = std::__throw_length_error("basic_string::append");
+                  return uVar8;
+                }
+                std::__cxx11::string::_M_append((char *)(param_7 + 8),0x4fe478);
+              }
+              local_28[0] = auStack_18;
+              FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+              Logger::LogMsg(3,local_28,
+                             "[ERROR] gd-transport.cpp(%d): [%d] %s\nHEAD:\n%s\nBODY:\n%s\n",0x609,
+                             *(undefined4 *)param_7,*(undefined8 *)(param_7 + 8),local_68,local_48);
+            }
+            else {
+              bVar3 = FillFileIndicator((Value *)this,(RemoteFileIndicator *)aVStack_98,
+                                        (ErrStatus *)param_5);
+              uVar8 = (ulong)bVar3;
+              if (bVar3 != 0) {
+                FillFileMetadata(this,aVStack_98,param_6);
+                goto LAB_0030fde4;
+              }
+              if (bVar1) {
+                *(undefined4 *)param_7 = 0xfffffce0;
+                if (0x3fffffffffffffffU - *(long *)(param_7 + 0x10) < 0xb) {
+                  uVar8 = std::__throw_length_error("basic_string::append");
+                  return uVar8;
+                }
+                std::__cxx11::string::_M_append((char *)(param_7 + 8),0x4fe478);
+              }
+              local_28[0] = auStack_18;
+              FUN_00304fa0(local_28,&DAT_004fca50,&DAT_004fca5c);
+              Logger::LogMsg(3,local_28,
+                             "[ERROR] gd-transport.cpp(%d): [%d] %s\nHEAD:\n%s\nBODY:\n%s\n",0x615,
+                             *(undefined4 *)param_7,*(undefined8 *)(param_7 + 8),local_68,local_48);
+            }
+          }
+LAB_0031015c:
+          if (local_28[0] != auStack_18) {
+            operator_delete(local_28[0]);
+          }
+        }
+      }
+      else {
+        *(undefined4 *)param_7 = 0xfffffff6;
+        std::__cxx11::string::_M_replace((ulong)(param_7 + 8),0,*(char **)(param_7 + 0x10),0x4fe358)
+        ;
+      }
+    }
+  }
+  uVar8 = 0;
+LAB_0030fde4:
+  if (local_a8 != 0) {
+    curl_slist_free_all();
+  }
+  Json::Value::~Value(aVStack_98);
+  if (local_48 != local_38) {
+    operator_delete(local_48);
+  }
+  if (local_68 != local_58) {
+    operator_delete(local_68);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_005f7db8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_005f7db8,0,
+                     local_8 - *(long *)PTR___stack_chk_guard_005f7db8);
+  }
+  return uVar8;
+}
+

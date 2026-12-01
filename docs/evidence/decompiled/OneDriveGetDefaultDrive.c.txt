@@ -1,0 +1,360 @@
+/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */
+/* input=SYNO.CloudSync.so address=0039bbe4 selected=OneDriveGetDefaultDrive */
+
+/* WARNING: Type propagation algorithm not settling */
+/* OneDriveV1Protocol::GetDefaultDrive(std::__cxx11::string const&, OneDriveV1::IdentitySet&,
+   OneDriveV1::Quota&, OneDriveV1::Error&) */
+
+ulong __thiscall
+OneDriveV1Protocol::GetDefaultDrive
+          (OneDriveV1Protocol *this,string *param_1,IdentitySet *param_2,Quota *param_3,
+          Error *param_4)
+
+{
+  ErrStatus *pEVar1;
+  byte *pbVar2;
+  void *pvVar3;
+  undefined8 *******pppppppuVar4;
+  char cVar5;
+  byte bVar6;
+  int iVar7;
+  _List_node_base *p_Var8;
+  long lVar9;
+  char *pcVar10;
+  _Rb_tree_node_base *p_Var11;
+  ulong uVar12;
+  void *pvVar13;
+  undefined8 *******pppppppuVar14;
+  byte *pbVar15;
+  ulong local_1c8;
+  undefined4 local_1a4;
+  undefined8 local_1a0;
+  undefined8 uStack_198;
+  undefined1 local_190;
+  undefined1 *local_188;
+  long local_180;
+  undefined1 local_178 [16];
+  byte *local_168;
+  long lStack_160;
+  byte local_158;
+  undefined7 uStack_157;
+  undefined8 *******local_148;
+  undefined8 *******pppppppuStack_140;
+  undefined8 local_138;
+  undefined8 *******local_130;
+  undefined8 *******local_128;
+  long local_120;
+  undefined1 *local_118;
+  undefined8 uStack_110;
+  undefined1 local_108 [16];
+  undefined8 *******local_f8;
+  undefined8 *******pppppppuStack_f0;
+  undefined8 local_e8;
+  undefined1 *local_e0;
+  undefined8 local_d8;
+  undefined1 local_d0 [16];
+  string *local_c0;
+  undefined1 *local_b8;
+  undefined8 uStack_b0;
+  undefined1 local_a8 [16];
+  set asStack_98 [8];
+  undefined4 local_90 [2];
+  void *local_88;
+  _Rb_tree_node_base *local_80;
+  _Rb_tree_node_base *local_78;
+  undefined8 local_70;
+  undefined1 *local_68;
+  undefined8 uStack_60;
+  undefined1 local_58 [16];
+  undefined1 *local_48;
+  undefined8 uStack_40;
+  undefined1 local_38 [16];
+  undefined1 *local_28;
+  undefined8 local_20;
+  undefined1 local_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_005f7db8;
+  local_c0 = (string *)&uStack_b0;
+  FUN_00398f60(&local_c0,&DAT_005020b8,&DAT_005020c9);
+  Logger::LogMsg(7,&local_c0,"[DEBUG] onedrive-v1-proto.cpp(%d): GetDefaultDrive Begin\n",0x191);
+  if (local_c0 != (string *)&uStack_b0) {
+    operator_delete(local_c0);
+  }
+  uStack_110 = 0;
+  local_1a4 = 0;
+  local_1a0 = 0;
+  uStack_198 = 0;
+  local_190 = 1;
+  local_138 = 0;
+  local_120 = 0;
+  local_108[0] = 0;
+  local_e8 = 0;
+  local_d8 = 0;
+  local_d0[0] = 0;
+  uStack_b0 = 0;
+  local_a8[0] = 0;
+  local_90[0] = 0;
+  local_88 = (void *)0x0;
+  local_70 = 0;
+  uStack_60 = 0;
+  uStack_40 = 0;
+  local_180 = 0;
+  local_178[0] = 0;
+  local_c0 = (string *)0x0;
+  local_58[0] = 0;
+  local_38[0] = 0;
+  local_20 = 0;
+  local_18[0] = 0;
+  local_188 = local_178;
+  local_148 = &local_148;
+  pppppppuStack_140 = &local_148;
+  local_130 = &local_130;
+  local_128 = &local_130;
+  local_118 = local_108;
+  local_f8 = &local_f8;
+  pppppppuStack_f0 = &local_f8;
+  local_e0 = local_d0;
+  local_b8 = local_a8;
+  local_80 = (_Rb_tree_node_base *)local_90;
+  local_78 = (_Rb_tree_node_base *)local_90;
+  local_68 = local_58;
+  local_48 = local_38;
+  local_28 = local_18;
+  std::operator+("Authorization: Bearer ",(string *)this);
+  p_Var8 = operator_new(0x30);
+  *(_List_node_base **)(p_Var8 + 0x10) = p_Var8 + 0x20;
+  if (local_168 == &local_158) {
+    if (lStack_160 + 1U != 0) {
+      memcpy(p_Var8 + 0x20,&local_158,lStack_160 + 1U);
+    }
+  }
+  else {
+    *(byte **)(p_Var8 + 0x10) = local_168;
+    *(ulong *)(p_Var8 + 0x20) = CONCAT71(uStack_157,local_158);
+  }
+  *(long *)(p_Var8 + 0x18) = lStack_160;
+  lStack_160 = 0;
+  local_158 = 0;
+  local_168 = &local_158;
+  std::__detail::_List_node_base::_M_hook(p_Var8);
+  local_120 = local_120 + 1;
+  if (local_168 != &local_158) {
+    operator_delete(local_168);
+  }
+  local_168 = &local_158;
+  FUN_00398f60((string *)&local_168,&DAT_0050c618,&DAT_0050c62f);
+  p_Var8 = operator_new(0x30);
+  lVar9 = lStack_160;
+  *(_List_node_base **)(p_Var8 + 0x10) = p_Var8 + 0x20;
+  if (local_168 == &local_158) {
+    if (lStack_160 + 1U != 0) {
+      memcpy(p_Var8 + 0x20,&local_158,lStack_160 + 1U);
+    }
+  }
+  else {
+    *(byte **)(p_Var8 + 0x10) = local_168;
+    *(ulong *)(p_Var8 + 0x20) = CONCAT71(uStack_157,local_158);
+  }
+  *(long *)(p_Var8 + 0x18) = lVar9;
+  lStack_160 = 0;
+  local_158 = 0;
+  local_168 = &local_158;
+  std::__detail::_List_node_base::_M_hook(p_Var8);
+  local_120 = local_120 + 1;
+  if (local_168 != &local_158) {
+    operator_delete(local_168);
+  }
+  pEVar1 = (ErrStatus *)(param_4 + 0x70);
+  uStack_198 = *(undefined8 *)(this + 0x78);
+  local_1a0 = *(undefined8 *)(this + 0x60);
+  cVar5 = DSCSHttpProtocol::HttpConnect
+                    (param_1,0,&local_148,&local_1a0,&local_c0,&local_1a4,pEVar1,4);
+  if (cVar5 == '\0') {
+    local_168 = &local_158;
+    FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+    Logger::LogMsg(3,(string *)&local_168,
+                   "[ERROR] onedrive-v1-proto.cpp(%d): Failed to get default drive (%d)(%d)\n",0x1a7
+                   ,local_1a4,*(undefined4 *)(param_4 + 0x70));
+  }
+  else {
+    OneDriveV1::Error::SetHeader(param_4,asStack_98);
+    cVar5 = OneDriveV1::Error::HasError((int)param_4,7,local_c0);
+    if (cVar5 == '\0') {
+      cVar5 = OneDriveV1::IdentitySet::SetIdentitySet(param_2,(string *)&local_b8);
+      if (cVar5 == '\0') {
+        local_168 = &local_158;
+        FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+        Logger::LogMsg(3,(string *)&local_168,
+                       "[ERROR] onedrive-v1-proto.cpp(%d): Failed to set user identity (%s)\n",0x1b4
+                       ,local_b8);
+        if (local_168 != &local_158) {
+          operator_delete(local_168);
+        }
+        local_168 = &local_158;
+        FUN_00398f60((string *)&local_168,&DAT_004f65e0,&DAT_004f65eb);
+        SetError(-700,(string *)&local_168,pEVar1);
+      }
+      else {
+        bVar6 = OneDriveV1::Quota::SetQuota(param_3,(string *)&local_b8);
+        local_1c8 = (ulong)bVar6;
+        if (bVar6 != 0) {
+          p_Var11 = local_80;
+          if ((*(long *)param_3 < 0) || (*(long *)(param_3 + 8) < 0)) {
+            for (; p_Var11 != (_Rb_tree_node_base *)local_90;
+                p_Var11 = (_Rb_tree_node_base *)std::_Rb_tree_increment(p_Var11)) {
+              local_168 = &local_158;
+              FUN_00399080((string *)&local_168,*(long *)(p_Var11 + 0x20),
+                           *(long *)(p_Var11 + 0x20) + *(long *)(p_Var11 + 0x28));
+              pbVar2 = local_168 + lStack_160;
+              for (pbVar15 = local_168; pbVar2 != pbVar15; pbVar15 = pbVar15 + 1) {
+                iVar7 = tolower((uint)*pbVar15);
+                *pbVar15 = (byte)iVar7;
+              }
+              lVar9 = std::__cxx11::string::find((char *)&local_168,0x50c820,0);
+              if ((lVar9 == 0) ||
+                 (lVar9 = std::__cxx11::string::find((char *)&local_168,0x50c830,0), lVar9 == 0)) {
+                if (0x3fffffffffffffffU - local_180 < *(ulong *)(p_Var11 + 0x28)) {
+                  uVar12 = std::__throw_length_error("basic_string::append");
+                  return uVar12;
+                }
+                pcVar10 = (char *)std::__cxx11::string::_M_append
+                                            ((char *)&local_188,*(ulong *)(p_Var11 + 0x20));
+                if (0x3fffffffffffffffU - *(long *)(pcVar10 + 8) < 2) {
+                  uVar12 = std::__throw_length_error("basic_string::append");
+                  return uVar12;
+                }
+                std::__cxx11::string::_M_append(pcVar10,0x50c838);
+              }
+              if (local_168 != &local_158) {
+                operator_delete(local_168);
+              }
+            }
+            local_168 = &local_158;
+            FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+            Logger::LogMsg(3,(string *)&local_168,
+                           "[ERROR] onedrive-v1-proto.cpp(%d): %s: We found illegal quota value returned by server. (total: \'%ld\', remain: \'%ld\', used: \'%ld\')\n"
+                           ,0x1c7,"GetDefaultDrive",*(undefined8 *)param_3,
+                           *(undefined8 *)(param_3 + 0x10),*(undefined8 *)(param_3 + 8));
+            if (local_168 != &local_158) {
+              operator_delete(local_168);
+            }
+            local_168 = &local_158;
+            FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+            Logger::LogMsg(3,(string *)&local_168,
+                           "[ERROR] onedrive-v1-proto.cpp(%d): %s: Server debug info. (%s)",0x1c8,
+                           "GetDefaultDrive",local_188);
+            if (local_168 != &local_158) {
+              operator_delete(local_168);
+            }
+          }
+          goto LAB_0039c0d0;
+        }
+        FUN_00399030((string *)&local_168,&DAT_005020b8);
+        Logger::LogMsg(3,(string *)&local_168,
+                       "[ERROR] onedrive-v1-proto.cpp(%d): Failed to set quota (%s)\n",0x1ba,
+                       local_b8);
+        if (local_168 != &local_158) {
+          operator_delete(local_168);
+        }
+        FUN_00399030((string *)&local_168,&DAT_004f65e0);
+        SetError(-700,(string *)&local_168,pEVar1);
+      }
+    }
+    else {
+      local_168 = &local_158;
+      FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+      Logger::LogMsg(3,(string *)&local_168,
+                     "[ERROR] onedrive-v1-proto.cpp(%d): Error: http code (%ld), error message (%s), error code (%s)\n"
+                     ,0x1ae,*(undefined8 *)(param_4 + 8),*(undefined8 *)(param_4 + 0x10),
+                     *(undefined8 *)(param_4 + 0x30));
+    }
+  }
+  if (local_168 != &local_158) {
+    operator_delete(local_168);
+  }
+  local_1c8 = 0;
+LAB_0039c0d0:
+  local_168 = &local_158;
+  FUN_00398f60((string *)&local_168,&DAT_005020b8,&DAT_005020c9);
+  Logger::LogMsg(7,(string *)&local_168,
+                 "[DEBUG] onedrive-v1-proto.cpp(%d): GetDefaultDrive Done: status code(%ld)\n",0x1ce
+                 ,local_c0);
+  if (local_168 != &local_158) {
+    operator_delete(local_168);
+  }
+  if (local_188 != local_178) {
+    operator_delete(local_188);
+  }
+  if (local_28 != local_18) {
+    operator_delete(local_28);
+  }
+  if (local_48 != local_38) {
+    operator_delete(local_48);
+  }
+  pvVar3 = local_88;
+  if (local_68 != local_58) {
+    operator_delete(local_68);
+    pvVar3 = local_88;
+  }
+  while (pvVar3 != (void *)0x0) {
+    FUN_00399230(*(undefined8 *)((long)pvVar3 + 0x18));
+    pvVar13 = *(void **)((long)pvVar3 + 0x10);
+    if (*(void **)((long)pvVar3 + 0x20) != (void *)((long)pvVar3 + 0x30)) {
+      operator_delete(*(void **)((long)pvVar3 + 0x20));
+    }
+    operator_delete(pvVar3);
+    pvVar3 = pvVar13;
+  }
+  if (local_b8 != local_a8) {
+    operator_delete(local_b8);
+  }
+  pppppppuVar4 = local_f8;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+    pppppppuVar4 = local_f8;
+  }
+  while ((undefined8 ********)pppppppuVar4 != &local_f8) {
+    pppppppuVar14 = (undefined8 *******)*pppppppuVar4;
+    if ((undefined8 *******)pppppppuVar4[6] != pppppppuVar4 + 8) {
+      operator_delete(pppppppuVar4[6]);
+    }
+    if ((undefined8 *******)pppppppuVar4[2] != pppppppuVar4 + 4) {
+      operator_delete(pppppppuVar4[2]);
+    }
+    operator_delete(pppppppuVar4);
+    pppppppuVar4 = pppppppuVar14;
+  }
+  pppppppuVar4 = local_130;
+  if (local_118 != local_108) {
+    operator_delete(local_118);
+    pppppppuVar4 = local_130;
+  }
+  while ((undefined8 ********)pppppppuVar4 != &local_130) {
+    pppppppuVar14 = (undefined8 *******)*pppppppuVar4;
+    if ((undefined8 *******)pppppppuVar4[2] != pppppppuVar4 + 4) {
+      operator_delete(pppppppuVar4[2]);
+    }
+    operator_delete(pppppppuVar4);
+    pppppppuVar4 = pppppppuVar14;
+  }
+  pppppppuVar4 = local_148;
+  while ((undefined8 ********)pppppppuVar4 != &local_148) {
+    pppppppuVar14 = (undefined8 *******)*pppppppuVar4;
+    if ((undefined8 *******)pppppppuVar4[6] != pppppppuVar4 + 8) {
+      operator_delete(pppppppuVar4[6]);
+    }
+    if ((undefined8 *******)pppppppuVar4[2] != pppppppuVar4 + 4) {
+      operator_delete(pppppppuVar4[2]);
+    }
+    operator_delete(pppppppuVar4);
+    pppppppuVar4 = pppppppuVar14;
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_005f7db8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_005f7db8,0,
+                     local_8 - *(long *)PTR___stack_chk_guard_005f7db8);
+  }
+  return local_1c8;
+}
+

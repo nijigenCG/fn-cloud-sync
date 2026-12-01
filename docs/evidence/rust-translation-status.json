@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "code_version": "0.2.2-rust.1",
+  "baseline_commit": "96d529af900b3635c31fc247c800071205477a34",
+  "report_date": "2026-12-01",
+  "complete_pure_rust_runtime": false,
+  "original_business_intentionally_removed": false,
+  "original_business_executed_by": "preserved original Cloud Sync 2.7.3-2721 and DSM 7.3.2-86009 runtime",
+  "scope_note": "A Rust port of the public host adaptation and build code. Vendor runtime preservation and static/differential host tests do not establish full business equivalence or completion of vendor Rust implementation.",
+  "layers": [
+    {
+      "name": "host_gateway_configure_runtime",
+      "rust_source": true,
+      "vendor_business_body_rewritten": false,
+      "paths": [
+        "src/common.rs",
+        "src/configure.rs",
+        "src/gateway.rs",
+        "src/runtime.rs"
+      ],
+      "verification": "unit/process/differential tests with explicit remaining differences; full target integration pending"
+    },
+    {
+      "name": "package_lifecycle_business",
+      "rust_source": true,
+      "paths": [
+        "src/lifecycle.rs",
+        "src/process_signals.rs"
+      ],
+      "platform_entries": "nine generated two-line Bash shims exec the accompanying Rust cmd/cloudsync-hook",
+      "platform_entries_pure_rust": false
+    },
+    {
+      "name": "compatibility_entry_programs",
+      "rust_source": true,
+      "paths": [
+        "src/bin/compat-helper.rs"
+      ],
+      "vendor_library_bodies_rewritten": false,
+      "remaining_original_calls": [
+        "WebMan constructor/destructor",
+        "HtmlHandlerV2 constructor/PrintHtml/destructor",
+        "SLIBCBdbOpen/Close",
+        "cloud-sync-starter --status"
+      ]
+    },
+    {
+      "name": "build_audit_package_tools",
+      "rust_source": true,
+      "paths": [
+        "xtask/src/"
+      ],
+      "signature_validation_body": "original signed SDK loaded through checked descriptor"
+    },
+    {
+      "name": "original_providers_sync_engine_database_encryption",
+      "rust_source": false,
+      "vendor_files_preserved": true,
+      "rewritten_business_methods": 0
+    },
+    {
+      "name": "necessary_DSM_WebAPI_and_events",
+      "rust_source": false,
+      "preserved_services": [
+        "synoscgi",
+        "synonode",
+        "redis-server",
+        "nginx",
+        "DSM auth/plugin/notification services"
+      ],
+      "full_rust_replacement_complete": false
+    },
+    {
+      "name": "frontend",
+      "original_vendor_frontend_retained": true,
+      "only_patches": "original standalone entry and FileChooser compatibility patches",
+      "frontend_rewrite_required_by_current_stage": false
+    }
+  ],
+  "cloudsync_api_method_count": 61,
+  "rust_business_methods_complete": 0,
+  "cloudsync_api_status_file": "api-port-status.json",
+  "cloudsync_api_methods": [
+    {
+      "name": "check_server_ever_encrypted",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_acs_container",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_b2_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_gcs_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_link",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_openstack_container",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_s3_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_server_folder",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "create_session",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "dump_event_tree",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "export_key",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "export_key_by_name",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_available_clouds",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_conn_auth_info",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_connection_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_default_selective_sync_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_log",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_oauth_info",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_property",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_recently_change",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_selective_folder_list",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_selective_folder_list_wizard",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_selective_sync_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_server_folder_list",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_session_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "get_user_info",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_acs_container",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_b2_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_conn",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_gcs_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_gsd_drive",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_openstack_container",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_openstack_region",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_s3_bucket",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_sess",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_share_point_drives",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "list_share_point_sites",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "megadisk_confirm_code",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "megadisk_request_code",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "pause",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "re_auth",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "re_oauth",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "request_onedrive_access_token",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "resume",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_connection_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_global_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_personal_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_schedule_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_selective_sync_config",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "set_session_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_acs",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_b2",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_gcs",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_openstack",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_s3",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_connection_webdav",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "test_task_setting",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "unlink_connection",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "unlink_session",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    },
+    {
+      "name": "update_gsd_conn_info",
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false
+    }
+  ],
+  "remaining_gates": [
+    "fnOS real App Center installation/upgrade and runtime regression",
+    "real OneDrive/Google Drive/Baidu and all original providers behavior comparisons",
+    "61 API parameter/output/permission/event/side-effect fixtures",
+    "old database and encryption round trips",
+    "complete necessary vendor and DSM business bodies translated to Rust",
+    "runtime language/dependency audit after complete replacements",
+    "same-device performance measurements"
+  ],
+  "final_acceptance_passed": false
+}

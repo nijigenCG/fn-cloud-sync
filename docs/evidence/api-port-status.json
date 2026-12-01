@@ -1,0 +1,1343 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-01",
+  "api": "SYNO.CloudSync",
+  "api_version": 1,
+  "source_elf_sha256": "db40f9c1e6f1270b2cfffc3c55e3331501541a96b367780edd926357713f9aa1",
+  "source_declaration_sha256": "7e8252972a35622c448befea4e82869110c69d7ba43e34fe9830347dffeea752",
+  "method_count": 61,
+  "all_methods_preserved_in_vendor_runtime": true,
+  "rust_business_methods_complete": 0,
+  "method_equivalence_tests_executed": 0,
+  "entries": [
+    {
+      "api_method": "check_server_ever_encrypted",
+      "original_declaration": {
+        "name": "check_server_ever_encrypted",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4773,
+        "elf_va": "0xeced0",
+        "size": 940,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CheckServerEverEncrypted()",
+        "mangled": "_ZN15CloudSyncHandle24CheckServerEverEncryptedEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_acs_container",
+      "original_declaration": {
+        "name": "create_acs_container",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5117,
+        "elf_va": "0xdf450",
+        "size": 2312,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateACSContainer()",
+        "mangled": "_ZN15CloudSyncHandle18CreateACSContainerEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_b2_bucket",
+      "original_declaration": {
+        "name": "create_b2_bucket",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5126,
+        "elf_va": "0xde160",
+        "size": 2388,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateB2Bucket()",
+        "mangled": "_ZN15CloudSyncHandle14CreateB2BucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_gcs_bucket",
+      "original_declaration": {
+        "name": "create_gcs_bucket",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5334,
+        "elf_va": "0xdeab4",
+        "size": 2456,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateGCSBucket()",
+        "mangled": "_ZN15CloudSyncHandle15CreateGCSBucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_link",
+      "original_declaration": {
+        "name": "create_link",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2397,
+        "elf_va": "0x117470",
+        "size": 5256,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateLink()",
+        "mangled": "_ZN15CloudSyncHandle10CreateLinkEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_openstack_container",
+      "original_declaration": {
+        "name": "create_openstack_container",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1221,
+        "elf_va": "0xdfd60",
+        "size": 3616,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateOpenStackContainer()",
+        "mangled": "_ZN15CloudSyncHandle24CreateOpenStackContainerEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_s3_bucket",
+      "original_declaration": {
+        "name": "create_s3_bucket",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5687,
+        "elf_va": "0xdd7b0",
+        "size": 2480,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateS3Bucket()",
+        "mangled": "_ZN15CloudSyncHandle14CreateS3BucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_server_folder",
+      "original_declaration": {
+        "name": "create_server_folder",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 983,
+        "elf_va": "0xe5600",
+        "size": 2552,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateServerFolder()",
+        "mangled": "_ZN15CloudSyncHandle18CreateServerFolderEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "create_session",
+      "original_declaration": {
+        "name": "create_session",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2371,
+        "elf_va": "0x116f10",
+        "size": 1376,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::CreateSession()",
+        "mangled": "_ZN15CloudSyncHandle13CreateSessionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "dump_event_tree",
+      "original_declaration": {
+        "name": "dump_event_tree",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4823,
+        "elf_va": "0xda1e4",
+        "size": 572,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::DumpEventTree()",
+        "mangled": "_ZN15CloudSyncHandle13DumpEventTreeEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "export_key",
+      "original_declaration": {
+        "name": "export_key",
+        "allowDownload": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4421,
+        "elf_va": "0x108474",
+        "size": 5000,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ExportKey()",
+        "mangled": "_ZN15CloudSyncHandle9ExportKeyEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "export_key_by_name",
+      "original_declaration": {
+        "name": "export_key_by_name",
+        "allowDownload": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 3466,
+        "elf_va": "0x11a200",
+        "size": 3820,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ExportKeyByName()",
+        "mangled": "_ZN15CloudSyncHandle15ExportKeyByNameEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_available_clouds",
+      "original_declaration": {
+        "name": "get_available_clouds",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1128,
+        "elf_va": "0x1189a4",
+        "size": 4632,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetAvailableClouds()",
+        "mangled": "_ZN15CloudSyncHandle18GetAvailableCloudsEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_config",
+      "original_declaration": {
+        "name": "get_config",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1855,
+        "elf_va": "0x1073f0",
+        "size": 4228,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetConfig()",
+        "mangled": "_ZN15CloudSyncHandle9GetConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_conn_auth_info",
+      "original_declaration": {
+        "name": "get_conn_auth_info",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 782,
+        "elf_va": "0xfe6e0",
+        "size": 4532,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetConnectionAuthInfo()",
+        "mangled": "_ZN15CloudSyncHandle21GetConnectionAuthInfoEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_connection_setting",
+      "original_declaration": {
+        "name": "get_connection_setting",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4134,
+        "elf_va": "0x105284",
+        "size": 2184,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetConnectionSetting()",
+        "mangled": "_ZN15CloudSyncHandle20GetConnectionSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_default_selective_sync_config",
+      "original_declaration": {
+        "name": "get_default_selective_sync_config",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4802,
+        "elf_va": "0xdb524",
+        "size": 1152,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetDefaultSelectiveSyncConfig()",
+        "mangled": "_ZN15CloudSyncHandle29GetDefaultSelectiveSyncConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_log",
+      "original_declaration": {
+        "name": "get_log",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1667,
+        "elf_va": "0x10dd64",
+        "size": 6112,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetLog()",
+        "mangled": "_ZN15CloudSyncHandle6GetLogEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_oauth_info",
+      "original_declaration": {
+        "name": "get_oauth_info",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2701,
+        "elf_va": "0xd85f0",
+        "size": 980,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetOAuthInfo()",
+        "mangled": "_ZN15CloudSyncHandle12GetOAuthInfoEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_property",
+      "original_declaration": {
+        "name": "get_property",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5713,
+        "elf_va": "0xfd610",
+        "size": 4304,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetProperty()",
+        "mangled": "_ZN15CloudSyncHandle11GetPropertyEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_recently_change",
+      "original_declaration": {
+        "name": "get_recently_change",
+        "allowDemo": true,
+        "allowTimeout": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1985,
+        "elf_va": "0xf4810",
+        "size": 8852,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetRecentlyChange()",
+        "mangled": "_ZN15CloudSyncHandle17GetRecentlyChangeEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_selective_folder_list",
+      "original_declaration": {
+        "name": "get_selective_folder_list",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4573,
+        "elf_va": "0xff894",
+        "size": 1792,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetSelectiveFolderListRegular()",
+        "mangled": "_ZN15CloudSyncHandle29GetSelectiveFolderListRegularEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_selective_folder_list_wizard",
+      "original_declaration": {
+        "name": "get_selective_folder_list_wizard",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5455,
+        "elf_va": "0xe6640",
+        "size": 2352,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetSelectiveFolderListWizard()",
+        "mangled": "_ZN15CloudSyncHandle28GetSelectiveFolderListWizardEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_selective_sync_config",
+      "original_declaration": {
+        "name": "get_selective_sync_config",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1946,
+        "elf_va": "0x109800",
+        "size": 3348,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetSelectiveSyncConfig()",
+        "mangled": "_ZN15CloudSyncHandle22GetSelectiveSyncConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_server_folder_list",
+      "original_declaration": {
+        "name": "get_server_folder_list",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5314,
+        "elf_va": "0xf0a94",
+        "size": 5860,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetServerFolderList()",
+        "mangled": "_ZN15CloudSyncHandle19GetServerFolderListEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_session_setting",
+      "original_declaration": {
+        "name": "get_session_setting",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5348,
+        "elf_va": "0x10a514",
+        "size": 5324,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetSessionSetting()",
+        "mangled": "_ZN15CloudSyncHandle17GetSessionSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "get_user_info",
+      "original_declaration": {
+        "name": "get_user_info",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4120,
+        "elf_va": "0xe6f70",
+        "size": 6056,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::GetUserInfo()",
+        "mangled": "_ZN15CloudSyncHandle11GetUserInfoEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_acs_container",
+      "original_declaration": {
+        "name": "list_acs_container",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4340,
+        "elf_va": "0xf37d0",
+        "size": 2620,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListACSContainer()",
+        "mangled": "_ZN15CloudSyncHandle16ListACSContainerEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_b2_bucket",
+      "original_declaration": {
+        "name": "list_b2_bucket",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1831,
+        "elf_va": "0xf3150",
+        "size": 1656,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListB2Bucket()",
+        "mangled": "_ZN15CloudSyncHandle12ListB2BucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_conn",
+      "original_declaration": {
+        "name": "list_conn",
+        "allowDemo": true,
+        "allowTimeout": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 3900,
+        "elf_va": "0x103070",
+        "size": 8724,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListConnection()",
+        "mangled": "_ZN15CloudSyncHandle14ListConnectionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_gcs_bucket",
+      "original_declaration": {
+        "name": "list_gcs_bucket",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4057,
+        "elf_va": "0xe2330",
+        "size": 1912,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListGCSBucket()",
+        "mangled": "_ZN15CloudSyncHandle13ListGCSBucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_gsd_drive",
+      "original_declaration": {
+        "name": "list_gsd_drive",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2437,
+        "elf_va": "0xe6000",
+        "size": 1592,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListGSDDrive()",
+        "mangled": "_ZN15CloudSyncHandle12ListGSDDriveEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_openstack_container",
+      "original_declaration": {
+        "name": "list_openstack_container",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4196,
+        "elf_va": "0xef910",
+        "size": 3900,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListOpenStackContainer()",
+        "mangled": "_ZN15CloudSyncHandle22ListOpenStackContainerEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_openstack_region",
+      "original_declaration": {
+        "name": "list_openstack_region",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4104,
+        "elf_va": "0xeed84",
+        "size": 2956,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListOpenStackRegion()",
+        "mangled": "_ZN15CloudSyncHandle19ListOpenStackRegionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_s3_bucket",
+      "original_declaration": {
+        "name": "list_s3_bucket",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4716,
+        "elf_va": "0xe1ae0",
+        "size": 2128,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListS3Bucket()",
+        "mangled": "_ZN15CloudSyncHandle12ListS3BucketEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_sess",
+      "original_declaration": {
+        "name": "list_sess",
+        "allowDemo": true,
+        "allowTimeout": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 3985,
+        "elf_va": "0xfb840",
+        "size": 4744,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListSession()",
+        "mangled": "_ZN15CloudSyncHandle11ListSessionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_share_point_drives",
+      "original_declaration": {
+        "name": "list_share_point_drives",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5133,
+        "elf_va": "0x112004",
+        "size": 4196,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListSharePointDrives()",
+        "mangled": "_ZN15CloudSyncHandle20ListSharePointDrivesEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "list_share_point_sites",
+      "original_declaration": {
+        "name": "list_share_point_sites",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 979,
+        "elf_va": "0x111040",
+        "size": 4036,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ListSharePointSites()",
+        "mangled": "_ZN15CloudSyncHandle19ListSharePointSitesEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "megadisk_confirm_code",
+      "original_declaration": {
+        "name": "megadisk_confirm_code",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5875,
+        "elf_va": "0xda6a4",
+        "size": 1464,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::MegadiskConfirmCode()",
+        "mangled": "_ZN15CloudSyncHandle19MegadiskConfirmCodeEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "megadisk_request_code",
+      "original_declaration": {
+        "name": "megadisk_request_code",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2223,
+        "elf_va": "0xda420",
+        "size": 644,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::MegadiskRequestCode()",
+        "mangled": "_ZN15CloudSyncHandle19MegadiskRequestCodeEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "pause",
+      "original_declaration": {
+        "name": "pause",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1767,
+        "elf_va": "0xf6da0",
+        "size": 1968,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::Pause()",
+        "mangled": "_ZN15CloudSyncHandle5PauseEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "re_auth",
+      "original_declaration": {
+        "name": "re_auth",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 3234,
+        "elf_va": "0xf86a4",
+        "size": 5972,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ReAuth()",
+        "mangled": "_ZN15CloudSyncHandle6ReAuthEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "re_oauth",
+      "original_declaration": {
+        "name": "re_oauth",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4488,
+        "elf_va": "0x11b0f0",
+        "size": 7512,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::ReOAuth()",
+        "mangled": "_ZN15CloudSyncHandle7ReOAuthEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "request_onedrive_access_token",
+      "original_declaration": {
+        "name": "request_onedrive_access_token",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5291,
+        "elf_va": "0xe1360",
+        "size": 1916,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::RequestOneDriveAccessToken()",
+        "mangled": "_ZN15CloudSyncHandle26RequestOneDriveAccessTokenEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "resume",
+      "original_declaration": {
+        "name": "resume",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4031,
+        "elf_va": "0xf7550",
+        "size": 1900,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::Resume()",
+        "mangled": "_ZN15CloudSyncHandle6ResumeEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_connection_setting",
+      "original_declaration": {
+        "name": "set_connection_setting",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 965,
+        "elf_va": "0x1012f0",
+        "size": 3368,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetConnectionSetting()",
+        "mangled": "_ZN15CloudSyncHandle20SetConnectionSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_global_config",
+      "original_declaration": {
+        "name": "set_global_config",
+        "allowUser": [
+          "admin.local",
+          "admin.domain",
+          "admin.ldap"
+        ],
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4858,
+        "elf_va": "0x10f544",
+        "size": 6904,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetGlobalConfig()",
+        "mangled": "_ZN15CloudSyncHandle15SetGlobalConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_personal_config",
+      "original_declaration": {
+        "name": "set_personal_config",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1606,
+        "elf_va": "0xf7cc0",
+        "size": 1376,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetPersonalConfig()",
+        "mangled": "_ZN15CloudSyncHandle17SetPersonalConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_schedule_setting",
+      "original_declaration": {
+        "name": "set_schedule_setting",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1774,
+        "elf_va": "0xf8220",
+        "size": 1156,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetScheduleSetting()",
+        "mangled": "_ZN15CloudSyncHandle18SetScheduleSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_selective_sync_config",
+      "original_declaration": {
+        "name": "set_selective_sync_config",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2773,
+        "elf_va": "0x10d390",
+        "size": 2516,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetSelectiveSyncConfig()",
+        "mangled": "_ZN15CloudSyncHandle22SetSelectiveSyncConfigEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "set_session_setting",
+      "original_declaration": {
+        "name": "set_session_setting",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 837,
+        "elf_va": "0x102020",
+        "size": 4168,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::SetSessionSetting()",
+        "mangled": "_ZN15CloudSyncHandle17SetSessionSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_acs",
+      "original_declaration": {
+        "name": "test_connection_acs",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5646,
+        "elf_va": "0xdcf14",
+        "size": 2200,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionACS()",
+        "mangled": "_ZN15CloudSyncHandle17TestConnectionACSEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_b2",
+      "original_declaration": {
+        "name": "test_connection_b2",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 3134,
+        "elf_va": "0xdc020",
+        "size": 1612,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionB2()",
+        "mangled": "_ZN15CloudSyncHandle16TestConnectionB2Ev"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_gcs",
+      "original_declaration": {
+        "name": "test_connection_gcs",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5220,
+        "elf_va": "0xdc670",
+        "size": 2212,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionGCS()",
+        "mangled": "_ZN15CloudSyncHandle17TestConnectionGCSEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_openstack",
+      "original_declaration": {
+        "name": "test_connection_openstack",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 2577,
+        "elf_va": "0xf2180",
+        "size": 4040,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionOpenStack()",
+        "mangled": "_ZN15CloudSyncHandle23TestConnectionOpenStackEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_s3",
+      "original_declaration": {
+        "name": "test_connection_s3",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4761,
+        "elf_va": "0xe2ab0",
+        "size": 2308,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionS3()",
+        "mangled": "_ZN15CloudSyncHandle16TestConnectionS3Ev"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_connection_webdav",
+      "original_declaration": {
+        "name": "test_connection_webdav",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5388,
+        "elf_va": "0xe33b4",
+        "size": 2156,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestConnectionWebDAV()",
+        "mangled": "_ZN15CloudSyncHandle20TestConnectionWebDAVEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "test_task_setting",
+      "original_declaration": {
+        "name": "test_task_setting",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 1277,
+        "elf_va": "0xfa9c0",
+        "size": 3712,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::TestTaskSetting()",
+        "mangled": "_ZN15CloudSyncHandle15TestTaskSettingEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "unlink_connection",
+      "original_declaration": {
+        "name": "unlink_connection",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 4338,
+        "elf_va": "0x106b10",
+        "size": 612,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::UnlinkConnection()",
+        "mangled": "_ZN15CloudSyncHandle16UnlinkConnectionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "unlink_session",
+      "original_declaration": {
+        "name": "unlink_session",
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5548,
+        "elf_va": "0x107050",
+        "size": 924,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::UnlinkSession()",
+        "mangled": "_ZN15CloudSyncHandle13UnlinkSessionEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    },
+    {
+      "api_method": "update_gsd_conn_info",
+      "original_declaration": {
+        "name": "update_gsd_conn_info",
+        "allowDemo": true,
+        "grantable": true
+      },
+      "status": "preserved_original_vendor_implementation",
+      "rust_business_body_implemented": false,
+      "candidate_handler_symbol": {
+        "dynsym_index": 5583,
+        "elf_va": "0xec130",
+        "size": 1828,
+        "type": "FUNC",
+        "bind": "GLOBAL",
+        "section": "11",
+        "demangled": "CloudSyncHandle::UpdateGSDConnectionInfo()",
+        "mangled": "_ZN15CloudSyncHandle23UpdateGSDConnectionInfoEv"
+      },
+      "association_basis": "API/name correspondence only; HandleAction dispatch control flow not decompiled in this six-function review",
+      "dispatch_runtime_verified": false
+    }
+  ]
+}

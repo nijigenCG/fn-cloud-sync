@@ -1,62 +1,94 @@
-# 本次验证记录
+# 验证记录 · 0.2.2-rust.1
 
-0.2.1 的 ARM64 构建、隔离启停及登录测试记录见 [本阶段进度](PROGRESS.md)。下文为交接附带的 0.2.0 历史记录。
+日期：2026-12-01（UTC+8）。基线提交：`96d529af900b3635c31fc247c800071205477a34`。执行环境为 x86_64 Linux；通过官方 GNU SDK 交叉编译 ARM64。原厂输入固定为 Cloud Sync ARMv8 2.7.3-2721、DSM DS223 7.3.2-86009。
 
-日期：2026-11-30。源码基线：`b672493563c871761dffe23b3e2842bada78dd25`。开发版本：0.2.0。
+## 本轮结论与适用范围
 
-## 已执行且通过
+Rust 宿主、兼容入口与构建器已经实际编译；70 项 Rust 测试通过；完整原厂业务包完成保留检查和官方 fnpack 本地打包。249 项原 C++ / Rust 共享输入差分中，247 项匹配，2 项非法 Unicode 输入仍有差异。该结果不等于原厂全业务已完成 Rust 翻译或已在 NAS 验收。
 
-| 检查 | 结果 | 证明范围 |
+完整运行时仍包括原 Cloud Sync 引擎/服务商、DSM 库、synonode、Redis、nginx、必要系统工具及九个薄 Bash 平台入口。完整纯 Rust 的最终要求尚未通过。真实 fnOS 安装与升级、全部云账号、旧任务与加密往返、浏览器单应用入口和性能测量均未在本环境执行。
+
+## 实际执行的代码检查
+
+| 检查 | 结果 | 原始证据 |
 | --- | --- | --- |
-| Linux x86_64 原生程序构建 | GCC 14.2，C++17，`-Wall -Wextra -Wpedantic -Werror`，成功 | 宿主适配程序源码可编译链接 |
-| configure 策略测试 | 30 个检查通过 | 卷丢失/身份变化、嵌套挂载、目录边界、只读继承 |
-| common 基础设施测试 | 40 个检查通过 | 有界文件读写、原子文件、argv、进程超时、真实 loopback HTTP 解析 |
-| gateway 核心测试 | 113 个检查通过 | 票据、权限策略、Origin、重复头、并发单次消费、容量 |
-| gateway worker 集成 | 480 个检查通过 | 真正固定 worker、Unix socketpair 与 loopback mock API，包含实际等待 30 秒过期 |
-| Python unittest 统一运行 | 39 个用例，29 通过、10 skip，33.835 秒 | ELF 审计、裁剪、UI 配置补丁及网关集成 |
-| ELF 审计测试 | 11 个用例通过，包含在上述 39 项内 | 用 GCC 生成真实 ELF；绝对链接、版本路径、缺依赖、无节头符号恢复等 |
-| 实验裁剪测试 | 初次 6 项；补充真实文件名回归后 7 项全部通过 | 新副本隔离、摘要复核、别名保留、拒绝路径越界、字面 `[` 文件名 |
-| UI 补丁/入口测试 | 11 个用例通过，包含在上述 39 项内 | 原厂 config 指纹、唯一字段变更、原厂初始化分支的 Node 执行 |
-| 真实 DSM SDK C++ 入口 | x86_64 SDK 语法及链接检查通过 | `native-ui-entry.cpp` 和 `native-share-init.cpp`；没有执行 DSM 程序 |
-| 源码检查 | Python 编译、Bash 语法、JavaScript 语法、`git diff --check` 通过 | 语法及补丁格式 |
-| 官方输入 | Cloud Sync SPK、DSM PAT、QuickConnect SPK 摘要与 SDK 验签通过 | 分析依据与现有版本一致 |
-| ARM64 逆向 | 实际 ARM CGI 与 HtmlHandler 指令/动态符号/重定位核对 | 认证存在、OAuth 分发、launchApp 与 REWRITE_APP 默认选择 |
+| `cargo test --locked --offline --workspace` | 70 passed，0 failed，0 ignored | `evidence/verification.json`、`validation-output/rust-tests.txt` |
+| Rust 宿主 lib | 49 项通过 | configure、gateway、common、runtime、lifecycle |
+| 兼容入口单元测试 | 2 项通过 | SDK 对象布局常量、状态参数/退出码 |
+| 程序入口进程测试 | 2 项通过 | 两种继承 SIGPIPE × 两种生命周期入口；helper 关闭 pipe 行为 |
+| Rust xtask | 17 项通过 | 归档/权限、UI精确补丁、生产标记、SDK成员/摘要、虚拟rootfs依赖搜索 |
+| `cargo clippy --workspace --all-targets -- -D warnings` | 通过 | `validation-output/clippy.txt` |
+| `cargo fmt --all -- --check` | 通过 | `verification.json` |
+| x86_64 release 全 workspace | 通过；版本、production标记、helper ABI诊断已运行 | `verification.json` |
+| AArch64 GNU release host/helper | 真实交叉编译通过；没有执行 ARM64 二进制 | `verification.json`、`elf-arm-*.json` |
+| Cargo 活动依赖图 | 54 个实际活动包；显式原生代码依赖禁用表无命中 | `cargo-dependencies.json` |
+| 当前源码树 | Rust 业务/构建文件检查通过；必要前端与非执行参考文本分别列出 | `source-tree-audit.json` |
 
-C++ 三组核心测试共 183 个检查。480 个 worker 检查包括一部分重复场景和容量断言，不能解读为 480 项产品功能。Python 用例数与其内部断言不重复当作独立功能统计。
+54 个活动包包含开发/测试与 workspace 工具。依赖图的禁用表检查不能证明所有第三方源码的每个字节都为 Rust；源码树检查也不覆盖从固定原厂输入生成的完整运行时。`.cpp.txt`、`.rs.txt`、Shell 夹具和反编译 `.c.txt` 为参考资料，不参与正常 Cargo 产品构建。
 
-统一运行后，以真实 DSM 全量树执行裁剪预演，发现标准程序 `/usr/bin/[` 的合法文件名被路径规则误拒；修复后单独重跑 7 项裁剪测试通过。实际预演给出 297 个库、359 个同目录链接、113,930,905 字节的实验计划，未创建副本或删除任何原厂文件。该预演仍不证明动态运行兼容。
+## 原实现与 Rust 的实际对照
 
-## 10 个 skip 的原因
+| 对照 | 结果 | 比较范围 |
+| --- | --- | --- |
+| 原 common/configure 共享输入 | 247/249 匹配；比较器正确返回 exit 1 | 231 项完整 JSON 值比较全部匹配；18 项结果状态比较中16项匹配 |
+| configure 原厂命令输出 | 4/4 一致 | 正常/失败 × required=true/false；stdout 含非 UTF-8 字节 |
+| 原 Bash 生命周期 | 24/24 一致 | 4种输入 × 父SIGPIPE DFL/IGN × Rust直接/实际生成薄壳直接/薄壳经Bash |
+| 原 C 包状态 helper | 2/2 一致 | 关闭 pipe 读取端；DFL时signal13，IGN时exit0，stderr均空 |
+| 原 C++ / Rust common signal mask | 该项一致 | 父thread阻塞SIGUSR1，两个子进程SigBlk均为0000000000000200 |
+| 外部 C++ 异常边界 | 6/6符合所设终止预期 | 原C++、Rust panic=abort/unwind × 正常/抛出；此为合成fixture |
 
-当前执行环境的 `socket(AF_UNIX, SOCK_STREAM, ...)` 返回 EPERM，无法建立真实 Unix listener。相应 10 个 listener 测试被明确标记为 skip。环境允许 Unix socketpair 和 TCP loopback，实际 worker/HTTP 协议路径已在这两个接口上执行。
+共享输入涵盖卷与账户别名、UUID/FSROOT、旧映射、嵌套挂载、只读选项、目录边界、URL/表单、JSON保存与解析。原 json11 接受孤立 `\uD800` / `\uDC00` 并输出非法 UTF-8，Rust serde_json 拒绝；两例保留为失败。另有两种底层目录错误均拒绝操作，按事先确定的 outcome 规则比较；不同异常文本仍写入报告。没有删除失败输入或改成全通过。
 
-目标 Linux/fnOS 上仍需要跑真实 listener、飞牛网关 UID、nginx UID 1023、socket 权限、管理员撤权后的完整 systemd 控制组退出。测试宏仅编入 `build/test-gateway`；发布程序未启用测试放宽开关。
+生命周期薄壳来自本轮实际 ARM64 staging；本机对照时复制其脚本，并用同源码 x86_64 release hook 执行。未修改最终 ARM64 包，未操作真实 systemd unit 或生产状态。
 
-## 构建产物观察
+原 C++ configure 的30项检查和 gateway 的113项unit checks曾在本轮作为参考执行通过，单独记录，不加进70项Rust计数。原 Python GatewayIntegration 的10项因当前环境不允许AF_UNIX listener而全部跳过；跳过不计通过。Rust gateway 11项测试使用实际socketpair/loopback HTTP，其中完整AF_UNIX监听链仍待目标设备。
 
-本次 `-O2 -DNDEBUG` 的 x86_64 宿主程序为 573,232 字节，约 559.8 KiB。`readelf -d` 显示三个直接运行库：`libstdc++.so.6`、`libgcc_s.so.1`、`libc.so.6`。这里仅指新的宿主适配程序；完整应用继续包含原厂同步引擎和 DSM 运行组件。
+异常探针只比较正常返回和异常终止信号。原C++与Rust的stderr和展开清理轨迹存在差异；6/6不能解释为真实DSM方法或完整异常语义逐字节相同。原始fixture快照hash与后续SIGPIPE代码审查hash已分开。
 
-SDK 链接检查确认原生界面入口新增 JSON 参数赋值后必须显式链接 `-ljson`，生产构建脚本已补齐。详细输入、编译器、源码摘要及链接结果见 `evidence/sdk-build-check.json`。
+## 原业务保留与完整构建
 
-## 尚未执行
+最终使用 `cargo xtask package-stage` 对固定原厂输入执行完整构建。证据见 `staging-preservation.json`、`vendor-preservation.json`、`dependency-report-rust.json`。
 
-- ARM64 fnOS 编译、fnpack 生成 FPK、真实安装/启动/停止/重启与整组进程回收。
-- 实际浏览器中的单应用渲染、飞牛网关认证、Cookie 生命周期和 OAuth 回调。
-- Google Drive、OneDrive、百度等真实账户同步、刷新令牌和长时间运行。
-- 现有任务数据库升级/回退实测、断电恢复和故障注入。
-- 裁剪候选的完整动态装载观测及全功能回归。
-- NAS 上的启动时延、空闲 RSS/CPU、传输性能和最终安装体积对照。
+- 保留原 DSM 93 项明确成员、16 个前缀与原共享库选择，共选中 6,089 条原 DSM 成员。
+- 原 Cloud Sync 的790条文件记录全部保留。实际变化只有 `app/config`、`app/dscs_package.js`、`app/dscs_package.js.gz`，均为基线已有的单应用/目录选择补丁；没有删除服务商业务文件。
+- 原24项默认服务商数组完全相同，61项WebAPI声明保留；OneDrive、Google Drive、百度及原变体继续通过原厂实现执行。默认数组不代表在线可用性，动态发现逻辑继续保留。
+- 静态扫描578个ELF，按原入口及显式动态根得到274个ELF的依赖闭包；missing、unresolved、parse errors、search warnings均为0。没有执行静态自动裁库，报告明确 `safe_to_prune=false`。
+- 生成rootfs.tar.gz，共7,048条归档成员。归档内重新计算全部790个业务文件摘要，与保留清单一致。
+- 三个Rust兼容入口保持有效归档硬链接；原 `etc.defaults/shadow` 保持mode0000、uid0、gid0。临时读权限已恢复。
 
-保留原厂程序和接口是兼容策略，不能替代以上验收。此交付不应标成“无 DSM 依赖、全功能独立同步引擎已完成”。
+### 实际构建产物摘要
 
-## 复现
+| 产物 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| ARM64 host | 754,480 | `1ebdb7c12210a8d0808b4102fed817f3e1daed91c23c416db58bc39d2187fc47` |
+| ARM64 helper | 394,016 | `50e32dae91f89f1c4acef88982903a3586797b8b2d70b0a1e755e57757529ec5` |
+| rootfs.tar.gz | 163,929,594 | `5b12c84182e806ac7a18d37f8dfb1ed88d0935cb571fe549ecd049e301068591` |
+| 本地未签名 FPK | 163,687,540 | `38dd549a80f913eaf755646078d053b8c17090a0cca01b234d073f75efa4a1c4` |
 
-```bash
-make -j2
-make test
-node tests/test_entry.mjs
-python3 -m py_compile lab/build-fnos-app.py lab/synoarchive.py tools/*.py
-bash -n fnos/cloudsync-native/cmd/*
-```
+这些文件由本轮实际构建生成；源码交付ZIP没有捆绑原厂运行包。重新构建的归档时间戳等元数据可能变化，不承诺不同环境FPK字节完全相同；固定输入和关键文件摘要用于核对。
 
-官方资产不随源码 ZIP 分发。源码包中的普通测试可独立运行；原厂 config/bundle 相关附加测试需要按 BUILD.md 获取并展开官方输入。完整功能的下一步验收见 `FEATURE_MATRIX.md`。
+## 官方 fnpack 与平台入口
+
+实际使用官方 fnpack **1.3.3** 执行 `build --nosign --directory ...`，退出0。证据为 `fnpack-validation.json`，包含官方URL、观察到的工具摘要、完整入口和归档核对结果。
+
+外层FPK有20条目，内层app.tgz有14条目。外层 `cmd/cloudsync-hook` 为独立AArch64普通ELF，摘要与内层host相同；没有跨内外归档的悬空硬链接。九个两行Bash入口保留正确字节和0755执行位，生命周期逻辑在Rust中。这个设计兼顾安装前回调与从旧C++版本升级时的新逻辑入口。
+
+`--nosign` 产物只用于本地验证，没有作为生产安装包放入交付ZIP。官方打包器保留构建用户UID/GID1000，fnOS安装器对run-as root的归属处理尚未观察；实机必须核对安装后target/cmd所有者，与原生命周期的root-owned要求一致。fnpack成功不能代替App Center安装和启动验收。
+
+`staging-preservation.json` 的 `fpk_built=false` 记录的是staging命令结束当时的范围；后续实际fnpack成功由独立 `fnpack-validation.json` 记录，没有回写旧报告冒充同一命令已执行全部步骤。
+
+## 原库反编译与 SDK 验证
+
+Ghidra12.2 + JDK25已实际对固定 `SYNO.CloudSync.so` 导出6个函数的局部伪代码：GetAvailableClouds、百度SliceUpload、Google上传与下载、OneDrive默认盘与下载。每个函数的ELF地址、大小、Ghidra image base与原始输出均已核对。全局分析预算180秒后超时，622个外部符号未解析；本轮没有完成全库反编译或六函数的生产Rust替换。
+
+61项API各自的原声明和候选handler地址已写入 `api-port-status.json`。名称对应与真实dispatcher验证分开；当前原厂业务Rust方法完成数为0。后续应按真实调用图和行为样本继续迁移。
+
+Rust SDK调用器实际验证并提取固定SPK的INFO、package.tgz、scripts/start-stop-status，三个成员摘要与原SDK提取结果一致。原SDK仍执行签名算法，库体未Rust化。
+
+## 尚未通过的最终验收
+
+真实fnOS ARM64安装、0.2.1存量升级、实际图标进入、AF_UNIX/SO_PEERCRED、NSS目录账户、rootfs挂载、原DSM CGI与库调用、原任务恢复、服务商真实授权和续期、传输/冲突/加密回归、全部API与事件、性能对比均尚待执行。不存在完整纯Rust、全功能等价、已实机验证或更低占用的结论。
+
+## 源码交付校验
+
+`source-zip` 逐文件写入 `SOURCE_MANIFEST.json`，记录固定基线、文件大小和SHA256。`delivery-zip` 会重新读取源码ZIP并核对全部清单，再加入需求、交接、验证文档、外层清单与SHA256SUMS。打包器拒绝已有输出，排除SDK/原厂运行包、构建产物、用户数据库和凭据。交付包内的文档与源码使用同一版本；最终ZIP摘要另在交付说明中提供，避免文档自包含摘要形成循环。

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-01",
+  "source_elf": {
+    "official_package": "CloudSync-armv8-2.7.3-2721.spk",
+    "member": "package.tgz/lib/SYNO.CloudSync.so",
+    "size_bytes": 5176208,
+    "sha256": "db40f9c1e6f1270b2cfffc3c55e3331501541a96b367780edd926357713f9aa1",
+    "machine": "AArch64",
+    "word_size": 64,
+    "endianness": "little"
+  },
+  "tools": {
+    "ghidra": {
+      "version": "12.2 PUBLIC",
+      "official_release": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build",
+      "archive_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+    },
+    "jdk": {
+      "version": "Temurin 25.0.5.1+2",
+      "official_release": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2",
+      "archive_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+    },
+    "symbol_verification_command": "readelf -sDW SYNO.CloudSync.so | c++filt"
+  },
+  "analysis": {
+    "image_base": "0x100000",
+    "language": "AARCH64:LE:64:v8A",
+    "import_additional_files": 0,
+    "unresolved_external_symbols": 622,
+    "analysis_timeout_seconds": 180,
+    "auto_analysis_reported_elapsed_seconds": 199,
+    "global_analysis_completed": false,
+    "post_script_succeeded": true,
+    "post_analysis_succeeded": true,
+    "recognized_function_count": 10010,
+    "selected_functions_completed": 6,
+    "interpretation": "Six selected function decompilations completed after the global analysis timeout; no whole-library source recovery, no Rust business body, and no cloud account tests are claimed."
+  },
+  "functions": [
+    {
+      "dynsym_index": 1128,
+      "elf_va": "0x1189a4",
+      "size": 4632,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "CloudSyncHandle::GetAvailableClouds()",
+      "mangled": "_ZN15CloudSyncHandle18GetAvailableCloudsEv",
+      "label": "GetAvailableClouds",
+      "ghidra_va": "0x2189a4",
+      "decompiler_file": "GetAvailableClouds.c.txt",
+      "decompiler_sha256": "ac365d85fbfa39511a38a80d82897d0770b8663b2c8707e3b2a9d3f149a75656",
+      "decompiler_size_bytes": 16449,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    },
+    {
+      "dynsym_index": 736,
+      "elf_va": "0x1b9ea0",
+      "size": 4060,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "BaiduAPI::SliceUpload(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, BaiduAPI::TransferReader&, unsigned long, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, ErrStatus&)",
+      "mangled": "_ZN8BaiduAPI11SliceUploadERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_RNS_14TransferReaderEmjS7_iRS5_R9ErrStatus",
+      "label": "BaiduSliceUpload",
+      "ghidra_va": "0x2b9ea0",
+      "decompiler_file": "BaiduSliceUpload.c.txt",
+      "decompiler_sha256": "8b07d9326fb6bca33cd1950132abec70825e248595edcba770a889aed484bef3",
+      "decompiler_size_bytes": 18692,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    },
+    {
+      "dynsym_index": 1437,
+      "elf_va": "0x20fca0",
+      "size": 2372,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "GD_Transport::UploadFile(ConnectionInfo const&, ManagedStreamReader*, unsigned long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, RemoteFileIndicator&, RemoteFileMetadata&, ErrStatus&)",
+      "mangled": "_ZN12GD_Transport10UploadFileERK14ConnectionInfoP19ManagedStreamReadermRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEER19RemoteFileIndicatorR18RemoteFileMetadataR9ErrStatus",
+      "label": "GoogleUploadFile",
+      "ghidra_va": "0x30fca0",
+      "decompiler_file": "GoogleUploadFile.c.txt",
+      "decompiler_sha256": "ab1f1cc78fb477c12984b497975e7f5acb96f9ef5e7258a9d5ac052297f53d85",
+      "decompiler_size_bytes": 11547,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    },
+    {
+      "dynsym_index": 3069,
+      "elf_va": "0x209190",
+      "size": 2108,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "GD_Transport::DownloadFromURL(ConnectionInfo const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long, unsigned long, ErrStatus&)",
+      "mangled": "_ZN12GD_Transport15DownloadFromURLERK14ConnectionInfoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_mmR9ErrStatus",
+      "label": "GoogleDownloadFromURL",
+      "ghidra_va": "0x309190",
+      "decompiler_file": "GoogleDownloadFromURL.c.txt",
+      "decompiler_sha256": "a436724a1e00a6d329e9f87b6fcf8695575affb76a51bdfe53f430de0764dda3",
+      "decompiler_size_bytes": 10857,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    },
+    {
+      "dynsym_index": 1114,
+      "elf_va": "0x29bbe4",
+      "size": 2348,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "OneDriveV1Protocol::GetDefaultDrive(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, OneDriveV1::IdentitySet&, OneDriveV1::Quota&, OneDriveV1::Error&)",
+      "mangled": "_ZN18OneDriveV1Protocol15GetDefaultDriveERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERN10OneDriveV111IdentitySetERNS8_5QuotaERNS8_5ErrorE",
+      "label": "OneDriveGetDefaultDrive",
+      "ghidra_va": "0x39bbe4",
+      "decompiler_file": "OneDriveGetDefaultDrive.c.txt",
+      "decompiler_sha256": "8ae7c1b9cbd9c0ce3d9238caf071a5b7aa21b2a92a1eead3e5db112a29d6ed68",
+      "decompiler_size_bytes": 12553,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    },
+    {
+      "dynsym_index": 1115,
+      "elf_va": "0x2356a0",
+      "size": 1468,
+      "type": "FUNC",
+      "bind": "GLOBAL",
+      "section": "11",
+      "demangled": "OneDriveV1Transport::DownloadRemoteFile(ConnectionInfo const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, ErrStatus&)",
+      "mangled": "_ZN19OneDriveV1Transport18DownloadRemoteFileERK14ConnectionInfoRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_R9ErrStatus",
+      "label": "OneDriveDownloadRemoteFile",
+      "ghidra_va": "0x3356a0",
+      "decompiler_file": "OneDriveDownloadRemoteFile.c.txt",
+      "decompiler_sha256": "b121185485939d50b1e5ea7945378d0baea0038e3dd404a993702322963bb2a7",
+      "decompiler_size_bytes": 7155,
+      "rust_body_implemented": false,
+      "dynamic_business_validation": false
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "BaiduSliceUpload.c.txt",
+      "sha256": "8b07d9326fb6bca33cd1950132abec70825e248595edcba770a889aed484bef3",
+      "size_bytes": 18692
+    },
+    {
+      "path": "ExportSelected.java.txt",
+      "sha256": "b7f6c3c4911977c8e0efc22441ea35ff2441f88673c105a8e4e9beea344e68c4",
+      "size_bytes": 2339
+    },
+    {
+      "path": "GetAvailableClouds.c.txt",
+      "sha256": "ac365d85fbfa39511a38a80d82897d0770b8663b2c8707e3b2a9d3f149a75656",
+      "size_bytes": 16449
+    },
+    {
+      "path": "GoogleDownloadFromURL.c.txt",
+      "sha256": "a436724a1e00a6d329e9f87b6fcf8695575affb76a51bdfe53f430de0764dda3",
+      "size_bytes": 10857
+    },
+    {
+      "path": "GoogleUploadFile.c.txt",
+      "sha256": "ab1f1cc78fb477c12984b497975e7f5acb96f9ef5e7258a9d5ac052297f53d85",
+      "size_bytes": 11547
+    },
+    {
+      "path": "OneDriveDownloadRemoteFile.c.txt",
+      "sha256": "b121185485939d50b1e5ea7945378d0baea0038e3dd404a993702322963bb2a7",
+      "size_bytes": 7155
+    },
+    {
+      "path": "OneDriveGetDefaultDrive.c.txt",
+      "sha256": "8ae7c1b9cbd9c0ce3d9238caf071a5b7aa21b2a92a1eead3e5db112a29d6ed68",
+      "size_bytes": 12553
+    },
+    {
+      "path": "ghidra-run.txt",
+      "sha256": "1479bd433da30cedcefdd51d4ddca33a764eeeb5c4c2fd0a2ce66121af07edb9",
+      "size_bytes": 42632
+    },
+    {
+      "path": "selected-functions.tsv",
+      "sha256": "10a96f8834afa38fb48df877450ec46074603425506dc275674c4238a827a8e4",
+      "size_bytes": 180
+    },
+    {
+      "path": "selected-string-literals.json",
+      "sha256": "4fe5fa7ca597e7c601af25e4ba55a081ea3b1b08652db68835e260a8135ffb5b",
+      "size_bytes": 11289
+    },
+    {
+      "path": "summary.txt",
+      "sha256": "f4ffac892f54371f7eea0dff916a1e3fcd5b5dfed5a6e5ecab8e5fb042a13c71",
+      "size_bytes": 481
+    }
+  ]
+}

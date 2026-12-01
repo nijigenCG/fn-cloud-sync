@@ -1,0 +1,42 @@
+//! External ABI test with process-lifetime vendor code mappings.
+use std::ffi::{c_char, c_int, c_void, CString};
+use std::mem::MaybeUninit;
+
+unsafe extern "C" {
+    fn dlopen(path: *const c_char, flags: c_int) -> *mut c_void;
+    fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
+}
+struct Library(*mut c_void);
+impl Drop for Library {
+    fn drop(&mut self) {
+        // Preserve the DSO mapping and its exception typeinfo until process exit.
+        eprintln!("rust-library-retained-until-process-exit");
+    }
+}
+struct Scope;
+impl Drop for Scope { fn drop(&mut self) { eprintln!("rust-scope-drop"); } }
+#[repr(C, align(8))]
+struct Storage([MaybeUninit<u8>;8]);
+
+fn main() {
+    let args=std::env::args().collect::<Vec<_>>();
+    let path=CString::new(args.get(1).expect("DSO path").as_str()).unwrap();
+    let fail=args.get(2).is_some_and(|arg|arg=="throw");
+    unsafe {
+        let library=Library(dlopen(path.as_ptr(),2));
+        assert!(!library.0.is_null());
+        let construct=dlsym(library.0,c"_ZN8AbiProbeC1Ev".as_ptr());
+        let run=dlsym(library.0,c"_ZN8AbiProbe3RunEb".as_ptr());
+        let destroy=dlsym(library.0,c"_ZN8AbiProbeD1Ev".as_ptr());
+        assert!(!construct.is_null()&&!run.is_null()&&!destroy.is_null());
+        let construct: unsafe extern "C-unwind" fn(*mut c_void)=std::mem::transmute(construct);
+        let run: unsafe extern "C-unwind" fn(*mut c_void,bool)=std::mem::transmute(run);
+        let destroy: unsafe extern "C-unwind" fn(*mut c_void)=std::mem::transmute(destroy);
+        let _scope=Scope;
+        let mut object=MaybeUninit::<Storage>::uninit();
+        construct(object.as_mut_ptr().cast());
+        run(object.as_mut_ptr().cast(),fail);
+        destroy(object.as_mut_ptr().cast());
+        eprintln!("rust-normal-return");
+    }
+}

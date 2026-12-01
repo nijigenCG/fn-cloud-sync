@@ -1,0 +1,648 @@
+/* Offline decompiler output; inferred types, NOT recovered original source or proven equivalent Rust. */
+/* input=SYNO.CloudSync.so address=002b9ea0 selected=BaiduSliceUpload */
+
+/* BaiduAPI::SliceUpload(std::__cxx11::string const&, std::__cxx11::string const&,
+   BaiduAPI::TransferReader&, unsigned long, unsigned int, std::__cxx11::string const&, int,
+   std::__cxx11::string&, ErrStatus&) */
+
+ulong __thiscall
+BaiduAPI::SliceUpload
+          (BaiduAPI *this,string *param_1,string *param_2,TransferReader *param_3,ulong param_4,
+          uint param_5,string *param_6,int param_7,string *param_8,ErrStatus *param_9)
+
+{
+  uint uVar1;
+  uint uVar2;
+  void *pvVar3;
+  list *plVar4;
+  long *plVar5;
+  long lVar6;
+  undefined1 *puVar7;
+  char cVar8;
+  byte bVar9;
+  undefined4 uVar10;
+  _List_node_base *p_Var11;
+  size_t sVar12;
+  ulong uVar13;
+  char cVar14;
+  uint uVar15;
+  char *pcVar16;
+  undefined *puVar17;
+  uint uVar18;
+  void *pvVar19;
+  list *plVar20;
+  uint uVar21;
+  long lVar22;
+  list *local_180;
+  list *plStack_178;
+  long local_170;
+  undefined1 *local_168 [2];
+  undefined1 auStack_158 [16];
+  ulong *local_148;
+  long local_140;
+  undefined1 local_138;
+  undefined7 uStack_137;
+  long *local_128;
+  ulong *local_120;
+  long local_118;
+  ulong local_110 [2];
+  undefined1 *local_100;
+  long lStack_f8;
+  undefined1 local_f0;
+  undefined7 uStack_ef;
+  ulong *local_e0;
+  long local_d8;
+  ulong local_d0 [2];
+  long local_c0;
+  undefined1 *local_b8;
+  undefined8 local_b0;
+  undefined1 local_a8 [24];
+  undefined4 local_90 [2];
+  void *local_88;
+  undefined4 *puStack_80;
+  undefined4 *local_78;
+  undefined8 uStack_70;
+  undefined1 *local_68;
+  undefined8 uStack_60;
+  undefined1 local_58 [16];
+  undefined1 *local_48;
+  undefined8 uStack_40;
+  undefined1 local_38 [16];
+  undefined1 *local_28;
+  undefined8 uStack_20;
+  undefined1 local_18 [16];
+  long local_8;
+  
+  local_8 = *(long *)PTR___stack_chk_guard_005f7db8;
+  local_168[0] = auStack_158;
+  FUN_002ad050((string *)local_168,&DAT_004f59e0,&DAT_004f5a0f);
+  puStack_80 = local_90;
+  local_88 = (void *)0x0;
+  uStack_70 = 0;
+  uStack_40 = 0;
+  uStack_20 = 0;
+  local_170 = 0;
+  local_c0 = 0;
+  local_b0 = 0;
+  local_a8[0] = 0;
+  local_90[0] = 0;
+  uStack_60 = 0;
+  local_58[0] = 0;
+  local_38[0] = 0;
+  local_18[0] = 0;
+  local_180 = (list *)&local_180;
+  plStack_178 = (list *)&local_180;
+  local_b8 = local_a8;
+  local_78 = puStack_80;
+  local_68 = local_58;
+  local_48 = local_38;
+  local_28 = local_18;
+  FUN_002ad2d0((string *)&local_100,"method");
+  FUN_002ad2d0(&local_e0,"upload");
+  p_Var11 = operator_new(0x50);
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  *(long *)(p_Var11 + 0x18) = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  local_100 = &local_f0;
+  if (local_e0 == local_d0) {
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+  }
+  *(long *)(p_Var11 + 0x38) = local_d8;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  local_128 = &DAT_004e3148;
+  local_120 = local_110;
+  FUN_002ad200(&local_120,*(long *)param_1,*(long *)param_1 + *(long *)(param_1 + 8));
+  plVar5 = local_128;
+  if (local_128 == (long *)0x0) {
+    local_100 = &local_f0;
+    uVar13 = std::__throw_logic_error("basic_string: construction from null is not valid");
+    return uVar13;
+  }
+  local_100 = &local_f0;
+  sVar12 = strlen((char *)local_128);
+  FUN_002ad050((string *)&local_100,plVar5,(char *)((long)plVar5 + sVar12));
+  lVar22 = local_118;
+  if (local_120 == local_110) {
+    local_e0 = local_d0;
+    if (local_118 + 1U != 0) {
+      memcpy(local_d0,local_110,local_118 + 1U);
+    }
+  }
+  else {
+    local_e0 = local_120;
+    local_d0[0] = local_110[0];
+  }
+  local_118 = 0;
+  local_110[0] = local_110[0] & 0xffffffffffffff00;
+  local_d8 = lVar22;
+  local_120 = local_110;
+  p_Var11 = operator_new(0x50);
+  lVar22 = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  lVar6 = local_d8;
+  *(long *)(p_Var11 + 0x18) = lVar22;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  if (local_e0 == local_d0) {
+    local_100 = &local_f0;
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+    local_100 = &local_f0;
+  }
+  *(long *)(p_Var11 + 0x38) = lVar6;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  if (local_120 != local_110) {
+    operator_delete(local_120);
+  }
+  FUN_002ad2d0((string *)&local_100,&LAB_0054bb18);
+  FUN_002ad2d0(&local_e0,"tmpfile");
+  p_Var11 = operator_new(0x50);
+  lVar22 = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  lVar6 = local_d8;
+  *(long *)(p_Var11 + 0x18) = lVar22;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  if (local_e0 == local_d0) {
+    local_100 = &local_f0;
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+    local_100 = &local_f0;
+  }
+  *(long *)(p_Var11 + 0x38) = lVar6;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  std::operator+((string *)this,param_2);
+  lVar22 = local_140;
+  local_128 = (long *)&DAT_005518b8;
+  if (local_148 == (ulong *)&local_138) {
+    local_120 = local_110;
+    if (local_140 + 1U != 0) {
+      memcpy(local_110,&local_138,local_140 + 1U);
+    }
+  }
+  else {
+    local_110[0] = CONCAT71(uStack_137,local_138);
+    local_120 = local_148;
+  }
+  local_140 = 0;
+  local_138 = 0;
+  local_148 = (ulong *)&local_138;
+  local_118 = lVar22;
+  local_100 = &local_f0;
+  FUN_002ad050((string *)&local_100,&DAT_005518b8,&DAT_005518bc);
+  lVar22 = local_118;
+  if (local_120 == local_110) {
+    local_e0 = local_d0;
+    if (local_118 + 1U != 0) {
+      memcpy(local_d0,local_110,local_118 + 1U);
+    }
+  }
+  else {
+    local_e0 = local_120;
+    local_d0[0] = local_110[0];
+  }
+  local_118 = 0;
+  local_110[0] = local_110[0] & 0xffffffffffffff00;
+  local_d8 = lVar22;
+  local_120 = local_110;
+  p_Var11 = operator_new(0x50);
+  lVar22 = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  lVar6 = local_d8;
+  *(long *)(p_Var11 + 0x18) = lVar22;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  if (local_e0 == local_d0) {
+    local_100 = &local_f0;
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+    local_100 = &local_f0;
+  }
+  *(long *)(p_Var11 + 0x38) = lVar6;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  if (local_120 != local_110) {
+    operator_delete(local_120);
+  }
+  if (local_148 != (ulong *)&local_138) {
+    operator_delete(local_148);
+  }
+  local_128 = (long *)0x4f4848;
+  local_120 = local_110;
+  FUN_002ad200(&local_120,*(long *)param_6,*(long *)param_6 + *(long *)(param_6 + 8));
+  plVar5 = local_128;
+  if (local_128 == (long *)0x0) {
+    local_100 = &local_f0;
+    uVar13 = std::__throw_logic_error("basic_string: construction from null is not valid");
+    return uVar13;
+  }
+  local_100 = &local_f0;
+  sVar12 = strlen((char *)local_128);
+  FUN_002ad050((string *)&local_100,plVar5,(char *)((long)plVar5 + sVar12));
+  lVar22 = local_118;
+  if (local_120 == local_110) {
+    local_e0 = local_d0;
+    if (local_118 + 1U != 0) {
+      memcpy(local_d0,local_110,local_118 + 1U);
+    }
+  }
+  else {
+    local_e0 = local_120;
+    local_d0[0] = local_110[0];
+  }
+  local_118 = 0;
+  local_110[0] = local_110[0] & 0xffffffffffffff00;
+  local_d8 = lVar22;
+  local_120 = local_110;
+  p_Var11 = operator_new(0x50);
+  lVar22 = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  lVar6 = local_d8;
+  *(long *)(p_Var11 + 0x18) = lVar22;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  if (local_e0 == local_d0) {
+    local_100 = &local_f0;
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+    local_100 = &local_f0;
+  }
+  *(long *)(p_Var11 + 0x38) = lVar6;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  if (local_120 != local_110) {
+    operator_delete(local_120);
+  }
+  uVar1 = -(param_7 >> 0x1f);
+  uVar15 = -param_7;
+  if (-1 < param_7) {
+    uVar15 = param_7;
+  }
+  cVar8 = (char)uVar1;
+  if (uVar15 < 10) {
+    local_148 = (ulong *)&local_138;
+    std::__cxx11::string::_M_construct((ulong)&local_148,cVar8 + '\x01');
+    pcVar16 = (char *)((long)local_148 + (ulong)uVar1);
+LAB_002ba910:
+    *pcVar16 = (char)uVar15 + '0';
+    if (local_148 != (ulong *)&local_138) goto LAB_002ba618;
+LAB_002ba938:
+    lVar22 = local_140;
+    local_128 = (long *)&DAT_004f5a28;
+    local_120 = local_110;
+    if (local_140 + 1U != 0) {
+      memcpy(local_110,&local_138,local_140 + 1U);
+    }
+  }
+  else {
+    if (uVar15 < 100) {
+      local_148 = (ulong *)&local_138;
+      std::__cxx11::string::_M_construct((ulong)&local_148,cVar8 + '\x02');
+      pcVar16 = (char *)((long)local_148 + (ulong)uVar1);
+      puVar17 = PTR___digits_005f73f8;
+    }
+    else {
+      if (uVar15 < 1000) {
+        uVar21 = 2;
+        cVar14 = '\x03';
+      }
+      else if (uVar15 < 10000) {
+        uVar21 = 3;
+        cVar14 = '\x04';
+      }
+      else if (uVar15 < 100000) {
+        cVar14 = '\x05';
+        uVar21 = 4;
+      }
+      else if (uVar15 < 1000000) {
+        uVar21 = 5;
+LAB_002ba558:
+        cVar14 = (char)uVar21 + '\x01';
+      }
+      else if (uVar15 < 10000000) {
+        uVar21 = 6;
+        cVar14 = '\a';
+      }
+      else if (uVar15 < 100000000) {
+        uVar21 = 7;
+        cVar14 = '\b';
+      }
+      else {
+        if (999999999 < uVar15) {
+          uVar21 = 9;
+          goto LAB_002ba558;
+        }
+        cVar14 = '\t';
+        uVar21 = 8;
+      }
+      local_148 = (ulong *)&local_138;
+      std::__cxx11::string::_M_construct((ulong)&local_148,cVar14 + cVar8);
+      puVar17 = PTR___digits_005f73f8;
+      pcVar16 = (char *)((long)local_148 + (ulong)uVar1);
+      do {
+        uVar18 = uVar15;
+        uVar2 = uVar21 - 1;
+        uVar15 = uVar18 / 100;
+        uVar1 = (uVar18 % 100) * 2;
+        cVar8 = puVar17[uVar1];
+        pcVar16[uVar21] = puVar17[uVar1 + 1];
+        uVar21 = uVar21 - 2;
+        pcVar16[uVar2] = cVar8;
+      } while (9999 < uVar18);
+      if (uVar18 < 1000) goto LAB_002ba910;
+    }
+    cVar8 = puVar17[uVar15 * 2 + 1];
+    *pcVar16 = puVar17[uVar15 * 2];
+    pcVar16[1] = cVar8;
+    if (local_148 == (ulong *)&local_138) goto LAB_002ba938;
+LAB_002ba618:
+    local_128 = (long *)&DAT_004f5a28;
+    local_110[0] = CONCAT71(uStack_137,local_138);
+    lVar22 = local_140;
+    local_120 = local_148;
+  }
+  local_140 = 0;
+  local_138 = 0;
+  local_148 = (ulong *)&local_138;
+  local_118 = lVar22;
+  local_100 = &local_f0;
+  FUN_002ad050((string *)&local_100,&DAT_004f5a28,&DAT_004f5a2f);
+  lVar22 = local_118;
+  if (local_120 == local_110) {
+    local_e0 = local_d0;
+    if (local_118 + 1U != 0) {
+      memcpy(local_d0,local_110,local_118 + 1U);
+    }
+  }
+  else {
+    local_e0 = local_120;
+    local_d0[0] = local_110[0];
+  }
+  local_118 = 0;
+  local_110[0] = local_110[0] & 0xffffffffffffff00;
+  local_d8 = lVar22;
+  local_120 = local_110;
+  p_Var11 = operator_new(0x50);
+  lVar22 = lStack_f8;
+  *(_List_node_base **)(p_Var11 + 0x10) = p_Var11 + 0x20;
+  if (local_100 == &local_f0) {
+    if (lStack_f8 + 1U != 0) {
+      memcpy(p_Var11 + 0x20,&local_f0,lStack_f8 + 1U);
+    }
+  }
+  else {
+    *(undefined1 **)(p_Var11 + 0x10) = local_100;
+    *(ulong *)(p_Var11 + 0x20) = CONCAT71(uStack_ef,local_f0);
+  }
+  lVar6 = local_d8;
+  *(long *)(p_Var11 + 0x18) = lVar22;
+  *(_List_node_base **)(p_Var11 + 0x30) = p_Var11 + 0x40;
+  lStack_f8 = 0;
+  local_f0 = 0;
+  if (local_e0 == local_d0) {
+    local_100 = &local_f0;
+    if (local_d8 + 1U != 0) {
+      memcpy(p_Var11 + 0x40,local_d0,local_d8 + 1U);
+    }
+  }
+  else {
+    *(ulong **)(p_Var11 + 0x30) = local_e0;
+    *(ulong *)(p_Var11 + 0x40) = local_d0[0];
+    local_100 = &local_f0;
+  }
+  *(long *)(p_Var11 + 0x38) = lVar6;
+  local_d8 = 0;
+  local_d0[0] = local_d0[0] & 0xffffffffffffff00;
+  local_e0 = local_d0;
+  std::__detail::_List_node_base::_M_hook(p_Var11);
+  local_170 = local_170 + 1;
+  if (local_e0 != local_d0) {
+    operator_delete(local_e0);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  if (local_120 != local_110) {
+    operator_delete(local_120);
+  }
+  if (local_148 != (ulong *)&local_138) {
+    operator_delete(local_148);
+  }
+  uVar10 = ConnectSliceUpload(this,(string *)local_168,(list *)&local_180,param_3,param_4,param_5,
+                              (HttpResponse *)&local_c0);
+  cVar8 = DSCSHttpProtocol::CurlError(*(undefined8 *)(this + 0x40),uVar10,&DAT_0054eda8,param_9);
+  if (cVar8 == '\0') {
+    ParseServerErrno(this,local_c0,(string *)&local_b8,param_9);
+    if (*(int *)param_9 == 0) {
+      bVar9 = ParseSliceUploadResponse(this,(string *)&local_b8,param_8);
+      uVar15 = (uint)bVar9;
+      if (bVar9 != 0) goto LAB_002ba7b8;
+      FUN_002ad2d0((string *)&local_100,"failed to parse meta");
+      SetError(-700,(string *)&local_100,param_9);
+      if (local_100 != &local_f0) {
+        operator_delete(local_100);
+      }
+      FUN_002ad2d0((string *)&local_100,&DAT_004f4400);
+      puVar7 = local_b8;
+      CURLDebugData::toString_abi_cxx11_(SUB81(&local_68,0));
+      Logger::LogMsg(3,(string *)&local_100,
+                     "[ERROR] baidu-api.cpp(%d): SliceUpload failed: curl_code(%d) %s\n %s\n",0x3d9,
+                     uVar10,puVar7,local_128);
+    }
+    else {
+      FUN_002ad2d0((string *)&local_100,&DAT_004f4400);
+      puVar7 = local_b8;
+      CURLDebugData::toString_abi_cxx11_(SUB81(&local_68,0));
+      Logger::LogMsg(3,(string *)&local_100,
+                     "[ERROR] baidu-api.cpp(%d): SliceUpload failed: curl_code(%d) %s\n %s\n",0x3d3,
+                     uVar10,puVar7,local_128);
+    }
+  }
+  else {
+    FUN_002ad2d0((string *)&local_100,&DAT_004f4400);
+    puVar7 = local_b8;
+    CURLDebugData::toString_abi_cxx11_(SUB81(&local_68,0));
+    Logger::LogMsg(3,(string *)&local_100,
+                   "[ERROR] baidu-api.cpp(%d): SliceUpload failed: curl_code(%d) %s\n %s\n",0x3cd,
+                   uVar10,puVar7,local_128);
+  }
+  if (local_128 != &local_118) {
+    operator_delete(local_128);
+  }
+  if (local_100 != &local_f0) {
+    operator_delete(local_100);
+  }
+  uVar15 = 0;
+LAB_002ba7b8:
+  if (local_28 != local_18) {
+    operator_delete(local_28);
+  }
+  if (local_48 != local_38) {
+    operator_delete(local_48);
+  }
+  pvVar3 = local_88;
+  if (local_68 != local_58) {
+    operator_delete(local_68);
+    pvVar3 = local_88;
+  }
+  while (pvVar3 != (void *)0x0) {
+    FUN_002ad320(*(undefined8 *)((long)pvVar3 + 0x18));
+    pvVar19 = *(void **)((long)pvVar3 + 0x10);
+    if (*(void **)((long)pvVar3 + 0x20) != (void *)((long)pvVar3 + 0x30)) {
+      operator_delete(*(void **)((long)pvVar3 + 0x20));
+    }
+    operator_delete(pvVar3);
+    pvVar3 = pvVar19;
+  }
+  plVar4 = local_180;
+  if (local_b8 != local_a8) {
+    operator_delete(local_b8);
+    plVar4 = local_180;
+  }
+  while (plVar4 != (list *)&local_180) {
+    plVar20 = *(list **)plVar4;
+    if (*(list **)(plVar4 + 0x30) != plVar4 + 0x40) {
+      operator_delete(*(list **)(plVar4 + 0x30));
+    }
+    if (*(list **)(plVar4 + 0x10) != plVar4 + 0x20) {
+      operator_delete(*(list **)(plVar4 + 0x10));
+    }
+    operator_delete(plVar4);
+    plVar4 = plVar20;
+  }
+  if (local_168[0] != auStack_158) {
+    operator_delete(local_168[0]);
+  }
+  if (local_8 - *(long *)PTR___stack_chk_guard_005f7db8 != 0) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PTR___stack_chk_guard_005f7db8,0,
+                     local_8 - *(long *)PTR___stack_chk_guard_005f7db8);
+  }
+  return (ulong)uVar15;
+}
+

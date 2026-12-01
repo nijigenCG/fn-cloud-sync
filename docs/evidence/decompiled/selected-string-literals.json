@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "input_sha256": "db40f9c1e6f1270b2cfffc3c55e3331501541a96b367780edd926357713f9aa1",
+  "method": "Read ELF64 little-endian PT_LOAD program-header mapping; Ghidra address minus image_base 0x100000; bounded NUL-terminated UTF-8 string reads. Empty/undecodable candidates omitted. This is static evidence, not observed network traffic.",
+  "functions": {
+    "GetAvailableClouds": [
+      {
+        "ghidra_va": "0x4e1370",
+        "elf_va": "0x3e1370",
+        "utf8_nul_terminated": "b2"
+      },
+      {
+        "ghidra_va": "0x4e13a8",
+        "elf_va": "0x3e13a8",
+        "utf8_nul_terminated": "webdav"
+      },
+      {
+        "ghidra_va": "0x4e13c0",
+        "elf_va": "0x3e13c0",
+        "utf8_nul_terminated": "gcs"
+      },
+      {
+        "ghidra_va": "0x4e3c50",
+        "elf_va": "0x3e3c50",
+        "utf8_nul_terminated": "wd"
+      },
+      {
+        "ghidra_va": "0x4e84d0",
+        "elf_va": "0x3e84d0",
+        "utf8_nul_terminated": "db"
+      },
+      {
+        "ghidra_va": "0x4e8680",
+        "elf_va": "0x3e8680",
+        "utf8_nul_terminated": "/var/packages/CloudSync/etc/available-clouds.conf"
+      },
+      {
+        "ghidra_va": "0x4e86b8",
+        "elf_va": "0x3e86b8",
+        "utf8_nul_terminated": "alibaba_cloud_oss"
+      },
+      {
+        "ghidra_va": "0x4e86d0",
+        "elf_va": "0x3e86d0",
+        "utf8_nul_terminated": "aliyun"
+      },
+      {
+        "ghidra_va": "0x4e86d8",
+        "elf_va": "0x3e86d8",
+        "utf8_nul_terminated": "amazon_drive"
+      },
+      {
+        "ghidra_va": "0x4e86e8",
+        "elf_va": "0x3e86e8",
+        "utf8_nul_terminated": "cd"
+      },
+      {
+        "ghidra_va": "0x4e86f0",
+        "elf_va": "0x3e86f0",
+        "utf8_nul_terminated": "azure_storage"
+      },
+      {
+        "ghidra_va": "0x4e8700",
+        "elf_va": "0x3e8700",
+        "utf8_nul_terminated": "azure_cloud_storage"
+      },
+      {
+        "ghidra_va": "0x4e8718",
+        "elf_va": "0x3e8718",
+        "utf8_nul_terminated": "backblaze_b2"
+      },
+      {
+        "ghidra_va": "0x4e8728",
+        "elf_va": "0x3e8728",
+        "utf8_nul_terminated": "baidu_cloud"
+      },
+      {
+        "ghidra_va": "0x4e8738",
+        "elf_va": "0x3e8738",
+        "utf8_nul_terminated": "bd"
+      },
+      {
+        "ghidra_va": "0x4e8740",
+        "elf_va": "0x3e8740",
+        "utf8_nul_terminated": "bx"
+      },
+      {
+        "ghidra_va": "0x4e8748",
+        "elf_va": "0x3e8748",
+        "utf8_nul_terminated": "dropbox"
+      },
+      {
+        "ghidra_va": "0x4e8750",
+        "elf_va": "0x3e8750",
+        "utf8_nul_terminated": "dropbox_team"
+      },
+      {
+        "ghidra_va": "0x4e8760",
+        "elf_va": "0x3e8760",
+        "utf8_nul_terminated": "dbt"
+      },
+      {
+        "ghidra_va": "0x4e8768",
+        "elf_va": "0x3e8768",
+        "utf8_nul_terminated": "google_cloud_storage"
+      },
+      {
+        "ghidra_va": "0x4e8780",
+        "elf_va": "0x3e8780",
+        "utf8_nul_terminated": "google_drive"
+      },
+      {
+        "ghidra_va": "0x4e8790",
+        "elf_va": "0x3e8790",
+        "utf8_nul_terminated": "gd"
+      },
+      {
+        "ghidra_va": "0x4e8798",
+        "elf_va": "0x3e8798",
+        "utf8_nul_terminated": "google_shared_drive"
+      },
+      {
+        "ghidra_va": "0x4e87b0",
+        "elf_va": "0x3e87b0",
+        "utf8_nul_terminated": "gsd"
+      },
+      {
+        "ghidra_va": "0x4e87b8",
+        "elf_va": "0x3e87b8",
+        "utf8_nul_terminated": "hicloud_s3"
+      },
+      {
+        "ghidra_va": "0x4e87c0",
+        "elf_va": "0x3e87c0",
+        "utf8_nul_terminated": "s3"
+      },
+      {
+        "ghidra_va": "0x4e87c8",
+        "elf_va": "0x3e87c8",
+        "utf8_nul_terminated": "hc"
+      },
+      {
+        "ghidra_va": "0x4e87d0",
+        "elf_va": "0x3e87d0",
+        "utf8_nul_terminated": "hidrive"
+      },
+      {
+        "ghidra_va": "0x4e87d8",
+        "elf_va": "0x3e87d8",
+        "utf8_nul_terminated": "hd_webdav"
+      },
+      {
+        "ghidra_va": "0x4e87e8",
+        "elf_va": "0x3e87e8",
+        "utf8_nul_terminated": "jd_cloud_oss"
+      },
+      {
+        "ghidra_va": "0x4e87f8",
+        "elf_va": "0x3e87f8",
+        "utf8_nul_terminated": "jdcloud"
+      },
+      {
+        "ghidra_va": "0x4e8800",
+        "elf_va": "0x3e8800",
+        "utf8_nul_terminated": "megadisk"
+      },
+      {
+        "ghidra_va": "0x4e8810",
+        "elf_va": "0x3e8810",
+        "utf8_nul_terminated": "mf"
+      },
+      {
+        "ghidra_va": "0x4e8818",
+        "elf_va": "0x3e8818",
+        "utf8_nul_terminated": "microsoft_onedrive"
+      },
+      {
+        "ghidra_va": "0x4e8830",
+        "elf_va": "0x3e8830",
+        "utf8_nul_terminated": "od_v1"
+      },
+      {
+        "ghidra_va": "0x4e8838",
+        "elf_va": "0x3e8838",
+        "utf8_nul_terminated": "microsoft_onedrive_business"
+      },
+      {
+        "ghidra_va": "0x4e8858",
+        "elf_va": "0x3e8858",
+        "utf8_nul_terminated": "od_v1_business"
+      },
+      {
+        "ghidra_va": "0x4e8868",
+        "elf_va": "0x3e8868",
+        "utf8_nul_terminated": "microsoft_sharepoint"
+      },
+      {
+        "ghidra_va": "0x4e8880",
+        "elf_va": "0x3e8880",
+        "utf8_nul_terminated": "spo"
+      },
+      {
+        "ghidra_va": "0x4e8888",
+        "elf_va": "0x3e8888",
+        "utf8_nul_terminated": "openstack_swift"
+      },
+      {
+        "ghidra_va": "0x4e8898",
+        "elf_va": "0x3e8898",
+        "utf8_nul_terminated": "opstk"
+      },
+      {
+        "ghidra_va": "0x4e88a0",
+        "elf_va": "0x3e88a0",
+        "utf8_nul_terminated": "rackspace"
+      },
+      {
+        "ghidra_va": "0x4e88b0",
+        "elf_va": "0x3e88b0",
+        "utf8_nul_terminated": "opstk_rs"
+      },
+      {
+        "ghidra_va": "0x4e88c0",
+        "elf_va": "0x3e88c0",
+        "utf8_nul_terminated": "s3_storage"
+      },
+      {
+        "ghidra_va": "0x4e88d0",
+        "elf_va": "0x3e88d0",
+        "utf8_nul_terminated": "sfr_nas_backup"
+      },
+      {
+        "ghidra_va": "0x4e88e0",
+        "elf_va": "0x3e88e0",
+        "utf8_nul_terminated": "sfr"
+      },
+      {
+        "ghidra_va": "0x4e88e8",
+        "elf_va": "0x3e88e8",
+        "utf8_nul_terminated": "tencent_cloud_cos"
+      },
+      {
+        "ghidra_va": "0x4e8900",
+        "elf_va": "0x3e8900",
+        "utf8_nul_terminated": "tencent"
+      },
+      {
+        "ghidra_va": "0x4e8908",
+        "elf_va": "0x3e8908",
+        "utf8_nul_terminated": "yandex_disk"
+      },
+      {
+        "ghidra_va": "0x4e8918",
+        "elf_va": "0x3e8918",
+        "utf8_nul_terminated": "yd_webdav"
+      },
+      {
+        "ghidra_va": "0x4e8928",
+        "elf_va": "0x3e8928",
+        "utf8_nul_terminated": "c2_object_storage"
+      },
+      {
+        "ghidra_va": "0x555128",
+        "elf_va": "0x455128",
+        "utf8_nul_terminated": "box"
+      }
+    ],
+    "BaiduSliceUpload": [
+      {
+        "ghidra_va": "0x4e3148",
+        "elf_va": "0x3e3148",
+        "utf8_nul_terminated": "access_token"
+      },
+      {
+        "ghidra_va": "0x4f4400",
+        "elf_va": "0x3f4400",
+        "utf8_nul_terminated": "baidu_api"
+      },
+      {
+        "ghidra_va": "0x4f4848",
+        "elf_va": "0x3f4848",
+        "utf8_nul_terminated": "uploadid"
+      },
+      {
+        "ghidra_va": "0x4f59e0",
+        "elf_va": "0x3f59e0",
+        "utf8_nul_terminated": "https://d.pcs.baidu.com/rest/2.0/pcs/superfile2"
+      },
+      {
+        "ghidra_va": "0x4f5a28",
+        "elf_va": "0x3f5a28",
+        "utf8_nul_terminated": "partseq"
+      },
+      {
+        "ghidra_va": "0x54bb18",
+        "elf_va": "0x44bb18",
+        "utf8_nul_terminated": "type"
+      },
+      {
+        "ghidra_va": "0x5518b8",
+        "elf_va": "0x4518b8",
+        "utf8_nul_terminated": "path"
+      }
+    ],
+    "GoogleUploadFile": [
+      {
+        "ghidra_va": "0x4efc98",
+        "elf_va": "0x3efc98",
+        "utf8_nul_terminated": "resume failed"
+      },
+      {
+        "ghidra_va": "0x4face8",
+        "elf_va": "0x3face8",
+        "utf8_nul_terminated": "resume upload seek failed"
+      },
+      {
+        "ghidra_va": "0x4fca50",
+        "elf_va": "0x3fca50",
+        "utf8_nul_terminated": "gd_transport"
+      },
+      {
+        "ghidra_va": "0x4fd590",
+        "elf_va": "0x3fd590",
+        "utf8_nul_terminated": "this->m_curl is NULL"
+      },
+      {
+        "ghidra_va": "0x4fe248",
+        "elf_va": "0x3fe248",
+        "utf8_nul_terminated": "aborted in GetFileSize()"
+      },
+      {
+        "ghidra_va": "0x4fe2b0",
+        "elf_va": "0x3fe2b0",
+        "utf8_nul_terminated": "failed in reader's GetFileSize()"
+      },
+      {
+        "ghidra_va": "0x4fe358",
+        "elf_va": "0x3fe358",
+        "utf8_nul_terminated": "aborted..."
+      },
+      {
+        "ghidra_va": "0x4fe368",
+        "elf_va": "0x3fe368",
+        "utf8_nul_terminated": "Upload File with error 4xx"
+      },
+      {
+        "ghidra_va": "0x4fe3d8",
+        "elf_va": "0x3fe3d8",
+        "utf8_nul_terminated": "Upload resume failed (404)"
+      },
+      {
+        "ghidra_va": "0x4fe478",
+        "elf_va": "0x3fe478",
+        "utf8_nul_terminated": " (resuming)"
+      }
+    ],
+    "GoogleDownloadFromURL": [
+      {
+        "ghidra_va": "0x4fca50",
+        "elf_va": "0x3fca50",
+        "utf8_nul_terminated": "gd_transport"
+      },
+      {
+        "ghidra_va": "0x4fd590",
+        "elf_va": "0x3fd590",
+        "utf8_nul_terminated": "this->m_curl is NULL"
+      },
+      {
+        "ghidra_va": "0x4fd5a8",
+        "elf_va": "0x3fd5a8",
+        "utf8_nul_terminated": "Local disk full."
+      },
+      {
+        "ghidra_va": "0x4fd600",
+        "elf_va": "0x3fd600",
+        "utf8_nul_terminated": "Download File with error 404"
+      },
+      {
+        "ghidra_va": "0x4fd660",
+        "elf_va": "0x3fd660",
+        "utf8_nul_terminated": "Download File with error 401"
+      },
+      {
+        "ghidra_va": "0x4fd6c8",
+        "elf_va": "0x3fd6c8",
+        "utf8_nul_terminated": "Download File with error 403"
+      },
+      {
+        "ghidra_va": "0x4fd730",
+        "elf_va": "0x3fd730",
+        "utf8_nul_terminated": "Download File with error 400"
+      },
+      {
+        "ghidra_va": "0x4fd7a8",
+        "elf_va": "0x3fd7a8",
+        "utf8_nul_terminated": "resume failed: http_code = 416 (Requested range not satisfiable)."
+      }
+    ],
+    "OneDriveGetDefaultDrive": [
+      {
+        "ghidra_va": "0x4f65e0",
+        "elf_va": "0x3f65e0",
+        "utf8_nul_terminated": "parse error"
+      },
+      {
+        "ghidra_va": "0x5020b8",
+        "elf_va": "0x4020b8",
+        "utf8_nul_terminated": "onedrive_protocol"
+      },
+      {
+        "ghidra_va": "0x50c618",
+        "elf_va": "0x40c618",
+        "utf8_nul_terminated": "User-Agent: Mozilla/5.0"
+      },
+      {
+        "ghidra_va": "0x50c820",
+        "elf_va": "0x40c820",
+        "utf8_nul_terminated": "request-id:"
+      },
+      {
+        "ghidra_va": "0x50c830",
+        "elf_va": "0x40c830",
+        "utf8_nul_terminated": "date:"
+      },
+      {
+        "ghidra_va": "0x50c838",
+        "elf_va": "0x40c838",
+        "utf8_nul_terminated": "; "
+      }
+    ],
+    "OneDriveDownloadRemoteFile": [
+      {
+        "ghidra_va": "0x501838",
+        "elf_va": "0x401838",
+        "utf8_nul_terminated": "onedrive_transport"
+      }
+    ]
+  }
+}

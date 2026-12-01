@@ -27,3 +27,6 @@ __pycache__/
 *.p12
 *.gpg
 *.zip
+
+/target/
+/port-validation/

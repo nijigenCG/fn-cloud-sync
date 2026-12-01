@@ -1,0 +1,2 @@
+    Checking cloudsync-port-xtask v0.2.2-rust.1 (<source>/xtask)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.69s

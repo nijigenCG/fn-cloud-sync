@@ -1,0 +1,18 @@
+{
+  "architecture": "aarch64",
+  "binary_bytes": 394016,
+  "binary_sha256": "50e32dae91f89f1c4acef88982903a3586797b8b2d70b0a1e755e57757529ec5",
+  "direct_needed": [
+    "libc.so.6",
+    "libgcc_s.so.1"
+  ],
+  "executable_stack": false,
+  "interpreter": "/lib/ld-linux-aarch64.so.1",
+  "passed": true,
+  "rpath": [],
+  "runpath": [],
+  "runtime_search_paths": [],
+  "schema_version": 1,
+  "scope": "ELF64 little-endian program headers and DT_NEEDED; static native dependencies are checked separately via active Cargo metadata",
+  "violations": []
+}

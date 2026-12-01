@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "purpose": "Preserve the original Cloud Sync 2.7.3-2721 provider surface during a behavior-preserving Rust port of the fnOS adaptation layer. This evidence does not declare the vendor engine ported or any real cloud tested.",
+  "baseline_commit": "96d529af900b3635c31fc247c800071205477a34",
+  "original_source_method": "Tracked original files read with git show HEAD:<path>; the modified 0.3.0 development worktree was not used as the original source.",
+  "vendor_source": {
+    "cloudsync_version": "2.7.3-2721",
+    "architecture": "AArch64/ARMv8",
+    "url": "https://global.synologydownload.com/download/Package/spk/CloudSync/2.7.3-2721/CloudSync-armv8-2.7.3-2721.spk",
+    "spk_sha256": "97da239d3ed6c2439bf49815668a4df2e5a9a0e45702bd175fbb6b1bf9182f59",
+    "package_tgz_sha256": "6a992b2c2b0e36256841dbcf8e4152d291b566cbbec3e02151f83cd8c47565b4",
+    "local_input_directory": "../fn-cloud-sync/.tmp/spk-2721/package",
+    "local_input_checkout_head": "b672493563c871761dffe23b3e2842bada78dd25",
+    "files": [
+      {
+        "path": "app/config",
+        "size_bytes": 14135,
+        "sha256": "848aa8168a1fb5d63ed4414aa25f2636f22e50c955c23df624c162a0b0e290f9"
+      },
+      {
+        "path": "app/core.js",
+        "size_bytes": 6729,
+        "sha256": "9f115f3b0dd1f3d3e08b8870c0a220bdd12790d958c7088308132f6b92ca8e8d"
+      },
+      {
+        "path": "app/dscs_package.js",
+        "size_bytes": 406653,
+        "sha256": "7f5d26439958438d69c61abbf9b5af0e9b73742c0f306b9e596d25c81d02a44a"
+      },
+      {
+        "path": "app/cloudsync.cgi",
+        "size_bytes": 284576,
+        "sha256": "9ede58ba06fe148ad8a1278173451744995d7bc2cf2388e17316ab728653fc31"
+      },
+      {
+        "path": "lib/SYNO.CloudSync.lib",
+        "size_bytes": 3971,
+        "sha256": "7e8252972a35622c448befea4e82869110c69d7ba43e34fe9830347dffeea752"
+      },
+      {
+        "path": "lib/SYNO.CloudSync.so",
+        "size_bytes": 5176208,
+        "sha256": "db40f9c1e6f1270b2cfffc3c55e3331501541a96b367780edd926357713f9aa1"
+      },
+      {
+        "path": "sbin/syno-cloud-syncd",
+        "size_bytes": 6640491,
+        "sha256": "a111306af68d14960f3a77a3c178c93d7cfa615f1962a647e2bb60680441e12e"
+      },
+      {
+        "path": "bin/cloud-sync-starter",
+        "size_bytes": 1093816,
+        "sha256": "807e0406587a41cbe2fe2e73f851dd25e66765ddd2ba29894dccae53bcb74c3c"
+      }
+    ]
+  },
+  "source_availability": {
+    "tracked_adaptation_sources": [
+      "src/common.cpp",
+      "src/main.cpp",
+      "src/runtime.cpp",
+      "src/configure.cpp",
+      "src/gateway.cpp",
+      "lab/native-share-init.cpp",
+      "lab/native-ui-entry.cpp",
+      "lab/native-package-status.c",
+      "lab/build-fnos-app.py",
+      "fnos/cloudsync-native/cmd/*"
+    ],
+    "vendor_business_c_cpp_source_files_in_package": [],
+    "conclusion": "The fnOS adaptation source can be translated function by function. The provider protocols, synchronization engine, original databases, error semantics and encryption implementation are supplied as compiled vendor ELF, not business C/C++ source. Binary symbol names and log-source filenames are evidence for analysis, not recovered source implementations."
+  },
+  "provider_inventory": {
+    "interpretation": "The 24 entries below are the packaged UI default/fallback list. The UI first calls get_available_clouds and uses a nonempty response instead. No live get_available_clouds result or current provider availability was observed. Additional stored identifiers and OAuth cases include legacy services and variants; they must not be silently dropped or advertised as currently enabled.",
+    "default_ui_entry_count": 24,
+    "default_ui_entries": [
+      {
+        "id": "db",
+        "name": "Dropbox",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "dbt",
+        "name": "Dropbox Team Space",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "gd",
+        "name": "Google Drive",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "od_v1",
+        "name": "Microsoft OneDrive",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "bd",
+        "name": "Baidu Cloud",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "bx",
+        "name": "Box",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "azure_cloud_storage",
+        "name": "Azure storage",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "gcs",
+        "name": "Google Cloud Storage",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "s3",
+        "name": "S3 storage",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "opstk_rs",
+        "name": "Rackspace",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "opstk",
+        "name": "OpenStack Swift",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "wd",
+        "name": "WebDAV",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "b2",
+        "name": "Backblaze B2",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "mf",
+        "name": "MegaDisk",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "hc",
+        "name": "hicloud S3",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "hd_webdav",
+        "name": "HiDrive",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "yd_webdav",
+        "name": "Yandex Disk",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "aliyun",
+        "name": "Alibaba Cloud OSS",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "tencent",
+        "name": "Tencent Cloud COS",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "jdcloud",
+        "name": "JD Cloud OSS",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "gsd",
+        "name": "Google Shared Drive",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "spo",
+        "name": "Microsoft SharePoint",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "od_v1_business",
+        "name": "Microsoft OneDrive for Business",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      },
+      {
+        "id": "c2_object_storage",
+        "name": "Synology C2 Object Storage",
+        "status": "packaged_default_ui_entry; runtime availability not tested"
+      }
+    ],
+    "wizard_auth_case_count": 32,
+    "wizard_auth_cases": [
+      "db",
+      "dbt",
+      "dbtadm",
+      "gd",
+      "gsd",
+      "od",
+      "od_v1",
+      "cd",
+      "bx",
+      "bd",
+      "hc",
+      "sfr",
+      "s3",
+      "gcs",
+      "b2",
+      "opstk_rs",
+      "opstk_sl",
+      "opstk",
+      "hb",
+      "yd_webdav",
+      "mf",
+      "hd_webdav",
+      "wd",
+      "od_v1_business",
+      "spo",
+      "orange_cloud",
+      "azure_cloud_storage",
+      "azure_cloud_storage_china",
+      "aliyun",
+      "tencent",
+      "jdcloud",
+      "c2_object_storage"
+    ],
+    "all_ui_identifiers": [
+      {
+        "id": "aliyun",
+        "name": "Alibaba Cloud OSS",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "az",
+        "name": "Amazon S3",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "az_cn",
+        "name": "Amazon S3 China",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "azure_cloud_storage",
+        "name": "Azure storage",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "azure_cloud_storage_china",
+        "name": "Azure storage",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "b2",
+        "name": "Backblaze B2",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "bd",
+        "name": "Baidu Cloud",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "bx",
+        "name": "Box",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "c2_object_storage",
+        "name": "Synology C2 Object Storage",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "cd",
+        "name": "Amazon Drive",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "db",
+        "name": "Dropbox",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "dbt",
+        "name": "Dropbox Team Space",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "dbtadm",
+        "name": "Dropbox Team Space",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "gcs",
+        "name": "Google Cloud Storage",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "gd",
+        "name": "Google Drive",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "gsd",
+        "name": "Google Shared Drive",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "hb",
+        "name": "hubiC",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "hc",
+        "name": "hicloud S3",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "hd_webdav",
+        "name": "HiDrive",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "jdcloud",
+        "name": "JD Cloud OSS",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "mf",
+        "name": "MegaDisk",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "od",
+        "name": "Microsoft OneDrive",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "od_v1",
+        "name": "Microsoft OneDrive",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "od_v1_business",
+        "name": "Microsoft OneDrive for Business",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "opstk",
+        "name": "OpenStack Swift",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "opstk_hp",
+        "name": "HP Helion Cloud",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "opstk_rs",
+        "name": "Rackspace",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "opstk_rsuk",
+        "name": "Rackspace UK",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "opstk_sl",
+        "name": "IBM SoftLayer",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "orange_cloud",
+        "name": "Orange Cloud",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "s3",
+        "name": "S3 storage",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "s3_auth_v2",
+        "name": "S3 storage",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "s3_auth_v4",
+        "name": "S3 storage",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "sfr",
+        "name": "SFR NAS Backup",
+        "in_default_ui": false,
+        "status": "legacy_or_variant_identifier; runtime availability not established"
+      },
+      {
+        "id": "spo",
+        "name": "Microsoft SharePoint",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "tencent",
+        "name": "Tencent Cloud COS",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "wd",
+        "name": "WebDAV",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      },
+      {
+        "id": "yd_webdav",
+        "name": "Yandex Disk",
+        "in_default_ui": true,
+        "status": "default_ui_entry"
+      }
+    ],
+    "backend_get_available_clouds": {
+      "symbol": "_ZN15CloudSyncHandle18GetAvailableCloudsEv",
+      "demangled": "CloudSyncHandle::GetAvailableClouds()",
+      "elf": "lib/SYNO.CloudSync.so",
+      "virtual_address": "0x1189a4",
+      "size_bytes": 4632,
+      "config_path": "/var/packages/CloudSync/etc/available-clouds.conf",
+      "referenced_config_keys_and_provider_ids": [
+        {
+          "config_key": "alibaba_cloud_oss",
+          "provider_id": "aliyun"
+        },
+        {
+          "config_key": "amazon_drive",
+          "provider_id": "cd"
+        },
+        {
+          "config_key": "azure_storage",
+          "provider_id": "azure_cloud_storage"
+        },
+        {
+          "config_key": "backblaze_b2",
+          "provider_id": "b2"
+        },
+        {
+          "config_key": "baidu_cloud",
+          "provider_id": "bd"
+        },
+        {
+          "config_key": "box",
+          "provider_id": "bx"
+        },
+        {
+          "config_key": "dropbox",
+          "provider_id": "db"
+        },
+        {
+          "config_key": "dropbox_team",
+          "provider_id": "dbt"
+        },
+        {
+          "config_key": "google_cloud_storage",
+          "provider_id": "gcs"
+        },
+        {
+          "config_key": "google_drive",
+          "provider_id": "gd"
+        },
+        {
+          "config_key": "google_shared_drive",
+          "provider_id": "gsd"
+        },
+        {
+          "config_key": "hicloud_s3",
+          "provider_id": "hc"
+        },
+        {
+          "config_key": "hidrive",
+          "provider_id": "hd_webdav"
+        },
+        {
+          "config_key": "jd_cloud_oss",
+          "provider_id": "jdcloud"
+        },
+        {
+          "config_key": "megadisk",
+          "provider_id": "mf"
+        },
+        {
+          "config_key": "microsoft_onedrive",
+          "provider_id": "od_v1"
+        },
+        {
+          "config_key": "microsoft_onedrive_business",
+          "provider_id": "od_v1_business"
+        },
+        {
+          "config_key": "microsoft_sharepoint",
+          "provider_id": "spo"
+        },
+        {
+          "config_key": "openstack_swift",
+          "provider_id": "opstk"
+        },
+        {
+          "config_key": "rackspace",
+          "provider_id": "opstk_rs"
+        },
+        {
+          "config_key": "s3_storage",
+          "provider_id": "s3"
+        },
+        {
+          "config_key": "sfr_nas_backup",
+          "provider_id": "sfr"
+        },
+        {
+          "config_key": "tencent_cloud_cos",
+          "provider_id": "tencent"
+        },
+        {
+          "config_key": "webdav",
+          "provider_id": "wd"
+        },
+        {
+          "config_key": "yandex_disk",
+          "provider_id": "yd_webdav"
+        },
+        {
+          "config_key": "c2_object_storage",
+          "provider_id": "c2_object_storage"
+        }
+      ],
+      "method": "Read-only AArch64 disassembly of this function; direct ADRP/ADD string references identify the path, keys and identifiers. Exact config conditions and runtime activation still require full control-flow analysis and original-runtime tests."
+    }
+  },
+  "provider_implementation_evidence": [
+    {
+      "provider": "Baidu Cloud",
+      "ui_id": "bd",
+      "binary_modules": [
+        "lib/SYNO.CloudSync.so",
+        "sbin/syno-cloud-syncd"
+      ],
+      "sample_exported_symbols": [
+        {
+          "name": "BaiduAPI::SliceUpload",
+          "address": "0x1b9ea0",
+          "size_bytes": 4060
+        },
+        {
+          "name": "BaiduWrapper::CreateRemoteDirectory",
+          "address": "0x1be404",
+          "size_bytes": 292
+        }
+      ],
+      "embedded_source_names": [
+        "baidu-api.cpp",
+        "baidu-wrapper.cpp",
+        "baidu-error.cpp",
+        "baidu.cpp",
+        "baidu-client-handler.cpp"
+      ],
+      "filter": "etc/baidu.filter",
+      "oauth_authorize_host": "openapi.baidu.com",
+      "vendor_callback": "https://synooauth.synology.com/CloudSync/bd.php"
+    },
+    {
+      "provider": "Google Drive / Shared Drive",
+      "ui_ids": [
+        "gd",
+        "gsd"
+      ],
+      "binary_modules": [
+        "lib/SYNO.CloudSync.so",
+        "sbin/syno-cloud-syncd"
+      ],
+      "sample_exported_symbols": [
+        {
+          "name": "GD_Transport::RefreshAccessToken",
+          "address": "0x20b890",
+          "size_bytes": 2732
+        },
+        {
+          "name": "GD_Transport::UploadFile",
+          "address": "0x20fca0",
+          "size_bytes": 2372
+        },
+        {
+          "name": "GD_Transport::CreateChangeChannel",
+          "address": "0x215f60",
+          "size_bytes": 2200
+        }
+      ],
+      "embedded_source_names": [
+        "gd-transport.cpp",
+        "gd-max-sync-id-handler.cpp"
+      ],
+      "filter": "etc/google.filter",
+      "oauth_authorize_host": "accounts.google.com",
+      "vendor_callback": "https://synooauth.synology.com/CloudSync/gd.php"
+    },
+    {
+      "provider": "Microsoft OneDrive / Business / SharePoint",
+      "ui_ids": [
+        "od",
+        "od_v1",
+        "od_v1_business",
+        "spo"
+      ],
+      "binary_modules": [
+        "lib/SYNO.CloudSync.so",
+        "sbin/syno-cloud-syncd"
+      ],
+      "sample_exported_symbols": [
+        {
+          "name": "OneDriveV1Protocol::GetDefaultDrive",
+          "address": "0x29bbe4",
+          "size_bytes": 2348
+        },
+        {
+          "name": "OneDriveV1Transport::DownloadRemoteFile",
+          "address": "0x2356a0",
+          "size_bytes": 1468
+        }
+      ],
+      "embedded_source_names": [
+        "onedrive-v1-proto.cpp",
+        "onedrive-v1-transport.cpp",
+        "onedrive-v1-multiupload.cpp",
+        "onedrive-v1-business-client-handler.cpp",
+        "onedrive-v1-business-event-mgr.cpp",
+        "spo-transport.cpp"
+      ],
+      "filters": [
+        "etc/onedrive.filter",
+        "etc/onedrive_v1.filter",
+        "etc/onedrive_v1_business.filter",
+        "etc/share_point.filter"
+      ],
+      "vendor_callbacks": [
+        "https://synooauth.synology.com/CloudSync/onedrive_v1.php",
+        "https://synooauth.synology.com/CloudSync/onedrive_business_v2.php",
+        "https://synooauth.synology.com/CloudSync/spo.php"
+      ]
+    }
+  ],
+  "original_frontend_and_api": {
+    "fnos_gateway_prefix": "/app/cloudsync-native",
+    "fnos_gateway_socket": "fnos-sso.sock",
+    "dsm_application": "SYNO.SDS.DSCloudSync.Instance",
+    "dsm_entry": "cloudsync-entry.cgi",
+    "vendor_frontend": [
+      "app/config",
+      "app/core.js",
+      "app/dscs_package.js",
+      "app/style.css",
+      "app/texts/*"
+    ],
+    "oauth_callback_cgi": "/webman/3rdparty/CloudSync/cloudsync.cgi",
+    "api_name": "SYNO.CloudSync",
+    "api_version": 1,
+    "authLevel": 1,
+    "appPriv": "SYNO.SDS.DSCloudSync.Instance",
+    "api_library": "/var/packages/CloudSync/target/lib/SYNO.CloudSync.so",
+    "api_dispatch_entry": "/webapi/entry.cgi",
+    "api_method_count": 61,
+    "api_methods": [
+      "pause",
+      "resume",
+      "unlink_connection",
+      "unlink_session",
+      "get_available_clouds",
+      "get_property",
+      "get_config",
+      "set_global_config",
+      "set_personal_config",
+      "get_user_info",
+      "get_log",
+      "get_recently_change",
+      "get_oauth_info",
+      "get_connection_setting",
+      "get_session_setting",
+      "get_selective_folder_list",
+      "get_selective_folder_list_wizard",
+      "get_selective_sync_config",
+      "get_default_selective_sync_config",
+      "re_auth",
+      "re_oauth",
+      "test_connection_s3",
+      "test_connection_b2",
+      "test_connection_openstack",
+      "test_connection_webdav",
+      "test_connection_gcs",
+      "test_connection_acs",
+      "test_task_setting",
+      "set_connection_setting",
+      "set_schedule_setting",
+      "set_session_setting",
+      "set_selective_sync_config",
+      "list_conn",
+      "list_sess",
+      "list_s3_bucket",
+      "list_openstack_region",
+      "list_openstack_container",
+      "create_s3_bucket",
+      "list_gcs_bucket",
+      "create_gcs_bucket",
+      "list_gsd_drive",
+      "update_gsd_conn_info",
+      "list_b2_bucket",
+      "list_share_point_sites",
+      "list_share_point_drives",
+      "create_b2_bucket",
+      "list_acs_container",
+      "create_acs_container",
+      "create_openstack_container",
+      "create_link",
+      "create_session",
+      "export_key",
+      "export_key_by_name",
+      "check_server_ever_encrypted",
+      "get_conn_auth_info",
+      "get_server_folder_list",
+      "create_server_folder",
+      "request_onedrive_access_token",
+      "dump_event_tree",
+      "megadisk_request_code",
+      "megadisk_confirm_code"
+    ],
+    "additional_dsm_apis": [
+      "SYNO.API.Info",
+      "SYNO.API.Auth",
+      "SYNO.API.Encryption",
+      "SYNO.Core.AppPriv",
+      "SYNO.Core.Desktop",
+      "SYNO.Core.FileHandle",
+      "SYNO.Core.Package",
+      "SYNO.Core.QuickStart",
+      "SYNO.Core.Share",
+      "SYNO.Core.File",
+      "SYNO.Entry.Request"
+    ]
+  },
+  "original_execution_chain": {
+    "tracked_evidence": [
+      "src/runtime.cpp",
+      "lab/build-fnos-app.py",
+      "fnos/cloudsync-native/app/nginx.conf",
+      "fnos/cloudsync-native/app/ui/config"
+    ],
+    "cloud_engine_launcher": "/var/packages/CloudSync/target/bin/cloud-sync-starter",
+    "cloud_engine_daemon": "/var/packages/CloudSync/target/sbin/syno-cloud-syncd",
+    "cloud_engine_socket": "/tmp/cloud-sync-socket",
+    "supporting_services": [
+      "synoplugind",
+      "synotokenmgr",
+      "synocgid",
+      "synotaskmgr",
+      "redis-server",
+      "synoscgi",
+      "synonode /usr/syno/sbin/synoscgi_socket.js",
+      "nginx"
+    ],
+    "management_port": 15132,
+    "database_path": "/volume1/@cloudsync",
+    "host_database_path": "/var/lib/cloudsync-native/volume/@cloudsync",
+    "status": "Vendor services and business ELF retained until individually translated and behavior-verified; not a full pure-Rust runtime."
+  },
+  "external_service_dependencies": {
+    "observed_vendor_oauth_base": "https://synooauth.synology.com/CloudSync",
+    "other_observed_vendor_endpoints": [
+      "https://synocloudsync.synology.com/hubic.php",
+      "https://cloudsync-tw.synology.com/onedrive_proxy/"
+    ],
+    "scope": "URLs are observed in the packaged UI/ELF. Server-side implementations are not included in the repository or SPK; availability was not tested."
+  },
+  "input_recovery": {
+    "instructions": "git show HEAD:BUILD.md, lines 21-65; git show HEAD:lab/synoarchive.py",
+    "local_spk": "../fn-cloud-sync/.tmp/downloads/CloudSync-armv8-2.7.3-2721.spk",
+    "local_pat": "../fn-cloud-sync/.tmp/downloads/DSM_DS223_86009.pat",
+    "local_pat_extracted": "../fn-cloud-sync/.tmp/dsm73/rootfs",
+    "local_sdk": "../fn-cloud-sync/.tmp/host-sdk",
+    "extraction": "Use the vendor SDK libsynocodesign with lab/synoarchive.py to verify/extract INFO, package.tgz, scripts/start-stop-status; package.tgz is XZ-compressed tar despite its filename. The original package source manifest records the official input hashes."
+  },
+  "verification_limits": [
+    "No original NAS/runtime invocation was performed.",
+    "No live cloud login, sync or token refresh was tested.",
+    "No complete vendor backend decompilation or line-by-line Rust translation has been achieved.",
+    "No user data, OAuth tokens or vendor client secrets are included in this evidence."
+  ]
+}
