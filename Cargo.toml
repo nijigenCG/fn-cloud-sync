@@ -4,7 +4,7 @@ resolver = "2"
 
 [package]
 name = "cloudsync-native"
-version = "0.2.2-rust.1"
+version = "0.2.2-rust.2"
 edition = "2021"
 rust-version = "1.100"
 

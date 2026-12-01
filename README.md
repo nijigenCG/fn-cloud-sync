@@ -1,6 +1,6 @@
 # fn-cloud-sync：原业务保留的 Rust 宿主移植
 
-代码版本 **0.2.2-rust.1**；fnOS manifest 版本 **0.2.2**。基线为 [nijigenCG/fn-cloud-sync](https://github.com/nijigenCG/fn-cloud-sync) 提交 `96d529af900b3635c31fc247c800071205477a34`，原厂组件固定为 Cloud Sync ARMv8 **2.7.3-2721** 与 DSM DS223 **7.3.2-86009**。
+代码版本 **0.2.2-rust.2**；fnOS manifest 版本 **0.2.2**。基线为 [nijigenCG/fn-cloud-sync](https://github.com/nijigenCG/fn-cloud-sync) 提交 `96d529af900b3635c31fc247c800071205477a34`，原厂组件固定为 Cloud Sync ARMv8 **2.7.3-2721** 与 DSM DS223 **7.3.2-86009**。
 
 本版纠正上一轮 `0.3.0-dev.1` 独立引擎造成的服务商、旧任务、加密和界面兼容缺失。开发以原版行为为基线：公开的宿主 C++、生命周期与构建业务逐项迁移到 Rust；原厂云端业务文件、授权流程、同步引擎、任务数据库、加密格式、WebAPI 和前端继续完整保留。
 
@@ -18,7 +18,7 @@
 | Dropbox / Team Space、Box、WebDAV、S3、B2 等 | 保留原包全部业务，不采用上一版的四类型白名单 |
 | Azure、Google Cloud Storage、阿里云、腾讯云、京东云、OpenStack 等 | 保留原默认条目、过滤器及实现；当前可用性仍由原发现机制决定 |
 
-用户已确认旧版的 OneDrive、Google Drive、百度可用。本次没有连接用户云账号或 NAS；文件保留校验和宿主测试不能替代新版本的目标机回归。
+用户已确认旧版的 OneDrive、Google Drive、百度可用。在飞牛 ARM64 的隔离环境中已验证原版服务商查询、连接列表、SSO 与测试任务库升级回退。真实云账号、生产任务和独立 App Center 安装仍待验收。
 
 ## 已迁移的项目源码
 

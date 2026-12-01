@@ -1,6 +1,6 @@
-# FN Cloud Sync 交接文档 · 0.2.2-rust.1
+# FN Cloud Sync 交接文档 · 0.2.2-rust.2
 
-日期：2026-12-01。读者：接手本 ZIP 的开发者或模型。业务基线：nijigenCG/fn-cloud-sync，提交 `96d529af900b3635c31fc247c800071205477a34`（0.2.1）。本版 Cargo 版本为 `0.2.2-rust.1`，fnOS manifest 版本为 `0.2.2`。
+日期：2026-12-01。读者：接手本 ZIP 的开发者或模型。业务基线：nijigenCG/fn-cloud-sync，提交 `96d529af900b3635c31fc247c800071205477a34`（0.2.1）。本版 Cargo 版本为 `0.2.2-rust.2`，fnOS manifest 版本为 `0.2.2`。
 
 ## 接手时必须理解的状态
 
@@ -8,7 +8,7 @@
 
 本包重新以原业务实现为基础，公开宿主 C++、生命周期业务、三个小型 C/C++ 入口及 Python 构建工具已移植到 Rust。原厂 Cloud Sync 的全部服务商、授权、同步、数据库、加密、WebAPI 和前端继续由原实现承担。完整原厂业务还没有一比一翻译成 Rust；Node、Redis、nginx、DSM 库和九个薄 Bash 平台入口仍存在。这个边界在 README、需求和验证记录中均明确标注。
 
-当前应按“原功能全部保持的逐模块迁移分支”继续工作。源码包提供完整构建与复现步骤，官方 fnpack 未签名本地打包已通过；仍需真实 fnOS 和云账号验收；不能仅凭构建、静态闭包或文件哈希宣布生产升级与完整纯 Rust 验收通过。
+当前应按“原功能全部保持的逐模块迁移分支”继续工作。源码包提供完整构建与复现步骤，官方 fnpack 本地打包和飞牛 ARM64 的隔离运行已通过；仍需隔离测试 NAS 的 App Center 和真实云账号验收；不能仅凭构建、静态闭包或文件哈希宣布生产升级与完整纯 Rust 验收通过。
 
 ## 从哪里开始
 
@@ -46,11 +46,11 @@
 
 `src/configure.rs` 移植卷发现、嵌套挂载、旧映射核验、只读继承、DSM 账户/共享初始化和 API 请求顺序。原 json11 的键排序、空格、数值和转义兼容位于 `json_dump`。目前两个孤立 surrogate 输入仍与原解析器不同；差分报告保留失败，不得删样本或改变比较口径获得全通过。
 
-`src/gateway.rs` 保留原协议和 worker 队列；测试使用真实 socketpair 和 loopback HTTP。执行环境禁止 AF_UNIX listener，完整监听/SO_PEERCRED 与 fnOS gateway 链尚须实机。测试 feature `gateway-test-sandbox` 不得进入生产包；staging 会拒绝该构建标记。
+`src/gateway.rs` 保留原协议和 worker 队列；测试使用真实 socketpair 和 loopback HTTP。隔离运行已验证真实 AF_UNIX 监听、指定管理员票据、实际原会话 Cookie 和重放拒绝。App Center 网关注入和浏览器仍须在隔离测试 NAS 实测。测试 feature `gateway-test-sandbox` 不得进入生产包；staging 会拒绝该构建标记。
 
 `src/runtime.rs` 保留原 rootfs 升级、旧数据冲突保护、原厂进程顺序和 ready/notify 逻辑。已经回收的子进程移出清理集合，避免 PID 重用时误发信号。rootfs 校验失败不得破坏旧库、旧任务或原 runtime。
 
-`src/lifecycle.rs` 保留原 systemd 属性、退出码、stdio、状态检查和路径。平台入口由 Rust 打包器生成两行 Bash，仅通过固定 argv[0] 执行 `cmd/cloudsync-hook`；hook ELF 与 app 内宿主相同。安装前无需依赖 TRIM_APPDEST 下尚未安装的程序；旧版本升级初始化也不应调用原 C++ 宿主不存在的 lifecycle 子命令。
+`src/lifecycle.rs` 保留原 systemd 属性、退出码、stdio、状态检查和路径。平台入口由 Rust 打包器生成两行 Bash，仅通过固定 argv[0] 执行 `cmd/cloudsync-hook`；hook ELF 与 app 内宿主相同。安装前无需依赖 TRIM_APPDEST 下尚未安装的程序；旧版本升级初始化保持原入口。0.2.2-rust.2 从受 root 保护的同包命令 ELF 启动 supervisor，网关重执行同一 inode。实际调用目录仍需通过独立 App Center 确认。
 
 `src/bin/compat-helper.rs` 移植三个入口。WebMan=672/align8，HtmlHandlerV2=24/align8 已分别用 x86_64 与官方 ARM SDK 编译常量核对；这不代表已完成原页面渲染验收。五个 C++ 方法使用 `C-unwind`；VendorLibrary 的映射保留到进程退出，不能重新在 Drop 中 dlclose，外部异常的 typeinfo 和析构函数可能仍在该 DSO 中。库体仍为原库，禁止把 FFI 边界计为 Rust 重写。
 
@@ -69,10 +69,10 @@ GNU/glibc 是当前明确目标。更换 musl 会改变 NSS 和原 DSM 动态加
 1. 在隔离测试 NAS 上安装本次 ARM64 构建，使用 App Center 实际图标和启停界面验证：预安装、首次启动、已有 0.2.1 升级、重复启动、失败恢复、保留数据卸载。确认同包 hook 被保留且可执行，核对安装后的 target/cmd 归属；本地 fnpack 归档保留构建 UID/GID1000，安装器对 run-as root 的归属处理待实测。保留可回滚的原安装包和数据快照。
 2. 使用用户已确认可用的原版本与相同的授权测试账号，先记录 OneDrive、Google Drive、百度的登录/续期、目录列举、上传/下载、暂停恢复、断点、删除/重命名、冲突、限速和错误处理。记录协议、副作用和本地数据库变化，排除凭据和用户文件内容。
 3. 对全部 61 个 API 建立请求、响应、权限、事件和副作用 fixture。覆盖原数据库与加密样本、计划、通知、选择性同步和界面。纯文件保留已经有证据；下一阶段需要真实行为样本。
-4. 沿反编译报告的真实调用链迁移原厂模块。先恢复完整类型、参数、错误映射、状态机与其调用方，再替换一个边界清楚的模块。GetAvailableClouds 涉及配置缺失与 fallback，Baidu SliceUpload 涉及外部回调和分片状态，GD/OneDrive 下载涉及身份刷新和 HTTP 错误分流，不能只根据函数名补一个通用请求。
+4. 沿反编译报告的真实调用链迁移原厂模块。先恢复完整类型、参数、错误映射、状态机与其调用方，再替换一个边界清楚的模块。GetAvailableClouds 已有七个原厂 HTTP 输入输出对照，见 `docs/evidence/available-clouds-arm64.json`。它还涉及前端 fallback，Baidu SliceUpload 涉及外部回调和分片状态，GD/OneDrive 下载涉及身份刷新和 HTTP 错误分流，不能只根据函数名补一个通用请求。
 5. 原模块与 Rust 模块在同输入、同服务端状态及同持久化样本下通过差分后，才切换该模块。未迁移的原模块继续执行。完成所有调用链后再删其旧库、服务或 Node 逻辑；最终对运行包和所有 dlopen 路径做语言与依赖审计。
 6. 在同一 NAS、同一文件集上测量安装体积、进程/PSS、空闲 CPU、首启、扫描、传输与中断恢复。当前没有低占用或吞吐提升的实测结论。
 
 ## 给下一模型的直接提示词
 
-继续本 ZIP 的 0.2.2-rust.1 原业务保持分支。先读 REQUIREMENTS、VALIDATION、TRANSLATION_MAP 和反编译证据。用户要求必要前端之外最终全部用 Rust，一比一保持原版完整功能；OneDrive、Google Drive、百度及其余原服务商绝不能变成“计划支持”。保留现有任务、数据库、加密格式、API、界面与应用标识。公开宿主的 Rust 移植已经存在，原厂同步、服务商与 DSM 必要库仍未翻译完成。请在实际原实现和样本基础上逐函数/逐模块翻译，运行原版对照和目标机回归后再替换。禁止另起缩减引擎，禁止根据导出符号臆造协议，禁止通过改需求、隐藏功能、删失败测试或把 FFI 调用原库称为纯 Rust 完成。工作成果须包含源码、原/新行为证据、剩余模块、真实测试状态及新的可校验交付包。
+继续本 ZIP 的 0.2.2-rust.2 原业务保持分支。先读 REQUIREMENTS、VALIDATION、TRANSLATION_MAP 和反编译证据。用户要求必要前端之外最终全部用 Rust，一比一保持原版完整功能；OneDrive、Google Drive、百度及其余原服务商绝不能变成“计划支持”。保留现有任务、数据库、加密格式、API、界面与应用标识。公开宿主的 Rust 移植已经存在，原厂同步、服务商与 DSM 必要库仍未翻译完成。请在实际原实现和样本基础上逐函数/逐模块翻译，运行原版对照和目标机回归后再替换。禁止另起缩减引擎，禁止根据导出符号臆造协议，禁止通过改需求、隐藏功能、删失败测试或把 FFI 调用原库称为纯 Rust 完成。工作成果须包含源码、原/新行为证据、剩余模块、真实测试状态及新的可校验交付包。

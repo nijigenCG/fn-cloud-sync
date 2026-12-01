@@ -12,7 +12,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use zip::write::SimpleFileOptions;
 
-const SOURCE_PREFIX: &str = "fn-cloud-sync-native-0.2.2-rust.1/";
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+const SOURCE_PREFIX: &str = concat!("fn-cloud-sync-native-", env!("CARGO_PKG_VERSION"), "/");
 const BASE_COMMIT: &str = "96d529af900b3635c31fc247c800071205477a34";
 
 #[derive(Serialize)]
@@ -364,7 +365,7 @@ fn source_zip(root: &Path, output: &Path) -> Result<Value> {
             });
         }
         zip.start_file(format!("{SOURCE_PREFIX}SOURCE_MANIFEST.json"), options)?;
-        zip.write_all(&serde_json::to_vec_pretty(&json!({"schema_version":1,"version":"0.2.2-rust.1","upstream_commit":BASE_COMMIT,"files":manifest}))?)?;
+        zip.write_all(&serde_json::to_vec_pretty(&json!({"schema_version":1,"version":VERSION,"upstream_commit":BASE_COMMIT,"files":manifest}))?)?;
         zip.finish()?.sync_all()?;
         Ok(
             json!({"file":output,"size":output.metadata()?.len(),"sha256":digest(output)?,"content_files":files.len(),"archive_members":files.len()+1}),
@@ -499,7 +500,7 @@ fn delivery_zip(
         entries.push((name.into(), bytes));
     }
     let source_members = verify_source_bytes(&entries[0].1)?;
-    let readme = format!("# Cloud Sync 原业务保留 · Rust 适配层移植交付包\n\n版本：0.2.2-rust.1\n上游提交：{BASE_COMMIT}\n\n请阅读 REQUIREMENTS.md 了解目标与验收门槛，阅读 VALIDATION.md 核对实际执行结果，再按 HANDOVER.md 继续开发。\n\n`{source_name}` 是完整源码包，包含 Cargo.lock、Rust 程序、必要静态前端、测试和文档。源码 ZIP 内的 SOURCE_MANIFEST.json 已在生成本交付包时逐文件校验。SHA256SUMS 给出外层各文件摘要。\n\n当前为保留原厂业务的 Rust 宿主移植版。全部服务商继续通过原厂组件执行；原厂组件尚未全部翻译为 Rust。实机安装、云端与性能验收状态以 VALIDATION.md 为准。\n");
+    let readme = format!("# Cloud Sync 原业务保留 · Rust 适配层移植交付包\n\n版本：{VERSION}\n上游提交：{BASE_COMMIT}\n\n请阅读 REQUIREMENTS.md 了解目标与验收门槛，阅读 VALIDATION.md 核对实际执行结果，再按 HANDOVER.md 继续开发。\n\n`{source_name}` 是完整源码包，包含 Cargo.lock、Rust 程序、必要静态前端、测试和文档。源码 ZIP 内的 SOURCE_MANIFEST.json 已在生成本交付包时逐文件校验。SHA256SUMS 给出外层各文件摘要。\n\n当前为保留原厂业务的 Rust 宿主移植版。全部服务商继续通过原厂组件执行；原厂组件尚未全部翻译为 Rust。实机安装、云端与性能验收状态以 VALIDATION.md 为准。\n");
     entries.push(("README.md".into(), readme.into_bytes()));
     let records: Vec<_> = entries
         .iter()
@@ -510,7 +511,7 @@ fn delivery_zip(
         })
         .collect();
     let mut manifest = serde_json::to_vec_pretty(
-        &json!({"schema_version":1,"version":"0.2.2-rust.1","upstream_commit":BASE_COMMIT,"source_content_files_verified":source_members,"files":records}),
+        &json!({"schema_version":1,"version":VERSION,"upstream_commit":BASE_COMMIT,"source_content_files_verified":source_members,"files":records}),
     )?;
     manifest.push(b'\n');
     entries.push(("DELIVERY_MANIFEST.json".into(), manifest));

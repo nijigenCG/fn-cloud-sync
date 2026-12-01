@@ -1,4 +1,4 @@
-# 构建与复现：0.2.2-rust.1
+# 构建与复现：0.2.2-rust.2
 
 ## 目标与源码范围
 
@@ -101,7 +101,7 @@ cargo xtask package-stage . .tmp \
 fnpack build --nosign -d ../fncs-stage-arm64/cloudsync-native
 ```
 
-本轮已执行官方 fnpack 1.3.3 的未签名本地打包；生产签名与安装验收未执行。各项实际结果以 `docs/VALIDATION.md` 为准。staging 成功不表示已经生成可用 FPK。本版保留平台脚本调用形态，九个入口每个只有 shebang 和 exec 转接。生命周期逻辑均在 Rust；同包 hook 避免预安装和旧版升级时调用尚不存在的 Rust 子命令。薄壳生成、参数与退出码可在构建机验证，真实 App Center 的调用和升级流程仍须目标机验收。
+交接版用官方 fnpack 1.3.3 生成未签名包。本版在目标飞牛使用系统里的 fnpack 1.2.4 生成本地验收 FPK。App Center 安装与生产签名仍待独立测试机验收。各项实际结果以 `docs/VALIDATION.md` 为准。staging 成功不表示已经生成可用 FPK。本版保留平台脚本调用形态，九个入口每个只有 shebang 和 exec 转接。生命周期逻辑均在 Rust；同包 hook 避免预安装和旧版升级时调用尚不存在的 Rust 子命令。薄壳生成、参数与退出码可在构建机验证，真实 App Center 的调用和升级流程仍须目标机验收。
 
 ## 审计与交付
 
@@ -110,11 +110,11 @@ cargo xtask audit-tree .
 cargo xtask audit-deps . aarch64-unknown-linux-gnu
 cargo xtask audit-elf target/aarch64-unknown-linux-gnu/release/cloudsync-native aarch64
 cargo xtask vendor-audit ../fncs-stage-arm64/rootfs docs/evidence/dependency-profile.json
-cargo xtask source-zip . ../fn-cloud-sync-native-0.2.2-rust.1-source.zip
+cargo xtask source-zip . ../fn-cloud-sync-native-0.2.2-rust.2-source.zip
 cargo xtask delivery-zip \
-  ../fn-cloud-sync-native-0.2.2-rust.1-source.zip \
+  ../fn-cloud-sync-native-0.2.2-rust.2-source.zip \
   REQUIREMENTS.md HANDOVER.md docs/VALIDATION.md \
-  ../fn-cloud-sync-native-0.2.2-rust.1-delivery.zip
+  ../fn-cloud-sync-native-0.2.2-rust.2-delivery.zip
 ```
 
 所有打包输出使用新路径，已有文件不会被覆盖。源码 ZIP 排除 `.git`、构建产物、SDK/原厂包、用户数据库、凭据和状态；必要原厂文件通过固定官方输入准备。内层 SOURCE_MANIFEST 与外层 DELIVERY_MANIFEST/SHA256SUMS 供接手方核验。

@@ -33,6 +33,8 @@
 | main.cpp main | main.rs dispatch/main | 原 gateway/configure/runtime CLI；新增内部 lifecycle 与诊断入口 |
 | fnOS cmd/main 与八个 callback/init | lifecycle::lifecycle_main/package_hook | 原启停与安装钩子业务；九个薄 Bash 转接由 xtask 生成 |
 
+0.2.2-rust.2 根据实机 ACL 结果，从 root 保护的命令 hook 启动 supervisor。网关通过 `/proc/self/exe` 执行同一 inode。应用 ID、状态路径和原厂启动顺序保持。
+
 生命周期中的 `systemctl show` 是原 Bash 命令替换语义，不能套用 common::run 的额外时限、stdout 上限或 UTF-8 要求。所有必要命令保持 argv 执行；无需把原生命周期业务重新写回 Shell。
 
 ## 三个小入口
@@ -61,4 +63,4 @@
 
 `docs/evidence/rust-translation-status.json` 按原 61 个 API 列出状态。所有这些方法仍由原 `SYNO.CloudSync.so` 执行，当前没有任何一项被包装成“已完成 Rust 服务商实现”。原同步 daemon、starter、存量数据库、加密与必要 DSM 库也保留。
 
-GetAvailableClouds、百度分片、Google 上传/下载、OneDrive 默认盘和下载这六段已经实际局部反编译，尚未切换生产路径。进一步翻译需要其依赖类型、调用方、回调、错误表、凭据刷新与同步状态机的证据。仅列举导出符号或提供六段代码不构成完整服务商协议恢复。
+GetAvailableClouds、百度分片、Google 上传/下载、OneDrive 默认盘和下载这六段已经实际局部反编译，尚未切换生产路径。GetAvailableClouds 已生成首批七个原厂 HTTP 行为样本，见 [ARM64 对照](evidence/available-clouds-arm64.json)。进一步翻译需要其依赖类型、调用方、回调、错误表、凭据刷新与同步状态机的证据。仅列举导出符号或提供六段代码不构成完整服务商协议恢复。

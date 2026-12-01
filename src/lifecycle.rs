@@ -99,7 +99,32 @@ fn capture_stdout(args: &[String]) -> Result<Vec<u8>> {
     Ok(output[..end].to_vec())
 }
 
-fn start_arguments(application: &str, share: &str, package_var: &str) -> Vec<String> {
+fn trusted_launcher() -> Result<PathBuf> {
+    let binary = std::env::current_exe()?;
+    let metadata = fs::symlink_metadata(&binary)?;
+    ensure!(
+        metadata.is_file()
+            && metadata.uid() == 0
+            && metadata.mode() & 0o022 == 0
+            && metadata.mode() & 0o111 != 0,
+        "fnOS command executable must be root-owned and unwritable by others"
+    );
+    for directory in binary.ancestors().skip(1) {
+        let metadata = fs::symlink_metadata(directory)?;
+        ensure!(
+            metadata.is_dir() && metadata.uid() == 0 && metadata.mode() & 0o022 == 0,
+            "fnOS command directory must be root-owned and unwritable by others"
+        );
+    }
+    Ok(binary)
+}
+
+fn start_arguments(
+    executable: &str,
+    application: &str,
+    share: &str,
+    package_var: &str,
+) -> Vec<String> {
     strings(&[
         "systemd-run",
         &format!("--unit={UNIT}"),
@@ -115,7 +140,7 @@ fn start_arguments(application: &str, share: &str, package_var: &str) -> Vec<Str
         "--pid",
         "--fork",
         "--kill-child",
-        &format!("{application}/cloudsync-native"),
+        executable,
         "runtime",
         application,
         share,
@@ -152,7 +177,14 @@ pub fn lifecycle_main(args: &[String]) -> Result<i32> {
             )?;
             remove_file_if_present(&ready)?;
             let package_var = variable("TRIM_PKGVAR")?;
-            let status = run_inherited(&start_arguments(&application, share, &package_var))?;
+            let executable = trusted_launcher()?;
+            let executable = executable.to_str().context("non-UTF8 fnOS command path")?;
+            let status = run_inherited(&start_arguments(
+                executable,
+                &application,
+                share,
+                &package_var,
+            ))?;
             if status != 0 {
                 return Ok(status);
             }
@@ -221,6 +253,7 @@ mod tests {
     #[test]
     fn service_launch_retains_namespace_and_state_contract() {
         let args = start_arguments(
+            "/var/apps/cloudsync-native/cmd/cloudsync-hook",
             "/vol1/apps/cloud sync",
             "/vol1/@appshare/CloudSyncNative",
             "/vol1/appvar/cloud sync",
@@ -236,7 +269,7 @@ mod tests {
                 "--pid",
                 "--fork",
                 "--kill-child",
-                "/vol1/apps/cloud sync/cloudsync-native"
+                "/var/apps/cloudsync-native/cmd/cloudsync-hook"
             ]
         );
         assert_eq!(

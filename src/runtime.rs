@@ -948,7 +948,8 @@ pub fn runtime_main(args: &[String]) -> Result<i32> {
         remove_entry(&gateway)?;
         children.insert(spawn(
             &strings(&[
-                &path_string(&application.join("cloudsync-native"))?,
+                // Re-execute the running supervisor inode, not the app target.
+                "/proc/self/exe",
                 "gateway",
                 &path_string(&gateway)?,
                 &path_string(&root.join("run/.cloudsync-sso-password"))?,

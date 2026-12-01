@@ -1,0 +1,35 @@
+{
+  "version": "0.2.2-rust.2",
+  "target": "ARM64 fnOS GNU/glibc 2.36",
+  "kernel": "6.18.18.c1193-trim",
+  "tests_passed": 70,
+  "fmt_and_clippy": true,
+  "fpk": {
+    "tool": "fnpack 1.2.4",
+    "bytes": 163683675,
+    "sha256": "04090f62ad2b37d85fa9b3387eceeb86a70ef72c05f7cd951b6656399150ee37"
+  },
+  "closure": {
+    "elf_files": 578,
+    "missing_roots": 0,
+    "parse_errors": 0,
+    "required_elf_files": 274,
+    "search_warnings": 0,
+    "unresolved_dependencies": 0
+  },
+  "vendor_files_preserved": 790,
+  "api_declarations_preserved": 61,
+  "seconds_to_ready_single_samples": {
+    "baseline": 4.525,
+    "upgrade": 3.628,
+    "repeat": 1.51,
+    "rollback": 3.92
+  },
+  "failed_checksum_rejected": true,
+  "rollback_fixture": true,
+  "reused_test_database_inode": true,
+  "isolated_path_mapped": true,
+  "appcenter_installed": false,
+  "real_cloud_verified": false,
+  "production_data_changed": false
+}

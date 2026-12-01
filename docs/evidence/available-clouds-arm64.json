@@ -1,0 +1,102 @@
+{
+  "scope": "Offline read-only WebAPI from isolated fnOS ARM64 mount, PID and network namespaces. The app account and database were generated in this fixture.",
+  "api": "SYNO.CloudSync.get_available_clouds",
+  "api_version": 1,
+  "config_path": "/var/packages/CloudSync/etc/available-clouds.conf",
+  "reference": "0.2.1 C++ host",
+  "candidate": "0.2.2-rust.2 Rust host",
+  "vendor_dispatcher": "Cloud Sync ARMv8 2.7.3-2721 in every cycle",
+  "methods_compared": [
+    "get_available_clouds",
+    "list_conn"
+  ],
+  "cases": [
+    {
+      "case": "missing",
+      "file_utf8": null,
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": []
+      }
+    },
+    {
+      "case": "empty",
+      "file_utf8": "{\"clouds\":[]}",
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": []
+      }
+    },
+    {
+      "case": "mapped",
+      "file_utf8": "{\"clouds\":[\"google_drive\",\"microsoft_onedrive\",\"baidu_cloud\",\"google_shared_drive\",\"microsoft_onedrive_business\",\"microsoft_sharepoint\"]}",
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": [
+          "gd",
+          "od_v1",
+          "bd",
+          "gsd",
+          "od_v1_business",
+          "spo"
+        ]
+      }
+    },
+    {
+      "case": "mixed",
+      "file_utf8": "{\"clouds\":[\"google_drive\",\"unknown\",\"Google_Drive\",\"baidu_cloud\",\"google_drive\"]}",
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": [
+          "gd",
+          "bd",
+          "gd"
+        ]
+      }
+    },
+    {
+      "case": "legacy_or_unknown",
+      "file_utf8": "{\"clouds\":[\"x\",\"microsoft_onedrive\"]}",
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": [
+          "od_v1"
+        ]
+      }
+    },
+    {
+      "case": "alternate_key",
+      "file_utf8": "{\"available_clouds\":[\"google_drive\"]}",
+      "expected_http": 200,
+      "observed": {
+        "success": true,
+        "available_clouds": []
+      }
+    },
+    {
+      "case": "malformed",
+      "file_utf8": "{\"clouds\":[",
+      "expected_http": 200,
+      "observed": {
+        "success": false,
+        "error": 401
+      }
+    }
+  ],
+  "cycles_with_matching_results": [
+    "baseline",
+    "upgrade",
+    "repeat",
+    "rollback"
+  ],
+  "not_covered": [
+    "Real cloud accounts, remote provider calls, production tasks",
+    "Other config types, read-permission errors and non-UTF8 files",
+    "The staged API dispatcher is still the vendor implementation"
+  ]
+}

@@ -32,7 +32,7 @@ fn dispatch() -> anyhow::Result<i32> {
             lifecycle::lifecycle_main(&args[1..])
         }
         Some("--version") => {
-            println!("cloudsync-native 0.2.2-rust.1");
+            println!("cloudsync-native {}", env!("CARGO_PKG_VERSION"));
             Ok(0)
         }
         Some("--build-profile") => {
