@@ -2,7 +2,65 @@
 
 基于 [nijigenCG/fn-cloud-sync](https://github.com/nijigenCG/fn-cloud-sync) 的 `b672493563c871761dffe23b3e2842bada78dd25`，目标为 fnOS ARM64、Cloud Sync ARMv8 2.7.3-2721、DSM DS223 7.3.2-86009。
 
-**当前为 0.2.1 开发源码，接续已校验的 0.2.0 交接包。** C++17 宿主适配和原版单应用入口已在 ARM64 飞牛实装，飞牛桌面登录、原版界面及一个存量任务恢复通过验收。同步引擎、原版 WebAPI、共享界面框架及部分 DSM 服务仍保留。三家网盘新授权、真实文件同步和令牌续期仍待验收。 [本阶段记录](docs/PROGRESS.md)
+## 0.2.2-rust.2 实装架构
+
+飞牛应用中心显示版本 `0.2.2`，宿主程序报告 `0.2.2-rust.2`。新版用 Rust 接管飞牛侧的启动、目录映射和登录衔接。群晖 Cloud Sync 2.7.3-2721 继续负责界面、WebAPI、同步、云服务授权与加密，并沿用原任务数据库。
+
+```mermaid
+flowchart TB
+    B["浏览器 · 飞牛桌面入口"]
+    subgraph HOST["飞牛 ARM64 · 宿主与 Rust 适配"]
+        H["应用中心 · cmd/cloudsync-hook"]
+        R["systemd · Rust 运行监督和目录配置"]
+        G["Rust 登录网关 · Unix socket / 单次票据"]
+        F["飞牛本地目录 · bind mount"]
+        D["私有持久状态 · 原版任务库与配置"]
+        H --> R
+        R --> G
+        R --> F
+    end
+    subgraph DSM["隔离的 DSM 用户态 · 私有挂载 / PID 命名空间与 chroot"]
+        N["Nginx · 管理入口和静态资源"]
+        A["原版 Cloud Sync 界面与会话 · SCGI / WebAPI"]
+        S["原版同步引擎 · syno-cloud-syncd"]
+        X["DSM 支撑服务 · synonode、Redis"]
+        N --> A
+        A --> S
+        X --- A
+    end
+    C["网盘服务 · Google Drive / OneDrive / 百度云等"]
+    B -->|"飞牛会话"| G
+    G -->|"兑换原版会话"| A
+    B -->|"单应用页面"| N
+    R -->|"启动和监督"| S
+    F <-->|"本地文件"| S
+    D <-->|"任务和连接状态"| S
+    A -->|"原版授权流程"| C
+    S <-->|"文件同步"| C
+```
+
+| 组件 | 实现与依赖 |
+| --- | --- |
+| Rust 宿主 | `lifecycle` 从受 root 保护的命令入口启动服务。`runtime` 管理 rootfs 和进程。`configure` 发现飞牛目录并配置挂载。`gateway` 校验飞牛身份，使用 30 秒单次票据接入原 DSM 会话。运行依赖 Linux、systemd 和 GNU/glibc。 |
+| Rust 兼容入口 | `compat-helper` 对接原厂库的 ABI，包括 `libdsm`、`libsynohtmlhandler` 和 `libsynocore`。 |
+| 群晖原版运行层 | 原版前端、SCGI、`SYNO.CloudSync.so`、同步守护进程、Nginx、`synonode` 和 Redis 运行在随应用打包的 DSM 用户态，共用飞牛内核。 |
+| 构建工具 | Rust `xtask` 核对原厂输入、应用必要补丁、审计 ELF 依赖并生成安装目录。官方 `fnpack` 负责生成 FPK。 |
+
+飞牛实装已核对版本、启动健康和升级后存量任务保留。界面上的供应商条目反映原版选择器的展示范围，各服务逐项的新授权、令牌续期和传输结果需要单独验收。
+
+### 飞牛实装截图
+
+**任务列表**。裁掉浏览器地址栏，遮盖账号和任务路径。
+
+![飞牛实装 Cloud Sync 原版任务列表](docs/images/cloud-sync-0.2.2-task-list.png)
+
+**网盘供应商选择**。裁取原版新增向导，展示运行中的供应商列表。
+
+![飞牛实装 Cloud Sync 原版网盘供应商选择向导](docs/images/cloud-sync-0.2.2-provider-picker.png)
+
+## 本分支源码基线
+
+**本分支的构建说明对应 0.2.1 源码。** 该版本的 C++17 宿主适配和原版单应用入口曾在 ARM64 飞牛实装。同步引擎、WebAPI、共享界面框架及 DSM 支撑组件均沿用原版。[0.2.1 阶段记录](docs/PROGRESS.md)
 
 ## 本次改动
 
